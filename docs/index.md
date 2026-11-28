@@ -1,7 +1,7 @@
 ---
 title: "CEM_AutocadMCP wiki — index"
 type: index
-updated: 2026-11-05
+updated: 2026-11-28
 sources: [README.md, autocad_mcp/server.py, CLAUDE.md]
 related: [overview.md, log.md]
 tags: [index]
@@ -104,3 +104,4 @@ Python MCP server over stdio (`autocad_mcp/server.py`) that drives a running Aut
 
 - [CEM-EnriqueRuiz/CEM_API#82](sources/issues/CEM-EnriqueRuiz-CEM_API-82.md): the fork's first commit: the user's rework, the onboarding, nothing written under ACC (0031), the live MCP runs, known gaps 12 and 13 fixed.
 - [CEMENGAL/CEM_Workspace#5](sources/issues/CEMENGAL-CEM_Workspace-5.md): `export_drawing` (background, read only), the exports prune rule, the reparse-point guards (SEC-1), the review fixes (QA-1, QA-4, QA-6, QA-8, SEC-11).
+- [CEMENGAL/CEM_Workspace#12](sources/issues/CEMENGAL-CEM_Workspace-12.md): the MCP entry renamed `autocad-mcp` → `cem-autocadmcp-local`, the server's own name `cem-autocadmcp` (root 0050 point 8).

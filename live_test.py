@@ -1,6 +1,6 @@
 r"""End-to-end check of the AutoCAD MCP server against the running AutoCAD / Civil 3D, through MCP.
 
-Cemengal: starts the server over stdio as Claude Desktop does (its config's autocad-mcp entry, read only,
+Cemengal: starts the server over stdio as Claude Desktop does (its config's cem-autocadmcp-local entry, read only,
 from a folder outside the repo), calls the read tools, creates a few entities on the current layer, deletes
 them by handle, and checks they are gone and the layers are unchanged. It never saves, never deletes by
 layer, colour or type, and never sends undo (docs/workflows/live-test.md).
@@ -34,14 +34,14 @@ def check(label, ok, detail=""):
 
 
 def configured_server():
-    """The autocad-mcp entry of Claude Desktop's config, else this repo's .venv."""
+    """The cem-autocadmcp-local entry of Claude Desktop's config, else this repo's .venv."""
     local, roaming = Path(os.environ.get("LOCALAPPDATA", "")), Path(os.environ.get("APPDATA", ""))
     configs = sorted(local.glob("Claude-Data/*/claude_desktop_config.json"))
     configs += sorted(local.glob("Packages/Claude*/LocalCache/Roaming/Claude/claude_desktop_config.json"))
     configs += [roaming / "Claude" / "claude_desktop_config.json"]
     for cfg in configs:
         try:
-            entry = json.loads(cfg.read_text(encoding="utf-8-sig"))["mcpServers"]["autocad-mcp"]
+            entry = json.loads(cfg.read_text(encoding="utf-8-sig"))["mcpServers"]["cem-autocadmcp-local"]
             return str(cfg), entry["command"], entry.get("args", []), entry.get("env") or {}
         except Exception:
             continue

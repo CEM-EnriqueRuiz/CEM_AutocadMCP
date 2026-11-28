@@ -157,3 +157,14 @@ moved out of the repo and their `.gitignore` lines dropped, closing gap 11 (A4);
 `delete_entity_by_handle`'s missing model-space bound recorded as gap 18 (A5). 196 passed, 1 skipped, 0 warnings.
 Recorded in [sources/commits/2026-11](sources/commits/2026-11.md) with the decisions and the proposals not applied
 (P1–P9); [upstream and fork](concepts/upstream-and-fork.md) notes the bytecode's deletion. Not pushed.
+
+## [2026-11-28] ingest | CEMENGAL/CEM_Workspace#12: the MCP entry follows the repo's name
+
+The user ordered every Cemengal MCP named after its repo, with `-local` while it runs on the user's computer (root
+0050 point 8). `.mcp.json` and the tracked `.claude/settings.local.json` now name `cem-autocadmcp-local`; the server
+names itself `cem-autocadmcp` (`SERVER_NAME`, marked `# Cemengal`); `setup_claude.ps1` registers the new entry in
+Claude Desktop and removes the old `autocad-mcp` one; `live_test.py` reads the new entry. Upstream's README keeps its
+own name. New `tests/test_mcp_names.py`; 202 passed, 1 skipped. Recorded in
+[sources/issues/CEMENGAL-CEM_Workspace-12](sources/issues/CEMENGAL-CEM_Workspace-12.md); updated
+[server](modules/server.md), [scripts](modules/scripts.md), [connect an agent](workflows/connect-an-agent.md),
+[live test](workflows/live-test.md), [index](index.md) and the skill. Pushed.

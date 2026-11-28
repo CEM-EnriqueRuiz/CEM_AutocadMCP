@@ -1,17 +1,21 @@
 ---
 title: "server — autocad_mcp/server.py, the MCP server"
 type: module
-updated: 2026-11-05
-sources: [autocad_mcp/server.py, pyproject.toml, tests/test_tool_contract.py]
+updated: 2026-11-28
+sources: [autocad_mcp/server.py, pyproject.toml, tests/test_tool_contract.py, tests/test_mcp_names.py]
 related: [export.md, ../concepts/com-connection.md, ../decisions/0002-lazy-connection-and-progid-discovery.md, ../decisions/0004-reads-never-modify-the-drawing.md, ../decisions/0005-every-call-ends-inside-the-host-timeout.md, temp-files.md]
 tags: [module, mcp, com]
 ---
 
 # server: `autocad_mcp/server.py`
 
-One class, `AutoCADCOMServer`, wraps both the MCP low-level `Server` (`self.server`, name `autocad-com-mcp`) and
-the COM connection (`self.acad_app`, `self.doc`). `main()` registers the tools and serves stdio; `run()` is the
-console entry point (`autocad-com-mcp` in `pyproject.toml`). Claude Code and Claude Desktop run `python -m autocad_mcp.server`.
+One class, `AutoCADCOMServer`, wraps both the MCP low-level `Server` (`self.server`, named `SERVER_NAME`,
+`cem-autocadmcp`) and the COM connection (`self.acad_app`, `self.doc`). `main()` registers the tools and serves stdio
+under the same name (`serverInfo.name`); `run()` is the console entry point (`autocad-com-mcp` in `pyproject.toml`,
+the package's name, not the MCP's). The server's name follows the repo, with no `-local`: it is the same program
+wherever it runs, while the client entry that starts it on this computer is `cem-autocadmcp-local`
+([CEMENGAL/CEM_Workspace#12](../sources/issues/CEMENGAL-CEM_Workspace-12.md), root [0050](../../../../docs/decisions/0050-skills-and-wikis-live-on-the-platform.md) point 8);
+`tests/test_mcp_names.py` pins both. Claude Code and Claude Desktop run `python -m autocad_mcp.server`.
 
 ## Shape of a tool
 

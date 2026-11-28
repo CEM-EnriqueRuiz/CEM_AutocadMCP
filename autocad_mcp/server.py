@@ -69,9 +69,13 @@ from mcp.server import NotificationOptions, Server
 from mcp.server.models import InitializationOptions
 
 
+# Cemengal: the server's MCP name follows the repo (CEMENGAL/CEM_Workspace#12, root decision 0050 point 8)
+SERVER_NAME = "cem-autocadmcp"
+
+
 class AutoCADCOMServer:
     def __init__(self):
-        self.server = Server("autocad-com-mcp")
+        self.server = Server(SERVER_NAME)  # Cemengal: CEMENGAL/CEM_Workspace#12
         self.acad_app = None
         self.doc = None
         self.connected = False
@@ -1939,7 +1943,7 @@ async def main():
             read_stream,
             write_stream,
             InitializationOptions(
-                server_name="autocad-com-mcp",
+                server_name=SERVER_NAME,  # Cemengal: CEMENGAL/CEM_Workspace#12
                 server_version="1.0.0",
                 capabilities=autocad_server.server.get_capabilities(
                     notification_options=NotificationOptions(),

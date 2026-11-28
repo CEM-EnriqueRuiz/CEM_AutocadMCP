@@ -1,7 +1,7 @@
 ---
 title: "scripts — setup_claude, diag_com, live_test, test_script"
 type: module
-updated: 2026-11-04
+updated: 2026-11-28
 sources: [setup_claude.ps1, setup_claude.bat, diag_com.py, diag_com.bat, live_test.py, live_test.bat, test_script.py]
 related: [../workflows/connect-an-agent.md, ../workflows/live-test.md, ../decisions/0003-no-writes-under-acc-or-beside-scripts.md, temp-files.md]
 tags: [module, scripts, setup]
@@ -14,7 +14,7 @@ and ends with `pause`.
 
 | Script | What it does | Writes |
 |---|---|---|
-| `setup_claude.bat` → `setup_claude.ps1` | refuses an ACC folder; finds Python ≥ 3.10; creates `.venv`; `pip install -e .`; checks COM against a running AutoCAD; adds `autocad-mcp` to every Claude Desktop config it finds (`Get-ClaudeConfigs`: the Store app's `%LOCALAPPDATA%\Claude-Data\claude_<id>` since 2026-10-20, its older `Packages\Claude*\LocalCache\Roaming\Claude`, the classic `%APPDATA%\Claude`), keeping a `.bak-autocad` copy | transcript `%TEMP%\Cemengal\AutocadMCP\setup-yyyyMMdd.log`; `.venv`; Claude's config |
+| `setup_claude.bat` → `setup_claude.ps1` | refuses an ACC folder; finds Python ≥ 3.10; creates `.venv`; `pip install -e .`; checks COM against a running AutoCAD; adds `cem-autocadmcp-local` to every Claude Desktop config it finds, dropping the older `autocad-mcp` entry ([#12](../sources/issues/CEMENGAL-CEM_Workspace-12.md)) (`Get-ClaudeConfigs`: the Store app's `%LOCALAPPDATA%\Claude-Data\claude_<id>` since 2026-10-20, its older `Packages\Claude*\LocalCache\Roaming\Claude`, the classic `%APPDATA%\Claude`), keeping a `.bak-autocad` copy | transcript `%TEMP%\Cemengal\AutocadMCP\setup-yyyyMMdd.log`; `.venv`; Claude's config |
 | `diag_com.bat` → `diag_com.py` | why `GetActiveObject` fails: the generic ProgID's CLSID and `CurVer`, every `AutoCAD.Application.*` ProgID, the Running Object Table, each `GetActiveObject`, the `acad.exe` processes | `%TEMP%\Cemengal\AutocadMCP\diag-yyyyMMdd.log` |
 | `live_test.bat` → `live_test.py` | the live test through MCP stdio ([live test](../workflows/live-test.md)) | `%TEMP%\Cemengal\AutocadMCP\live-test-yyyyMMdd.log` |
 | `test_script.py` | upstream's COM smoke test: draws lines, a circle, text, polylines and an arc in the active drawing, and leaves them | nothing on disk; **modifies the drawing** |

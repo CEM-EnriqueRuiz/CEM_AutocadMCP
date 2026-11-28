@@ -1,6 +1,6 @@
 {
   "enabledMcpjsonServers": [
     "qmd",
-    "autocad-mcp"
+    "cem-autocadmcp-local"
   ]
 }

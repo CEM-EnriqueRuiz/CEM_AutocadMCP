@@ -1,6 +1,6 @@
 ---
 name: cem-autocadmcp-dev
-description: Develop CEM_AutocadMCP, the AutoCAD MCP fork — the Python stdio MCP server that drives a running AutoCAD or Civil 3D through COM (pywin32), its tools, the ProgID discovery and lazy connection, the temp-folder log helper, the setup and diagnostic scripts, and the pytest suite. Triggers "AutoCAD MCP", "CEM_AutocadMCP", "autocad-mcp", "MCP tool for AutoCAD".
+description: Develop CEM_AutocadMCP, the AutoCAD MCP fork — the Python stdio MCP server that drives a running AutoCAD or Civil 3D through COM (pywin32), its tools, the ProgID discovery and lazy connection, the temp-folder log helper, the setup and diagnostic scripts, and the pytest suite. Triggers "AutoCAD MCP", "CEM_AutocadMCP", "cem-autocadmcp-local", "MCP tool for AutoCAD".
 ---
 
 # CEM_AutocadMCP development

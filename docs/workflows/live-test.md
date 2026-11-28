@@ -1,7 +1,7 @@
 ---
 title: "Live test — through the MCP stdio server against a running AutoCAD or Civil 3D"
 type: workflow
-updated: 2026-10-24
+updated: 2026-11-28
 sources: [live_test.py, live_test.bat, "the live runs of 2026-10-24"]
 related: [test.md, connect-an-agent.md, ../concepts/com-connection.md, ../decisions/0004-reads-never-modify-the-drawing.md, ../decisions/0005-every-call-ends-inside-the-host-timeout.md]
 tags: [live, mcp, smoke-test]
@@ -14,7 +14,7 @@ tags: [live, mcp, smoke-test]
 ```
 
 `live_test.py` is an MCP client (`mcp.ClientSession` over `stdio_client`). It starts the server exactly as Claude
-Desktop does, from the `autocad-mcp` entry of Claude's config (read only), with the working folder set to
+Desktop does, from the `cem-autocadmcp-local` entry of Claude's config (read only), with the working folder set to
 `%TEMP%` so a broken install path shows up. Then, against the active drawing:
 
 1. reads the layer count straight through COM (read only), then `get_drawing_info`: the counts must match,

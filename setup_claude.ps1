@@ -169,12 +169,14 @@ foreach ($cfg in $existing) {
 import json, os, sys
 p = sys.argv[1]
 d = json.load(open(p, encoding='utf-8-sig')) if os.path.exists(p) and os.path.getsize(p) else {}
-d.setdefault('mcpServers', {})['autocad-mcp'] = {
+servers = d.setdefault('mcpServers', {})
+servers.pop('autocad-mcp', None)  # Cemengal: the entry before CEMENGAL/CEM_Workspace#12
+servers['cem-autocadmcp-local'] = {
     'command': sys.argv[2],
     'args': ['-m', 'autocad_mcp.server'],
 }
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=2)
-print('Registered autocad-mcp in', p)
+print('Registered cem-autocadmcp-local in', p)
 print('Servers now in config:', list(d['mcpServers']))
 "@ $cfg $venvPy | Out-Host
 }

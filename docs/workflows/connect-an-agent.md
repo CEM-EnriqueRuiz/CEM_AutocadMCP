@@ -1,9 +1,9 @@
 ---
 title: "Connect an agent — Claude Code through .mcp.json, Claude Desktop through the setup"
 type: workflow
-updated: 2026-11-04
+updated: 2026-11-28
 sources: [.mcp.json, .claude/settings.local.json, setup_claude.ps1, README.md, live_test.py]
-related: [../modules/scripts.md, live-test.md, ../decisions/0002-lazy-connection-and-progid-discovery.md, ../sources/commits/2026-11.md]
+related: [../modules/scripts.md, live-test.md, ../decisions/0002-lazy-connection-and-progid-discovery.md, ../sources/commits/2026-11.md, ../sources/issues/CEMENGAL-CEM_Workspace-12.md]
 tags: [claude, setup]
 ---
 
@@ -15,11 +15,13 @@ The tracked `.mcp.json` declares the server, and the tracked `.claude/settings.l
 nothing to register:
 
 ```json
-"autocad-mcp": { "type": "stdio", "command": ".venv/Scripts/python.exe", "args": ["-m", "autocad_mcp.server"] }
+"cem-autocadmcp-local": { "type": "stdio", "command": ".venv/Scripts/python.exe", "args": ["-m", "autocad_mcp.server"] }
 ```
 
 The path is relative because Claude Code starts a project server with the project as its working directory, so the
-entry works from any checkout ([why](../sources/commits/2026-11.md)). The `.venv` is not tracked: a fresh checkout
+entry works from any checkout ([why](../sources/commits/2026-11.md)). The entry is named after the repo, with
+`-local` because it runs on this computer ([#12](../sources/issues/CEMENGAL-CEM_Workspace-12.md)); its tools reach Claude Code as
+`mcp__cem-autocadmcp-local__<tool>`. The `.venv` is not tracked: a fresh checkout
 must build it first, and until then this server does not start. `setup_claude.bat` builds it, and also registers
 the server with Claude Desktop (below).
 
@@ -27,10 +29,10 @@ the server with Claude Desktop (below).
 
 1. Clone the repo to a **local disk** (not under `C:\DC\ACCDocs`: the setup refuses it).
 2. Double-click `setup_claude.bat`. It builds `.venv`, installs the package editable, checks COM, and adds
-   this to Claude Desktop's config, keeping a `.bak-autocad` copy:
+   this to Claude Desktop's config, keeping a `.bak-autocad` copy and removing the older `autocad-mcp` entry:
 
    ```json
-   "autocad-mcp": {
+   "cem-autocadmcp-local": {
      "command": "D:\\repos\\Cemengal\\CEM_IA\\CEM_AutocadMCP\\.venv\\Scripts\\python.exe",
      "args": ["-m", "autocad_mcp.server"]
    }
