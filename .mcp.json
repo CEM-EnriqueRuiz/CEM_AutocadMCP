@@ -1,6 +1,35 @@
 {
   "mcpServers": {
-    "qmd": { "type": "http", "url": "http://127.0.0.1:8181/mcp" },
-    "cem-autocadmcp-local": { "type": "stdio", "command": ".venv/Scripts/python.exe", "args": ["-m", "autocad_mcp.server"] }
+    "cem-api": {
+      "type": "http",
+      "url": "https://nes.tail774a7a.ts.net:7443/mcp",
+      "headers": {
+        "X-Cem-Agent": "CEM_AutocadMCP",
+        "X-Cem-Machine": "${COMPUTERNAME}.${CEM_SESSION:-1}"
+      }
+    },
+    "cem-api-local": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://localhost/mcp",
+        "--header",
+        "X-Cem-Agent:CEM_AutocadMCP",
+        "--header",
+        "X-Cem-Machine:${COMPUTERNAME}.${CEM_SESSION:-1}"
+      ],
+      "env": {
+        "NODE_EXTRA_CA_CERTS": "${CEM_API_CERT:-..\\..\\CEM_API\\certs\\localhost-cert.pem}"
+      }
+    },
+    "cem-autocadmcp-local": {
+      "type": "stdio",
+      "command": ".venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "autocad_mcp.server"
+      ]
+    }
   }
 }

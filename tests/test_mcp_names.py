@@ -2,6 +2,7 @@
 `cem-autocadmcp-local` (it runs on the user's computer), the server's own name is `cem-autocadmcp`."""
 import json
 import re
+import subprocess
 from pathlib import Path
 
 from autocad_mcp import server as server_module
@@ -20,10 +21,16 @@ def test_mcp_json_declares_the_local_entry():
     assert servers[ENTRY]["args"] == ["-m", "autocad_mcp.server"]
 
 
-def test_tracked_claude_settings_enable_the_local_entry():
-    enabled = json.loads((REPO / ".claude" / "settings.local.json").read_text(encoding="utf-8"))["enabledMcpjsonServers"]
-    assert ENTRY in enabled
-    assert "autocad-mcp" not in enabled
+def test_claude_settings_are_per_machine_not_tracked():
+    # `.claude/settings.local.json` (which enables the MCP entries) is generated on each machine by the root's
+    # readiness --fix (CEMENGAL/CEM_Workspace#19), so the repo only ignores it and never pins its contents.
+    ignored = (REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert ".claude/settings.local.json" in [line.strip() for line in ignored]
+    tracked = subprocess.run(
+        ["git", "ls-files", "--", ".claude/settings.local.json"],
+        cwd=REPO, capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    assert tracked == ""
 
 
 def test_server_declares_its_own_name():
