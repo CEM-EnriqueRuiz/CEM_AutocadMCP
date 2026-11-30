@@ -15,10 +15,10 @@ This file is `AGENTS.md` in every Cemengal repo that works on the CEM platform, 
    your task. Read them in every session: they can change between sessions.
 
 **Your box is your only knowledge.**
-- **Never use other sources:** not qmd, the Cemengal root wiki, or a `docs/` folder.
+- **Never use other sources:** not the Cemengal root wiki, or a `docs/` folder.
 - **A parent folder's `CLAUDE.md`:** Claude Code may also load one (the Cemengal root's, when this repo sits in that
   workspace). Its instructions don't apply to your work here; this file's do. The same goes for that folder's MCP
-  servers, such as qmd: don't use them here.
+  servers: don't use them here.
 
 ## Who you are
 - **The MCP server `cem-api`** (`.mcp.json`) is production's CEM_API, reached through the VPN. It knows you by three
@@ -59,7 +59,7 @@ This file is `AGENTS.md` in every Cemengal repo that works on the CEM platform, 
    - **Cite** its path and page.
    - This order was measured best (CEM_Agents' retrieval evaluation, 2026-11-25): every answer right, with the fewest
      calls.
-5. **Never use** qmd, a local `docs/` folder or another repo's files for this agent's knowledge.
+5. **Never use** a local `docs/` folder or another repo's files for this agent's knowledge.
 
 ## Editing a shared file: occupy, edit, release
 A shared file is one of your skill-wiki pages, or a source file of any type in the shared working paths. Its path is the same on
