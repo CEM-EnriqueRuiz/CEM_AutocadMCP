@@ -222,3 +222,51 @@ overrides this file.
    ```
    Type it exactly. A typo, or a value type other than String, can stop Desktop Connector from starting (Autodesk's
    Desktop Connector admin deployment guide).
+8. **This computer's Claude Code traces, for CEM_ProductionGuard.** The guard already measures every agent's work on
+   the server. With this step it also sees Claude Code's own steps on this computer: each model call (its time and
+   tokens) and each tool call (its name, time and outcome).
+   - **What is kept:** names, times, token counts and codes. Prompts and Claude's answers are never sent; commands,
+     file contents, and your account's email and ids are dropped on arrival.
+   - **Where it goes:** the guard's Collector on the server, only through the VPN.
+   - **Once per computer,** in a PowerShell window like the one you start Claude Code from. It writes Claude Code's
+     user settings, keeping the old file as `settings.json.bak`, and a helper that names each session's agent and
+     computer:
+     ```powershell
+     $helper = "$HOME\.cem\otel_headers.ps1"
+     New-Item -ItemType Directory -Force (Split-Path $helper) | Out-Null
+     Set-Content -Encoding ascii -Path $helper -Value @(
+         '# CEM_ProductionGuard: Claude Code''s otelHeadersHelper (AGENTS.md, "Setting up a computer", step 8).'
+         '$h = @{ "x-cem-machine" = $env:COMPUTERNAME + "." + $(if ($env:CEM_SESSION) { $env:CEM_SESSION } else { "1" }) }'
+         'try {'
+         '    $d = Get-Item -LiteralPath $(if ($env:CLAUDE_PROJECT_DIR) { $env:CLAUDE_PROJECT_DIR } else { $PWD.Path })'
+         '    while ($d -and -not (Test-Path -LiteralPath (Join-Path $d.FullName ".mcp.json"))) { $d = $d.Parent }'
+         '    if ($d) { $a = ([IO.File]::ReadAllText((Join-Path $d.FullName ".mcp.json")) | ConvertFrom-Json).mcpServers."cem-api".headers."X-Cem-Agent" }'
+         '    if ($a) { $h["x-cem-agent"] = [string]$a }'
+         '} catch {}'
+         '$h | ConvertTo-Json -Compress'
+     )
+     $vars = [ordered]@{
+         CLAUDE_CODE_ENABLE_TELEMETRY = '1'; CLAUDE_CODE_ENHANCED_TELEMETRY_BETA = '1'; OTEL_TRACES_EXPORTER = 'otlp'
+         OTEL_EXPORTER_OTLP_PROTOCOL = 'http/protobuf'; OTEL_EXPORTER_OTLP_ENDPOINT = 'http://nes.tail774a7a.ts.net:4318'
+         OTEL_LOG_TOOL_DETAILS = '1'; OTEL_RESOURCE_ATTRIBUTES = 'deployment.environment=production'
+     }
+     $command = '"C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "' + ($helper -replace '\\', '/') + '"'
+     foreach ($dir in @("$HOME\.claude", $env:CLAUDE_CONFIG_DIR) | Where-Object { $_ } | Select-Object -Unique) {
+         New-Item -ItemType Directory -Force $dir | Out-Null
+         $file = Join-Path $dir 'settings.json'
+         $s = New-Object PSObject
+         if ((Test-Path $file) -and ([IO.File]::ReadAllText($file)).Trim()) {
+             Copy-Item $file "$file.bak" -Force
+             $s = [IO.File]::ReadAllText($file) | ConvertFrom-Json
+         }
+         if ($null -eq $s.env) { $s | Add-Member -NotePropertyName env -NotePropertyValue (New-Object PSObject) }
+         foreach ($k in $vars.Keys) { $s.env | Add-Member -NotePropertyName $k -NotePropertyValue $vars[$k] -Force }
+         $s | Add-Member -NotePropertyName otelHeadersHelper -NotePropertyValue $command -Force
+         [IO.File]::WriteAllText($file, ($s | ConvertTo-Json -Depth 50))
+     }
+     ```
+   - **Check it:** `Test-NetConnection nes.tail774a7a.ts.net -Port 4318` says `TcpTestSucceeded : True`. In a repo's
+     folder, `powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.cem\otel_headers.ps1"` prints its agent and
+     this computer.
+   - **It starts with the next Claude Code session.** Restart the ones that are open.
+   - **To stop it,** delete those `env` entries and `otelHeadersHelper` from that `settings.json`.
