@@ -20,7 +20,7 @@
         "X-Cem-Machine:${COMPUTERNAME}.${CEM_SESSION:-1}"
       ],
       "env": {
-        "NODE_EXTRA_CA_CERTS": "${CEM_API_CERT:-..\\..\\CEM_API\\certs\\localhost-cert.pem}"
+        "NODE_EXTRA_CA_CERTS": "${CEM_API_CERT:-..\\..\\CEM_APIProxy\\certs\\localhost-cert.pem}"
       }
     },
     "cem-autocadmcp-local": {
