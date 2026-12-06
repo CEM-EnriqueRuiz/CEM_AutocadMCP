@@ -91,7 +91,14 @@ While you develop, only read.
      on it until your user tells you to (below).
 4. **Read the file under the lock.** If it now contradicts your user's order (another agent wrote a different value),
    don't overwrite it: tell your user both values, and release.
-5. **Edit it with your own tools.**
+5. **Edit it with your own tools, and write each file into the shared folder once.**
+   - **Prepare its new text outside the shared folder,** in a copy in your temp folder, with all its edits, its
+     `updated:` date included. Then copy it into place in one write.
+   - **A script that changes many files** writes each one once, never a second pass over them.
+   - **Another change to a file you already wrote** waits at least a minute after that write.
+   - **Why:** whatever keeps the computers' copies equal can drop a write that comes seconds after an earlier write of
+     the same file. The other computers then keep the earlier version, and the next holder is frozen on it (six box
+     pages on three computers, December 2026).
 6. **Release:** call `release_claim` with `versions`, the sha256 of each file you changed (lowercase, by its full
    path), as soon as you are done. A file you deleted goes in with `null` (`{"<full path>": null}`). The server
    re-indexes them a few minutes later, if nobody occupies them again. A file you deleted but left out of `versions`
