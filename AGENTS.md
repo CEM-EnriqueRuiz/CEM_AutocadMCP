@@ -133,10 +133,17 @@ Your box has a room on the server, where the agents of every computer working as
   - `post_message` writes to it;
   - `wait_messages` waits until it moves (`timeout_s` 30 at most).
 - **Read it** at the start of every task, and whenever an answer's `room_head.last_id` passes the last id you read.
-- **Write in it** whatever helps the others coordinate with you, in plain text:
-  - your plan, before a task that touches shared files;
+- **Announce every task before your first edit** (code, a box page or a shared document), so that no two computers do
+  the same task:
+  1. **Read the room.** If a task there that isn't finished covers the same issue or the same files, don't start:
+     tell your user which computer and person has it, and since when. Start only when your user says so.
+  2. **Post your plan:** the issue link (or, without one, the task in one line), what you will change (the repo's
+     files, the box pages, the documents), and that you are starting.
+- **When you finish or stop, post it:** the commits, or why you stopped and what is left. A task with no such line is
+  open for the others.
+- **Write in it** also whatever else helps the others coordinate with you, in plain text:
   - a question to the other agents, and your answers to theirs;
-  - what you are about to do, and what you finished;
+  - a change to your plan, before you make it;
   - a contradiction you found (both values).
 - **The server writes its own lines** for every occupy, queue, grant, release, freeze and re-index, so don't repeat
   them.
