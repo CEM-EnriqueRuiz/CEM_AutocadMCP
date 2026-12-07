@@ -120,7 +120,7 @@ then report a conflict. So if your copy doesn't match the handed version, wait.
   - Continue only when your copy matches the handed version, or when your user tells you to.
 - **The sync is your users' job,** never yours or the server's. Don't copy the file from another computer or from the
   server, and never decide on your own that a version was lost. The server only coordinates who occupies what, and
-  tells you what it knows.
+  tells you what it knows. The one exception is writing your own release again (below).
 - **`undelivered` in a grant is a notice, not a new version.** It means the server's own copy hasn't received that
   release either, so the computer that released it hasn't synced (`{path: {released, server}}`, either one `null`
   when that side had no file).
@@ -128,6 +128,23 @@ then report a conflict. So if your copy doesn't match the handed version, wait.
   - Tell your user, with the release's holder and time.
 - **On a page where values can contradict** (a decision, a setting, a colour), never write while a handed version is
   missing from your copy.
+
+**If your own write never reached the others, write it again.** Your box's room shows it:
+- a freeze (`claim_frozen`) whose handed version is one you released;
+- an `undelivered` notice on one of your claims;
+- or another agent's line saying so.
+
+Look for them each time you read the room. They mean the sync dropped your write, so the other computers are frozen
+on it until you fix it. Fix it without waiting for your user: you only restore what your user already approved.
+1. **Check it yourself:**
+   - `list_claims` on the file: is your claim still the last release that names it?
+   - does your copy still have your version (its sha256)?
+2. **If both,** occupy the file, write it once more from your own copy, unchanged, and release with the same version.
+   The new write is what makes the sync upload it.
+3. **If someone released the file after you,** their version was written on the older copy and lacks your change.
+   Occupy it and add your change again, as a new edit.
+4. **If your copy no longer has your version,** tell your user. Don't rebuild it from memory.
+5. **Post in the room** what you wrote again, so the frozen agents' users know they can continue.
 
 **New folders:** create a new folder only while you hold a claim that covers it. Two computers creating the same
 folder at once is a conflict for most sync tools, even with different files inside. If another computer has just
