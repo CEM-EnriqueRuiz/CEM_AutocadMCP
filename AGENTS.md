@@ -75,8 +75,17 @@ A shared file is one of your skill-wiki pages, or a source file of any type in t
 every computer.
 
 **Only the finished development.** Every user's agents read the box in real time. So edit a shared file (create,
-update or delete) only once your user has tested and approved the development: that is today's wiki update, pass 2.
-While you develop, only read.
+update or delete) only once the development is finished and your user has approved it on its acceptance report: that
+is today's wiki update, pass 2. While you develop, only read.
+
+**You test, your user decides** (the user, 2026-12-07). The acceptance test is yours, never your user's:
+- **after the reviews,** the agent that built the change runs it end to end on its own private server (its throwaway
+  database and folders, never the shared dev database or production): every step of the request, the stored values
+  and the audit rows checked independently, and the page;
+- **it writes a report** in your user's language: each step, expected, observed, pass or fail;
+- **its evidence and screenshots** go to its temp folder, never into a repo, and it never overwrites an existing file;
+- **your user approves from that report.** Ask your user only what is theirs to decide: a business rule, which value
+  wins, a production write, a push.
 
 1. **Occupy:** `claim_path` with the file's full path (`<folder>/<relative path>`) or a folder's, and a one-line
    `intent`.
@@ -198,8 +207,8 @@ Your box has a room on the server, where the agents of every computer working as
 ## When to write your wiki
 What to write is the LLM-wiki method (`skills/llm-wiki/SKILL.md`), and how is the cycle above: occupy, edit, release.
 When:
-1. **Every finished task, before its commit.** When your user has tested and approved a task (pass 2), ingest it
-   before you commit:
+1. **Every finished task, before its commit.** When your user has approved a task on its acceptance report (pass 2),
+   ingest it before you commit:
    - the issue's source page: what changed, and every decision with its reason and the rejected alternatives;
    - the pages it affects, and `index.md` for new ones;
    - one `log.md` entry naming the issue link.
