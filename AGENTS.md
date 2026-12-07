@@ -34,6 +34,12 @@ This file is `AGENTS.md` in every Cemengal repo that works on the CEM platform, 
   and never act from memory or from an old copy of a page.
 - **`cem-api-local`** is a CEM_API on your own computer, for testing a development only when your user asks.
   Never use it for your box, a claim or the room, and never fall back to it when `cem-api` fails.
+- **The databases only through a CEM_API service and its MCP** (the user, 2026-12-07). It is a principle:
+  - never SQL, a database driver, a database console or a copy of a database file;
+  - never an ad hoc REST script, or Chrome on cemengal.app, to read or change data;
+  - only CEM_DataManager has the MCP's write tools; every other agent's MCP is read-only, so a fix you find goes to it
+    as a hand-off;
+  - what your MCP lacks is an issue in the CEM_API service that owns the data, never a workaround.
 
 ## Find your knowledge
 1. **`get_rag` on your box first.** It lists your box's indexes, and each one's `folder`.
