@@ -90,6 +90,11 @@ acceptance report: that is today's wiki update, pass 2. While you develop, only 
 - **your user approves from that report.** Ask your user only what is theirs to decide: a business rule, which value
   wins, a production write, a push.
 
+**Every test runs on every computer** (the user, 2026-12-08). No test in a repo's suite reads a file from `CEM_Test`,
+`DOC_ROOT`, ACC or anywhere else that isn't committed in its repo or a sibling repo: it builds its input (a temp file,
+a small made-up fixture or a mock). A skip is only for a live service, and names it; a check on real files is a
+hand-run bench outside the suite.
+
 1. **Occupy:** `claim_path` with the file's full path (`<folder>/<relative path>`) or a folder's, and a one-line
    `intent`.
 2. **If it's `queued`, someone else holds it:**
