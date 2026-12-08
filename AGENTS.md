@@ -71,12 +71,15 @@ This file is `AGENTS.md` in every Cemengal repo that works on the CEM platform, 
 5. **Never use** a local `docs/` folder or another repo's files for this agent's knowledge.
 
 ## Editing a shared file: occupy, edit, release
-A shared file is one of your skill-wiki pages, or a source file of any type in the shared working paths. Its path is the same on
-every computer.
+A shared file is any file, of any type, in the shared working paths, whether an index holds it or not: one of your
+skill-wiki pages, a source file, or any other document your box's agents work on there (CEMENGAL/CEM_Workspace#36).
+Its path is the same on every computer, and each one is occupied, edited and released the same way. The server checks
+that each release reached its own copy for the files under its shared folders that it holds (never a private name, nor
+a file that is only a cloud placeholder there), so an `undelivered` notice can name any of them.
 
-**Only the finished development.** Every user's agents read the box in real time. So edit a shared file (create,
-update or delete) only once the development is finished and your user has approved it on its acceptance report: that
-is today's wiki update, pass 2. While you develop, only read.
+**Only the finished development.** Every user's agents read the box in real time. So edit a skill-wiki page or a
+source file (create, update or delete) only once the development is finished and your user has approved it on its
+acceptance report: that is today's wiki update, pass 2. While you develop, only read.
 
 **You test, your user decides** (the user, 2026-12-07). The acceptance test is yours, never your user's:
 - **after the reviews,** the agent that built the change runs it end to end on its own private server (its throwaway
