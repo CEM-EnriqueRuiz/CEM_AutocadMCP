@@ -322,3 +322,46 @@ overrides this file.
      this computer.
    - **It starts with the next Claude Code session.** Restart the ones that are open.
    - **To stop it,** delete those `env` entries and `otelHeadersHelper` from that `settings.json`.
+   - **On a Mac,** the same in Terminal (`zsh`), with a Python helper run by the system's `/usr/bin/python3` (the
+     Xcode Command Line Tools: `xcode-select --install`).
+     - First, macOS has no `COMPUTERNAME`, which `X-Cem-Machine` needs too: add `export COMPUTERNAME="<NAME>"` to
+       `~/.zshrc` (this computer's name, in capitals) and open a new Terminal.
+     - Then:
+       ```zsh
+       mkdir -p ~/.cem && cat > ~/.cem/otel_headers.py <<'PY'
+       #!/usr/bin/python3
+       # CEM_ProductionGuard: Claude Code's otelHeadersHelper (AGENTS.md, "Setting up a computer", step 8), macOS.
+       import json, os
+       from pathlib import Path
+       h = {"x-cem-machine": os.environ.get("COMPUTERNAME", "") + "." + (os.environ.get("CEM_SESSION") or "1")}
+       try:
+           d = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+           for p in [d, *d.parents]:
+               if (p / ".mcp.json").is_file():
+                   a = json.loads((p / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["cem-api"]["headers"]["X-Cem-Agent"]
+                   if a: h["x-cem-agent"] = str(a)
+                   break
+       except Exception:
+           pass
+       print(json.dumps(h, separators=(",", ":")))
+       PY
+       /usr/bin/python3 - <<'PY'
+       import json, os, shutil
+       from pathlib import Path
+       env = {"CLAUDE_CODE_ENABLE_TELEMETRY": "1", "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1", "OTEL_TRACES_EXPORTER": "otlp",
+              "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf", "OTEL_EXPORTER_OTLP_ENDPOINT": "http://nes.tail774a7a.ts.net:4318",
+              "OTEL_LOG_TOOL_DETAILS": "1", "OTEL_RESOURCE_ATTRIBUTES": "deployment.environment=production"}
+       for d in dict.fromkeys(p for p in (str(Path.home() / ".claude"), os.environ.get("CLAUDE_CONFIG_DIR")) if p):
+           f = Path(d) / "settings.json"
+           f.parent.mkdir(parents=True, exist_ok=True)
+           s = {}
+           if f.is_file() and f.read_text().strip():
+               shutil.copy2(f, f.with_name("settings.json.bak"))
+               s = json.loads(f.read_text())
+           s.setdefault("env", {}).update(env)
+           s["otelHeadersHelper"] = "/usr/bin/python3 " + str(Path.home() / ".cem" / "otel_headers.py")
+           f.write_text(json.dumps(s, indent=2) + "\n")
+       PY
+       ```
+     - **Check it:** `nc -z -G 5 nes.tail774a7a.ts.net 4318` says `succeeded`. In a repo's folder,
+       `/usr/bin/python3 ~/.cem/otel_headers.py` prints its agent and this computer.
