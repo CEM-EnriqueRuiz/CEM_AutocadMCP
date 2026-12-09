@@ -23,8 +23,8 @@ This file is `AGENTS.md` in every Cemengal repo that works on the CEM platform, 
   servers: don't use them here.
 
 ## Who you are
-- **The MCP server `cem-api`** (`.mcp.json`) is production's CEM_API, reached through the VPN. It knows you by three
-  things:
+- **The MCP server `cem-api`** (`.mcp.json`) is production's CEM_API, reached only through the VPN, at
+  `https://vpn.cemengal.app/mcp`. It knows you by three things:
   - **your person:** the login of the user you work for. The first time this computer uses `cem-api`, your client opens
     the browser; your user signs in to CEM and clicks «Autorizar». The client keeps the token after that.
   - **your box:** `X-Cem-Agent`, set by this repo's `.mcp.json`;
@@ -250,25 +250,13 @@ overrides this file.
 ## Setting up a computer (for the user, once)
 1. **Tailscale.** Install it and sign in with the same account as the server (`nes`). Test it with
    `ping nes.tail774a7a.ts.net`.
-2. **Trust the server's certificate, only while it is self-signed.** Production's VPN certificate is a self-signed
-   one until Tailscale's HTTPS certificates are turned on; its fingerprint is in CEMENGAL/CEM_Workspace#13. A computer
-   that trusted the pilot's certificate (port 8443) does this again: production's is a different one.
-   - First, save it. This prints its SHA-256 fingerprint:
-     ```powershell
-     $tcp = New-Object Net.Sockets.TcpClient("nes.tail774a7a.ts.net", 7443)
-     $ssl = New-Object Net.Security.SslStream($tcp.GetStream(), $false, { $true })
-     $ssl.AuthenticateAsClient("nes.tail774a7a.ts.net")
-     $crt = New-Object Security.Cryptography.X509Certificates.X509Certificate2($ssl.RemoteCertificate)
-     $crt.GetCertHashString([Security.Cryptography.HashAlgorithmName]::SHA256)
-     "-----BEGIN CERTIFICATE-----`n" + [Convert]::ToBase64String($crt.RawData, "InsertLineBreaks") + "`n-----END CERTIFICATE-----" | Set-Content -Encoding ascii "$HOME\cem-server-cert.pem"
-     $tcp.Close()
-     ```
-   - Compare the fingerprint with the one in the issue. **If it differs, stop:** delete `$HOME\cem-server-cert.pem` and
-     tell the architect.
-   - Only if it is equal, trust it, then open a new terminal:
-     ```powershell
-     [Environment]::SetEnvironmentVariable("NODE_EXTRA_CA_CERTS", "$HOME\cem-server-cert.pem", "User")
-     ```
+2. **Nothing to trust.** The VPN door, `https://vpn.cemengal.app`, has a public certificate (Let's Encrypt) since
+   CEMENGAL/CEM_Workspace#41. A computer that trusted the old self-signed one (port 7443) drops it, then opens a new
+   terminal:
+   ```powershell
+   if ([Environment]::GetEnvironmentVariable("NODE_EXTRA_CA_CERTS", "User") -eq "$HOME\cem-server-cert.pem") { [Environment]::SetEnvironmentVariable("NODE_EXTRA_CA_CERTS", $null, "User") }
+   Remove-Item "$HOME\cem-server-cert.pem" -ErrorAction SilentlyContinue
+   ```
 3. **Sign in, once per computer.** Pull this repo, open Claude Code in it (from a new terminal), and approve the `cem-api`
    MCP server when it asks.
    - The browser opens on the server's login: sign in with your CEM account and click «Autorizar». Claude Code keeps

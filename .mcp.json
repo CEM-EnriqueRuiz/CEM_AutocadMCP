@@ -2,7 +2,7 @@
   "mcpServers": {
     "cem-api": {
       "type": "http",
-      "url": "https://nes.tail774a7a.ts.net:7443/mcp",
+      "url": "https://vpn.cemengal.app/mcp",
       "headers": {
         "X-Cem-Agent": "CEM_AutocadMCP",
         "X-Cem-Machine": "${COMPUTERNAME}.${CEM_SESSION:-1}"
