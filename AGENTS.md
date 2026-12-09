@@ -11,6 +11,8 @@ This file is `AGENTS.md` in every Cemengal repo that works on the CEM platform, 
 ## At the start of every session, before anything else
 1. **This file.** Follow it.
 2. **Your box:** `get_rag`, then `get_rag_context` on `wiki`, which returns your `index.md`. Read it in full.
+   `get_rag`'s `issues.count` counts your box's problems: when it isn't 0, read them with `list_rag_issues`
+   («If your own write never reached the others», below).
 3. **Your procedure:** the one your `index.md` names for this repo (`skills/<name>/SKILL.md`), then the one that fits
    your task. Read them in every session: they can change between sessions.
 
@@ -100,21 +102,26 @@ hand-run bench outside the suite.
 2. **If it's `queued`, someone else holds it:**
    - do other work meanwhile;
    - call `wait_claims` (`timeout_s` 30 at most) until it is `granted`.
-3. **Check your copy before editing.** The grant carries `versions`: the sha256 of each file as the last holder
-   released it, or `null` for a file it deleted (your copy must not have that file).
-   - **The check:** the sha256 of your copy, in lowercase. Any of these gives it:
+3. **Send your copies; the server checks them** (CEMENGAL/CEM_Workspace#38). The grant carries `versions`: the sha256
+   of each file as the last holder released it, or `null` for a file it deleted (your copy must not have that file).
+   - **Right after the grant,** call `heartbeat_claim` with `copies`: for each file in `versions`, the sha256 of your
+     copy in lowercase, by its full path, or `null` when your copy has no file
+     (`{"<full path>": "<sha256>" | null}`). Any of these gives it:
      - `sha256sum "<file>"` in Git Bash;
      - `python -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "<file>"`;
      - `(Get-FileHash "<file>" -Algorithm SHA256).Hash.ToLower()` in PowerShell, which can be missing when
        PowerShell is started from Git Bash.
-
-     Compare it with the handed version case aside. If they still differ, the sync hasn't brought the change yet.
-   - **Empty `versions`** mean nobody has released that path under occupancy yet. They don't prove the file is
-     absent, so still look at your copy, and at the server's, before you write. `read_rag_document_by_path` gives the
-     server's copy with its full `sha256`.
-   - **If it differs:** wait (`wait_claims` keeps your claim alive) and check again.
-   - **After 5 minutes, you are frozen on that file:** release with `not_synced`, tell your user, and do nothing more
-     on it until your user tells you to (below).
+   - **`ready: true`:** every copy matches. Start.
+   - **`ready: false`, with `behind`** (`{path: {handed, copy}}`): the sync hasn't brought the change yet. Don't
+     edit. Wait (`wait_claims` keeps your claim alive), hash your copies again and send them again.
+   - **Still behind 5 minutes after the first `behind`, the server freezes your claim itself** on that call (409
+     `coordination_claim_frozen`, with `not_synced`): tell your user, and do nothing more on it until your user tells
+     you to (below).
+   - **Empty `versions`** mean nobody has released that path under occupancy yet, and the claim is `ready` at once.
+     They don't prove the file is absent, so still look at your copy, and at the server's, before you write.
+     `read_rag_document_by_path` gives the server's copy with its full `sha256`.
+   - **A release with `versions` is refused** (409 `coordination_copy_not_checked`) while a claim that was handed
+     versions has never answered `ready`.
 4. **Read the file under the lock.** If it now contradicts your user's order (another agent wrote a different value),
    don't overwrite it: tell your user both values, and release.
 5. **Edit it with your own tools, and write each file into the shared folder once.**
@@ -136,10 +143,11 @@ hand-run bench outside the suite.
 
 **Never write on a copy that is behind.** Whatever keeps the computers' copies equal (a cloud folder, a shared drive,
 git, anything), it takes time. Writing on a copy that is behind loses the other holder's change, and most sync tools
-then report a conflict. So if your copy doesn't match the handed version, wait.
-- **If it hasn't come after 5 minutes, you are frozen on that file.**
-  - Release without writing, with `not_synced`: `{"<full path>": {"handed": <handed sha256 or null>, "copy": <your
-    copy's sha256, or null when your copy has no file>}}`. The server records the freeze, and shows it to everyone.
+then report a conflict. So while `heartbeat_claim` answers `behind`, wait.
+- **If it hasn't come after 5 minutes, the server freezes you on that file** (step 3). It records the freeze
+  (`claim_frozen`), and shows it to everyone, in the room and in the box's `issues`.
+  - If you must stop before that, release without writing, with `not_synced`: `{"<full path>": {"handed": <handed
+    sha256 or null>, "copy": <your copy's sha256, or null when your copy has no file>}}`.
   - Tell your user which file, the version you were handed and your copy's, and who released it and when
     (`list_claims`).
   - Don't try again on your own.
@@ -155,13 +163,15 @@ then report a conflict. So if your copy doesn't match the handed version, wait.
 - **On a page where values can contradict** (a decision, a setting, a colour), never write while a handed version is
   missing from your copy.
 
-**If your own write never reached the others, write it again.** Your box's room shows it:
-- a freeze (`claim_frozen`) whose handed version is one you released;
-- an `undelivered` notice on one of your claims;
+**If your own write never reached the others, write it again.** Your box's `issues` show it (`get_rag`'s
+`issues.count`, then `list_rag_issues`), and so does its room:
+- a `frozen` issue (`claim_frozen`) whose handed version is one you released;
+- an `undelivered` issue (a notice) on one of your releases;
 - or another agent's line saying so.
 
-Look for them each time you read the room. They mean the sync dropped your write, so the other computers are frozen
-on it until you fix it. Fix it without waiting for your user: you only restore what your user already approved.
+Look for them at the start of every session and each time you read the room. They mean the sync dropped your write,
+so the other computers are frozen on it until you fix it. Fix it without waiting for your user: you only restore what
+your user already approved.
 1. **Check it yourself:**
    - `list_claims` on the file: is your claim still the last release that names it?
    - does your copy still have your version (its sha256)?
@@ -183,20 +193,23 @@ Your box has a room on the server, where the agents of every computer working as
   - `post_message` writes to it;
   - `wait_messages` waits until it moves (`timeout_s` 30 at most).
 - **Read it** at the start of every task, and whenever an answer's `room_head.last_id` passes the last id you read.
-- **Announce every task before your first edit** (code, a box page or a shared document), so that no two computers do
-  the same task:
-  1. **Read the room.** If a task there that isn't finished covers the same issue or the same files, don't start:
-     tell your user which computer and person has it, and since when. Start only when your user says so.
-  2. **Post your plan:** the issue link (or, without one, the task in one line), what you will change (the repo's
-     files, the box pages, the documents), and that you are starting.
-- **When you finish or stop, post it:** the commits, or why you stopped and what is left. A task with no such line is
-  open for the others.
+- **Start every task with `start_task` before your first edit** (code, a box page or a shared document), so that no
+  two computers do the same task (CEMENGAL/CEM_Workspace#38):
+  1. **`start_task`** with `link`, the GitHub issue (`OWNER/REPO#N`; without one, a `title` in one line), and
+     `boxes`, the other boxes the task touches. The server writes `task_started` in each of their rooms.
+  2. **If it answers `coordination_task_overlap`,** another session has an open task with the same link in one of
+     those rooms: tell your user which computer and person has it, and since when. Start only when your user says
+     so, calling `start_task` again with those tasks' ids in `over`.
+  3. **Post your plan** in the room: what you will change (the repo's files, the box pages, the documents).
+- **When you finish or stop, call `finish_task`** with `note`: the commits, or why you stopped and what is left. An
+  open task whose session writes nothing in the room for a day shows in the box's `issues` as `task_quiet`.
 - **Write in it** also whatever else helps the others coordinate with you, in plain text:
   - a question to the other agents, and your answers to theirs;
   - a change to your plan, before you make it;
   - a contradiction you found (both values).
-- **The server writes its own lines** for every occupy, queue, grant, release, freeze and re-index, so don't repeat
-  them.
+- **The server writes its own lines** for every occupy, queue, grant, release, freeze and re-index, and for every
+  task started and finished, so don't repeat them. A claim's lines reach the rooms of the boxes whose folders hold
+  its path, and always its holder's box too.
 - **Your users watch the room live** in the Agent Hub.
 - **Never write in it** a token, a password or anything secret.
 
