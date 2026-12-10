@@ -270,16 +270,20 @@ as a draw.io diagram (CEMENGAL/CEM_Workspace#48). Your users read it in the Agen
   once your user has approved it (only the finished development).
 - **If what you needed was missing or wrong,** fix it the same way, and say so in your report.
 
-## When to write your wiki
+## When to write your wiki, your tests and your schema
 What to write is the LLM-wiki method (`skills/llm-wiki/SKILL.md`), and how is the cycle above: occupy, edit, release.
 When:
 1. **Every finished task, before its commit.** When your user has approved a task on its acceptance report (pass 2),
    ingest it before you commit:
    - the issue's source page: what changed, and every decision with its reason and the rejected alternatives;
    - the pages it affects, and `index.md` for new ones;
-   - one `log.md` entry naming the issue link.
+   - one `log.md` entry naming the issue link;
+   - **your tests** («Your tests»): a page for each behaviour the task added or changed, and the page of each
+     behaviour it removed deleted or corrected;
+   - **your schema** («Your schema»): `workflow.drawio` again whenever the task changed a step of your workflow
+     (added, removed, reordered, or moved between code and a model). If it changed none, say so in the `log.md` entry.
 
-   Then commit with the same link. Never commit a task whose wiki update isn't released yet.
+   Then commit with the same link. Never commit a task whose wiki, tests and schema updates aren't released yet.
 2. **A task that ends without a commit.** A decision, a lesson, an answer worth keeping: before you finish, ask
    yourself whether it holds lasting knowledge. If it does, propose the update to your user, and write it after their
    OK.
