@@ -297,8 +297,14 @@ When:
 overrides this file.
 
 ## Setting up a computer (for the user, once)
-1. **Tailscale.** Install it and sign in with the same account as the server (`nes`). Test it with
-   `ping vpn.cemengal.app`, the server's name inside the VPN (CEMENGAL/CEM_Workspace#49).
+1. **The VPN** (CEMENGAL/CEM_Workspace#51). The VPN is the office network, extended by its router's WireGuard.
+   - **In the office, nothing to install:** a computer on the office network reaches the server directly.
+   - **Outside the office:** install WireGuard (`wireguard.com`), import the client configuration your administrator
+     gives this computer, and keep that tunnel on while you work.
+     - Each computer has its own configuration, with its own keys. Never copy it to another computer, and never paste
+       its keys anywhere.
+   - **Tailscale is no longer used.**
+   - **Test it** with `ping vpn.cemengal.app`, the server's name inside the VPN.
    - **If that name doesn't resolve here while other computers reach it,** this network's router drops DNS answers
      that point to a private address (its DNS rebinding protection). Exempt `cemengal.app` from it on the router, or
      use encrypted DNS on this computer (Windows: DNS over HTTPS with `1.1.1.1`).
