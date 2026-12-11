@@ -298,7 +298,10 @@ overrides this file.
 
 ## Setting up a computer (for the user, once)
 1. **Tailscale.** Install it and sign in with the same account as the server (`nes`). Test it with
-   `ping nes.tail774a7a.ts.net`.
+   `ping vpn.cemengal.app`, the server's name inside the VPN (CEMENGAL/CEM_Workspace#49).
+   - **If that name doesn't resolve here while other computers reach it,** this network's router drops DNS answers
+     that point to a private address (its DNS rebinding protection). Exempt `cemengal.app` from it on the router, or
+     use encrypted DNS on this computer (Windows: DNS over HTTPS with `1.1.1.1`).
 2. **Nothing to trust.** The VPN door, `https://vpn.cemengal.app`, has a public certificate (Let's Encrypt) since
    CEMENGAL/CEM_Workspace#41. A computer that trusted the old self-signed one (port 7443) drops it, then opens a new
    terminal:
@@ -334,7 +337,8 @@ overrides this file.
    tokens) and each tool call (its name, time and outcome).
    - **What is kept:** names, times, token counts and codes. Prompts and Claude's answers are never sent; commands,
      file contents, and your account's email and ids are dropped on arrival.
-   - **Where it goes:** the guard's Collector on the server, only through the VPN.
+   - **Where it goes:** the guard's Collector on the server, only through the VPN door, over TLS
+     (`https://vpn.cemengal.app/v1/traces`): with the VPN off, nothing leaves in clear.
    - **Once per computer,** in a PowerShell window like the one you start Claude Code from. It writes Claude Code's
      user settings, keeping the old file as `settings.json.bak`, and a helper that names each session's agent and
      computer:
@@ -354,7 +358,7 @@ overrides this file.
      )
      $vars = [ordered]@{
          CLAUDE_CODE_ENABLE_TELEMETRY = '1'; CLAUDE_CODE_ENHANCED_TELEMETRY_BETA = '1'; OTEL_TRACES_EXPORTER = 'otlp'
-         OTEL_EXPORTER_OTLP_PROTOCOL = 'http/protobuf'; OTEL_EXPORTER_OTLP_ENDPOINT = 'http://nes.tail774a7a.ts.net:4318'
+         OTEL_EXPORTER_OTLP_PROTOCOL = 'http/protobuf'; OTEL_EXPORTER_OTLP_ENDPOINT = 'https://vpn.cemengal.app'
          OTEL_LOG_TOOL_DETAILS = '1'; OTEL_RESOURCE_ATTRIBUTES = 'deployment.environment=production'
      }
      $command = '"C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "' + ($helper -replace '\\', '/') + '"'
@@ -372,10 +376,15 @@ overrides this file.
          [IO.File]::WriteAllText($file, ($s | ConvertTo-Json -Depth 50))
      }
      ```
-   - **Check it:** `Test-NetConnection nes.tail774a7a.ts.net -Port 4318` says `TcpTestSucceeded : True`. In a repo's
-     folder, `powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.cem\otel_headers.ps1"` prints its agent and
-     this computer.
+   - **Check it:** this prints `200`:
+     ```powershell
+     (Invoke-WebRequest -Method Post -Uri https://vpn.cemengal.app/v1/traces -ContentType application/x-protobuf -Body ([byte[]]@()) -UseBasicParsing).StatusCode
+     ```
+     In a repo's folder, `powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.cem\otel_headers.ps1"` prints
+     its agent and this computer.
    - **It starts with the next Claude Code session.** Restart the ones that are open.
+   - **A computer that ran this step before CEMENGAL/CEM_Workspace#49** (December 2026) runs it again: it rewrites
+     the Collector's address.
    - **To stop it,** delete those `env` entries and `otelHeadersHelper` from that `settings.json`.
    - **On a Mac,** the same in Terminal (`zsh`), with a Python helper run by the system's `/usr/bin/python3` (the
      Xcode Command Line Tools: `xcode-select --install`).
@@ -404,7 +413,7 @@ overrides this file.
        import json, os, shutil
        from pathlib import Path
        env = {"CLAUDE_CODE_ENABLE_TELEMETRY": "1", "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1", "OTEL_TRACES_EXPORTER": "otlp",
-              "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf", "OTEL_EXPORTER_OTLP_ENDPOINT": "http://nes.tail774a7a.ts.net:4318",
+              "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf", "OTEL_EXPORTER_OTLP_ENDPOINT": "https://vpn.cemengal.app",
               "OTEL_LOG_TOOL_DETAILS": "1", "OTEL_RESOURCE_ATTRIBUTES": "deployment.environment=production"}
        for d in dict.fromkeys(p for p in (str(Path.home() / ".claude"), os.environ.get("CLAUDE_CONFIG_DIR")) if p):
            f = Path(d) / "settings.json"
@@ -418,5 +427,8 @@ overrides this file.
            f.write_text(json.dumps(s, indent=2) + "\n")
        PY
        ```
-     - **Check it:** `nc -z -G 5 nes.tail774a7a.ts.net 4318` says `succeeded`. In a repo's folder,
-       `/usr/bin/python3 ~/.cem/otel_headers.py` prints its agent and this computer.
+     - **Check it:** this prints `200`:
+       ```zsh
+       curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: application/x-protobuf' https://vpn.cemengal.app/v1/traces
+       ```
+       In a repo's folder, `/usr/bin/python3 ~/.cem/otel_headers.py` prints its agent and this computer.
