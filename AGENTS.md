@@ -305,7 +305,6 @@ overrides this file.
      administrator gives this computer, and keep that tunnel on while you work.
      - Each computer has its own configuration, with its own keys. Never copy it to another computer, and never paste
        its keys anywhere.
-   - **Tailscale is no longer used.**
    - **Test it** with `ping vpn.cemengal.app`, the server's name inside the VPN.
    - **If that name doesn't resolve here while other computers reach it,** this network's router drops DNS answers
      that point to a private address (its DNS rebinding protection). Exempt `cemengal.app` from it on the router, or
