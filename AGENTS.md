@@ -299,8 +299,10 @@ overrides this file.
 ## Setting up a computer (for the user, once)
 1. **The VPN** (CEMENGAL/CEM_Workspace#51). The VPN is the office network, extended by its router's WireGuard.
    - **In the office, nothing to install:** a computer on the office network reaches the server directly.
-   - **Outside the office:** install WireGuard (`wireguard.com`), import the client configuration your administrator
-     gives this computer, and keep that tunnel on while you work.
+   - **At a home whose router is joined to the office's by WireGuard, nothing to install either:** that router carries
+     the tunnel.
+   - **Anywhere else outside the office:** install WireGuard (`wireguard.com`), import the client configuration your
+     administrator gives this computer, and keep that tunnel on while you work.
      - Each computer has its own configuration, with its own keys. Never copy it to another computer, and never paste
        its keys anywhere.
    - **Tailscale is no longer used.**
