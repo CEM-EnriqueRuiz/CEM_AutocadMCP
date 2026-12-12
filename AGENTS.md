@@ -326,12 +326,18 @@ overrides this file.
 4. **Sessions.** The server knows each session as `<COMPUTERNAME>.<CEM_SESSION>` (`.1` by default). Two sessions with
    the same name count as one holder of a file, so a second session on the same computer sets its own number first:
    `$env:CEM_SESSION = "2"; claude`.
-5. **Your box's folders must be on this computer at the same path as on the server,** kept the same by whatever sync
-   your team uses. `get_rag` names them.
+5. **Your folders, at the path `get_rag` names** (CEMENGAL/CEM_Workspace#52).
+   - **Your box** (`wiki`, `tests`, `schema`) is on the office NAS, one folder for every computer:
+     `//192.168.0.109/00-Iunixon/00-WIP/00-Core/00-AgentsHub/<your agent>/`. No sync tool copies it. This computer
+     reaches it in the office or through WireGuard (step 1), signed in to the share with the account your
+     administrator gives. Use that path, never a drive letter (`N:`) or a copy: a claim names the path `get_rag` gives.
+     Test it with `Test-Path '\\192.168.0.109\00-Iunixon\00-WIP\00-Core\00-AgentsHub'`, which prints `True`.
+   - **Your sources** must be on this computer at the same path as on the server, kept the same by whatever sync your
+     team uses.
 6. **A PDF reader for your agent.** Install Poppler for Windows (it provides `pdftoppm`), and put its `bin` folder on
    your PATH. Check it in a new terminal with `pdftoppm -v`.
-7. **Desktop Connector deletions without confirmation** (only for a box synced through ACC), so that an agent's
-   deletion doesn't wait for anyone. It needs Desktop Connector 17.1 or later. In an **administrator** PowerShell,
+7. **Desktop Connector deletions without confirmation** (only for a computer whose agents delete source files synced
+   through ACC), so that an agent's deletion doesn't wait for anyone. It needs Desktop Connector 17.1 or later. In an **administrator** PowerShell,
    then restart Desktop Connector:
    ```powershell
    New-Item -Path 'HKLM:\SOFTWARE\Autodesk\Desktop Connector Advanced Settings' -Force | Out-Null
