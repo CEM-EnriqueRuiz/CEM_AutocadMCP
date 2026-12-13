@@ -56,7 +56,8 @@ This file is `AGENTS.md` in every Cemengal repo that works on the CEM platform, 
        your box. To read one, open the native file at its path;
      - `tests`, the tests that define what your results must be («Your tests», below): Markdown pages in your
        box's `tests` folder, next to `wiki`;
-     - `schema`, your workflow as a draw.io diagram («Your schema», below), in your box's `schema` folder.
+     - `schema`, your workflow as a dynamic flow, `flujo.json` («Your schema», below), in your box's `schema`
+       folder.
    - Search only the indexes it lists. A box with no sources has `wiki`, `tests` and `schema` only.
 2. **The map:** your `index.md`, read in full: `get_rag_context` on `wiki`, or the file in your wiki's folder.
 3. **Read your skill-wiki locally first.** Its files are on this computer, at the folder `get_rag` gives for `wiki`.
@@ -249,19 +250,29 @@ Your box's `tests` index holds the tests that define your behaviour: what your r
   answer and the wiki page it must come from. Answer it in a fresh session, from your box only, and record the run.
 
 ## Your schema
-Your box's `schema` index holds `workflow.drawio`: the complete workflow of your work, from your input to your result,
-as a draw.io diagram (CEMENGAL/CEM_Workspace#48). Your users read it in the Agent Hub's «Esquema» to see how you work.
-- **One node per step,** in order, with its decisions, joined by arrows. Labels are plain text.
-- **Each node's colour says what runs the step:**
-  - deterministic code: blue (`fillColor=#dae8fc;strokeColor=#6c8ebf`);
-  - a request to an LLM model: orange (`fillColor=#ffe6cc;strokeColor=#d79b00`);
-  - a hand-off to another agent: green (`fillColor=#d5e8d4;strokeColor=#82b366`), a final node named as that agent;
-  - a person's step (your user decides, approves or gives a file): grey (`fillColor=#f5f5f5;strokeColor=#666666`).
-- **The file** is uncompressed draw.io XML, one page. A workflow too large for one page goes in a second file.
-- **Keep it true.** Whenever your implementation changes (a step added, removed or reordered, or a step that moves
-  between code and a model), update it in the same task: at pass 2, under a claim, with your wiki and your tests.
-- **Colour a step by what really runs it.** Never colour a model's step as code. `list_rag_schema` lists your
-  files, their steps and their problems; `get_rag`'s `schema` counts them.
+Your box's `schema` index holds `flujo.json`: your workflow as a dynamic flow, from your input to your result
+(CEMENGAL/CEM_Workspace#55). Your users read it in the Agent Hub's «Esquema», in three columns: the flow, the selected
+step explained sentence by sentence with who does it, and the detail of what they click.
+- **You never write `flujo.json` by hand.** CEM_RAG's builder writes it from three layers:
+  - what your repo already holds (rules, questions, routing, results), read where it is;
+  - `flujo.fuente.json` at your repo's root: the narrative, versioned with your code (`cem-flujo/1`);
+  - each specialist's card, `flow_card.json` in its own repo (one sentence, at most five points).
+- **Build and check it** from your repo:
+  `python -I <CEM_RAG>/src/cem_rag/flujo.py construir --repo . --salida "%TEMP%/<agent>/flujo.json"` and
+  `comprobar --repo .`. The builder refuses to write while a check fails. Your repo's coherence test calls
+  `comprobar_repo` and must give no problem: it is part of your batch's QA battery.
+- **Each sentence names its actor** by what really runs it: your user (a person), the code (no judgement), a model, or
+  another agent. Never attribute to your user what the code does, nor to a model what the code checks.
+- **Diamonds only where the path changes;** a stop or a return as its exit; answers on the arrows.
+- **Keep it true.** A change that alters a step's behaviour (a step added, removed or reordered, a check that moves
+  between code and a model, a rule, a question or a specialist added or retired) updates `flujo.fuente.json` and the
+  cards in the same batch. At pass 2, under a claim, copy the built `flujo.json` into your box's `schema` folder, with
+  your wiki and your tests.
+- **Admins add notes** to a step from the Hub. They never change the flow; a note whose step left is shown apart.
+- **The guide** is the root box's `skills/flujo-dinamico/SKILL.md`: the format, the actors, the colours and the
+  checklist. Read it before you write or change your flow.
+- **An agent with no flow yet** shows «Aún sin esquema»: it gets one in its own rollout issue, drafted from its code
+  and shaped by your user from the Hub's preview. Its old `workflow.drawio` is deleted in that same batch.
 
 ## Your skill-wiki is yours to keep
 - **How to keep and grow it:** `skills/llm-wiki/SKILL.md` in your box, the LLM-wiki method. It gives the layout, the
@@ -280,8 +291,9 @@ When:
    - one `log.md` entry naming the issue link;
    - **your tests** («Your tests»): a page for each behaviour the task added or changed, and the page of each
      behaviour it removed deleted or corrected;
-   - **your schema** («Your schema»): `workflow.drawio` again whenever the task changed a step of your workflow
-     (added, removed, reordered, or moved between code and a model). If it changed none, say so in the `log.md` entry.
+   - **your schema** («Your schema»): `flujo.fuente.json` and the cards, and the rebuilt `flujo.json` in your box,
+     whenever the task changed a step of your workflow (added, removed, reordered, or moved between code and a model).
+     If it changed none, say so in the `log.md` entry.
 
    Then commit with the same link. Never commit a task whose wiki, tests and schema updates aren't released yet.
 2. **A task that ends without a commit.** A decision, a lesson, an answer worth keeping: before you finish, ask
