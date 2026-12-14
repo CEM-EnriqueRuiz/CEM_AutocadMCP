@@ -1,0 +1,220 @@
+{
+  "formato": "cem-flujo/1",
+  "agente": "CEM_AutocadMCP",
+  "titulo": "Trabajar en un dibujo de AutoCAD desde Claude",
+  "que_hace": "Deja que Claude lea, dibuje, borre y exporte en el dibujo abierto de un AutoCAD o Civil 3D que ya tienes en marcha, a través de COM; nunca guarda ni crea un dibujo.",
+  "actores": {
+    "tu": {"etiqueta": "Tú", "tipo": "persona"},
+    "claude": {"etiqueta": "Claude", "tipo": "modelo", "aclara": "Claude Code o Claude Desktop, que usa las herramientas del servidor."},
+    "servidor": {"etiqueta": "Servidor MCP", "tipo": "codigo", "aclara": "autocad_mcp/server.py, el programa que maneja AutoCAD por COM: no es una IA."}
+  },
+  "reglas_generales": [
+    {"actor": "servidor", "texto": "Una lectura nunca cambia el dibujo, y ninguna herramienta guarda un dibujo ni crea uno."},
+    {"actor": "servidor", "texto": "Nunca escribe en ACC ni junto a sus scripts: sus registros y sus exportaciones van a %TEMP%\\Cemengal\\AutocadMCP, que se limpia solo."},
+    {"actor": "servidor", "texto": "Cada llamada termina dentro de los 60 s que espera Claude: los listados paran a los 40 s (ACAD_TOOL_BUDGET) y lo dicen."},
+    {"actor": "servidor", "texto": "Si AutoCAD está ocupado, reintenta la llamada durante unos 5 s antes de dar el error."}
+  ],
+  "pasos": [
+    {
+      "clave": "inicio",
+      "tipo": "inicio",
+      "titulo": "Inicio",
+      "que_es": "Lo que hay antes de la primera herramienta.",
+      "nodos": [
+        {
+          "clave": "arrancar-servidor",
+          "tipo": "tarea",
+          "titulo": "Arrancar el servidor",
+          "que_es": "El servidor MCP de AutoCAD, cem-autocadmcp.",
+          "pasa": [
+            {"actor": "tu", "texto": "Tienes AutoCAD o Civil 3D abierto, con el dibujo en el que quieres trabajar."},
+            {"actor": "claude", "texto": "Arranca el servidor por stdio, como dice su configuración (.mcp.json en Claude Code)."},
+            {"actor": "servidor", "texto": "Contesta y da sus 24 herramientas sin tocar AutoCAD: se conecta en la primera llamada."}
+          ],
+          "sale": "Las herramientas de AutoCAD, disponibles para Claude."
+        },
+        {
+          "clave": "pedir",
+          "tipo": "tarea",
+          "titulo": "Pedir algo sobre el dibujo",
+          "que_es": "Tu petición y la herramienta que la cumple.",
+          "pasa": [
+            {"actor": "tu", "texto": "Pides a Claude que lea el dibujo, dibuje, cambie o borre algo, o lo exporte entero."},
+            {"actor": "claude", "texto": "Elige la herramienta y sus argumentos, y la llama."}
+          ],
+          "sale": "Una llamada a una herramienta."
+        }
+      ]
+    },
+    {
+      "clave": "conexion",
+      "tipo": "paso",
+      "titulo": "Conexión con AutoCAD",
+      "que_es": "Cada llamada empieza buscando el AutoCAD en marcha y su dibujo activo.",
+      "nodos": [
+        {
+          "clave": "buscar-autocad",
+          "tipo": "tarea",
+          "titulo": "Buscar el AutoCAD en marcha",
+          "que_es": "La conexión por COM, en la primera llamada o cuando se perdió.",
+          "pasa": [
+            {"actor": "servidor", "texto": "Busca un AutoCAD en marcha por cada versión registrada de AutoCAD.Application, de la más nueva a la más vieja, o solo por la que fija ACAD_PROGID."},
+            {"actor": "servidor", "texto": "Ya conectado, sigue el dibujo que tienes activo en ese momento."}
+          ],
+          "sale": "El AutoCAD encontrado, o ninguno."
+        },
+        {
+          "clave": "hay-autocad",
+          "tipo": "rombo",
+          "titulo": "¿Hay un AutoCAD en marcha?",
+          "decide": [
+            {"actor": "servidor", "texto": "Si no encuentra ninguno, no lo arranca, salvo que ACAD_AUTOSTART valga 1: entonces lo abre, sin dibujo."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "hay-dibujo"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "pedir",
+              "titulo": "Sin AutoCAD",
+              "pasa": [
+                {"actor": "servidor", "texto": "Contesta que no está conectado a AutoCAD, con el detalle de cada intento."},
+                {"actor": "claude", "texto": "Te lo dice."},
+                {"actor": "tu", "texto": "Abres AutoCAD o Civil 3D con el dibujo y lo pides otra vez."}
+              ]
+            }}
+          ]
+        },
+        {
+          "clave": "hay-dibujo",
+          "tipo": "rombo",
+          "titulo": "¿Hay un dibujo abierto?",
+          "decide": [
+            {"actor": "servidor", "texto": "Cuenta los dibujos abiertos en AutoCAD; con ninguno (la pestaña de inicio) no crea uno."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "ejecutar-herramienta"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "pedir",
+              "titulo": "Sin dibujo",
+              "pasa": [
+                {"actor": "servidor", "texto": "Contesta que no hay ningún dibujo abierto y que hay que pedirte que abras o crees uno."},
+                {"actor": "claude", "texto": "Te pide que abras o crees el dibujo en AutoCAD."},
+                {"actor": "tu", "texto": "Lo abres y lo pides otra vez."}
+              ]
+            }}
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "herramienta",
+      "tipo": "paso",
+      "titulo": "La herramienta",
+      "que_es": "El servidor hace lo que pide la herramienta dentro de la misma llamada.",
+      "nodos": [
+        {
+          "clave": "ejecutar-herramienta",
+          "tipo": "tarea",
+          "titulo": "Ejecutar la herramienta",
+          "que_es": "Lo que hace cada familia de herramientas en el dibujo activo.",
+          "pasa": [
+            {"actor": "servidor", "texto": "Leer: get_drawing_info da el dibujo y sus capas (las 100 primeras por defecto) y get_entities sus entidades; si el tiempo los para, lo dicen con truncated."},
+            {"actor": "servidor", "texto": "Dibujar: crea líneas, círculos, rectángulos, arcos, textos y estructuras en el espacio modelo y da el handle de cada entidad; una estructura crea solo su propia capa, si falta."},
+            {"actor": "servidor", "texto": "Cambiar: crea o activa una capa, cambia el color de una entidad por su handle y hace zoom a todo el dibujo."},
+            {"actor": "servidor", "texto": "Borrar: borra por handles, por tipo, por capa, por color o las últimas entidades; delete_all_entities se niega si no lleva confirm igual a true."},
+            {"actor": "servidor", "texto": "undo_last_operation envía U a AutoCAD, que deshace lo último que se hizo en él, sea o no de esta sesión."},
+            {"actor": "servidor", "texto": "Exportar: export_drawing comprueba que el dibujo pedido está abierto, lanza la exportación en segundo plano y contesta enseguida con su job_id y la ruta del fichero; si ya hay una en marcha, se niega."}
+          ],
+          "sale": "La respuesta de la herramienta, en JSON: lo hecho o el error."
+        },
+        {
+          "clave": "es-exportacion",
+          "tipo": "rombo",
+          "titulo": "¿Lanzó una exportación?",
+          "decide": [
+            {"actor": "servidor", "texto": "Solo export_drawing deja un trabajo en marcha después de contestar."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "seguir-exportacion"},
+            {"respuesta": "no", "sigue": "responder"}
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "exportacion",
+      "tipo": "paso",
+      "titulo": "Exportación del dibujo entero",
+      "que_es": "La lectura completa del dibujo a un fichero JSON, en segundo plano y sin cambiarlo.",
+      "nodos": [
+        {
+          "clave": "seguir-exportacion",
+          "tipo": "tarea",
+          "titulo": "Seguir la exportación",
+          "que_es": "El trabajo de exportación y su seguimiento.",
+          "pasa": [
+            {"actor": "servidor", "texto": "En su propio hilo, recorre el espacio modelo, cada presentación y los bloques referenciados, y cuenta por tipo lo leído, lo saltado con su motivo y lo que falló."},
+            {"actor": "claude", "texto": "Pregunta por su estado con get_export_status hasta que termina, y puede pararlo con cancel_export."},
+            {"actor": "servidor", "texto": "Un límite (entidades, segundos, bytes o un AutoCAD ocupado demasiado tiempo) termina el trabajo como fallido; nunca da un fichero más corto."}
+          ],
+          "sale": "El trabajo terminado: hecho, fallido o cancelado."
+        },
+        {
+          "clave": "exportacion-completa",
+          "tipo": "rombo",
+          "titulo": "¿Terminó completa?",
+          "decide": [
+            {"actor": "servidor", "texto": "Escribe el fichero JSON solo cuando ha leído todo el dibujo dentro de los límites."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "leer-exportacion"},
+            {"respuesta": "no", "salida": {
+              "tipo": "parada",
+              "titulo": "Exportación fallida o cancelada",
+              "pasa": [
+                {"actor": "servidor", "texto": "Deja un .failed.json con el motivo, el avance y los límites, nunca un .json normal."},
+                {"actor": "claude", "texto": "Te dice el motivo."}
+              ]
+            }}
+          ]
+        },
+        {
+          "clave": "leer-exportacion",
+          "tipo": "tarea",
+          "titulo": "Leer la exportación",
+          "que_es": "El fichero exportado.",
+          "pasa": [
+            {"actor": "claude", "texto": "Lee el JSON en %TEMP%\\Cemengal\\AutocadMCP\\exports para contestarte."},
+            {"actor": "servidor", "texto": "Guarda las 3 últimas exportaciones, 7 días como mucho; la más nueva, y la más nueva completa, nunca se borran."}
+          ],
+          "sale": "El dibujo entero, leído."
+        }
+      ]
+    },
+    {
+      "clave": "respuesta",
+      "tipo": "paso",
+      "titulo": "Respuesta",
+      "que_es": "Lo que te llega.",
+      "nodos": [
+        {
+          "clave": "responder",
+          "tipo": "tarea",
+          "titulo": "Contestarte",
+          "que_es": "El resultado de tu petición.",
+          "pasa": [
+            {"actor": "claude", "texto": "Te dice lo que hizo o leyó, los handles que creó o borró, si un listado quedó cortado y cualquier error."},
+            {"actor": "tu", "texto": "Ves el cambio en AutoCAD, y guardas el dibujo tú si quieres conservarlo."}
+          ],
+          "sale": "Tu petición cumplida, o su error explicado."
+        }
+      ]
+    },
+    {
+      "clave": "fin",
+      "tipo": "fin",
+      "titulo": "Fin"
+    }
+  ]
+}
