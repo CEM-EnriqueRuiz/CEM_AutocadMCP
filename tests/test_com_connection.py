@@ -6,6 +6,7 @@ import pythoncom
 
 from autocad_mcp import server as server_module
 from autocad_mcp.server import AutoCADCOMServer
+from fake_acad import RPC_E_CALL_REJECTED
 
 
 def fake_registry(monkeypatch, keys):
@@ -53,14 +54,15 @@ def test_falls_through_a_stale_generic_progid(monkeypatch, app):
 
 
 def test_no_running_autocad_is_an_error_not_a_launch(monkeypatch):
+    """ACAD_AUTOSTART, which launched one, is gone: a call from the network never starts a program (#72)."""
+    monkeypatch.setenv("ACAD_AUTOSTART", "1")
     monkeypatch.setattr(server_module, "ACAD_PROGID", "AutoCAD.Application.26")
-    monkeypatch.setattr(server_module, "ACAD_AUTOSTART", False)
 
     def get_active(progid):
         raise Exception("Operation unavailable")
 
     def dispatch(progid):
-        raise AssertionError("launched AutoCAD without ACAD_AUTOSTART=1")
+        raise AssertionError("launched AutoCAD")
 
     monkeypatch.setattr(server_module.win32com.client, "GetActiveObject", get_active)
     monkeypatch.setattr(server_module.win32com.client, "Dispatch", dispatch)
@@ -76,7 +78,7 @@ def test_a_busy_autocad_is_retried(acad, monkeypatch):
     def busy_twice():
         calls.append(1)
         if len(calls) < 3:
-            raise pythoncom.com_error(server_module.RPC_E_CALL_REJECTED, "Call was rejected by callee.", None, None)
+            raise pythoncom.com_error(RPC_E_CALL_REJECTED, "Call was rejected by callee.", None, None)
         return "done"
 
     assert acad.safe_operation(busy_twice) == "done"

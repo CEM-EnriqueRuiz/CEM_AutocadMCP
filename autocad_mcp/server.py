@@ -2,85 +2,185 @@
 """
 Enhanced AutoCAD MCP Server - Complete Working Version with Colors, Thickness, Delete Tools, and Layer Management
 Added: Layer-based grouping for structures and complete entity retrieval
+
+Cemengal: only AutoCAD's side, over COM. The MCP side is in tools.py and __main__.py (CEMENGAL/CEM_Workspace#72)
 """
 
-import asyncio
-import json
 import time
 import math
 from typing import Any, Dict, List, Tuple
 import win32com.client
 import pythoncom
+from cem_mcp_service.desktop.windows import ComCall
 
 import os
 
 ACAD_REGEN_ALL = 1  # AcRegenType.acAllViewports (literal: win32com constants are empty without makepy)
 ACAD_PROGID = os.environ.get("ACAD_PROGID", "")  # force one, e.g. AutoCAD.Application.26
-ACAD_AUTOSTART = os.environ.get("ACAD_AUTOSTART", "0") == "1"
 OP_DELAY = float(os.environ.get("ACAD_OP_DELAY", "0.05"))
 # Cemengal: seconds a listing may run, so a call ends inside Claude Desktop's 60 s (docs/decisions/0005)
 TOOL_BUDGET = float(os.environ.get("ACAD_TOOL_BUDGET", "40"))
-RPC_E_CALL_REJECTED = -2147418111
-RPC_E_SERVERCALL_RETRYLATER = -2147417846
-# Cemengal: one budget for every "AutoCAD is busy" retry (docs/decisions/0002)
-BUSY_RETRIES, BUSY_WAIT = 20, 0.25
 BUSY_MESSAGE = "AutoCAD stayed busy (is a command or dialog open?)"
 # Cemengal: never add a drawing the user did not ask for; say so instead (docs/decisions/0004)
 NO_DRAWING = "No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry."
 
-
-def is_busy(error: BaseException) -> bool:
-    """Cemengal: is AutoCAD refusing calls for now (a command, a dialog, starting up, opening a drawing)?
-
-    A refused call is a com_error RPC_E_CALL_REJECTED / RPC_E_SERVERCALL_RETRYLATER, except on the first lookup
-    of a property name: pywin32's late binding (win32com.client.dynamic.CDispatch.__getattr__) swallows the
-    refused GetIDsOfNames and raises AttributeError('<object>.<name>'). For that AttributeError, ask the same
-    object again for the same name: refused, or known by now, means it was the race; unknown means a real
-    missing property, which is not retried (docs/decisions/0002).
-    """
-    if isinstance(error, pythoncom.com_error):
-        return bool(error.args) and error.args[0] in (RPC_E_CALL_REJECTED, RPC_E_SERVERCALL_RETRYLATER)
-    if not isinstance(error, AttributeError):
-        return False
-    frame, tb = None, error.__traceback__
-    while tb is not None:  # the innermost __getattr__ belongs to the dispatch whose lookup failed
-        if tb.tb_frame.f_code.co_name == "__getattr__":
-            frame = tb.tb_frame
-        tb = tb.tb_next
-    if frame is None:
-        return False
-    dispatch, name = frame.f_locals.get("self"), frame.f_locals.get("attr")
-    ole = getattr(dispatch, "__dict__", {}).get("_oleobj_")
-    if ole is None or not isinstance(name, str):
-        return False
-    try:
-        ole.GetIDsOfNames(0, name)
-        return True
-    except pythoncom.com_error as e:
-        return bool(e.args) and e.args[0] in (RPC_E_CALL_REJECTED, RPC_E_SERVERCALL_RETRYLATER)
-    except Exception:
-        return False
-
-import mcp.server.stdio
-import mcp.types as types
 # Cemengal: the complete read-only export, run in the background (docs/decisions/0006)
 from autocad_mcp.export import ExportJobs, Limits
-from mcp.server import NotificationOptions, Server
-from mcp.server.models import InitializationOptions
+
+is_busy = ComCall.is_busy  # Cemengal: the shared core's (docs/decisions/0002, CEMENGAL/CEM_Workspace#72)
 
 
-# Cemengal: the server's MCP name follows the repo (CEMENGAL/CEM_Workspace#12, root decision 0050 point 8)
-SERVER_NAME = "cem-autocadmcp"
+CHANGED = "the drawing changed meanwhile"
+
+
+class SpaceWalk:
+    """Cemengal: what a bulk delete looks at in model space, one by one: the entities there when it began, from one on
+    (CEMENGAL/CEM_Workspace#72). New ones always go behind those and none moves up. So while the last of those is right
+    before `end`, which goes down with each delete, nobody else erased any, and whatever was read before `end` is one of them.
+    Not seen: an UNDO that brings some back while as many others go, between two checks."""
+
+    NEAR = 5  # how many handles it keeps at each end, and how far down it looks for them
+
+    def __init__(self, space, matches, ready, count=None):
+        """`count`: only that many, the last ones. `ready` repeats each call that AutoCAD refuses, and only that one: what the
+        user draws meanwhile was not there when it began"""
+        self.space, self.matches, self.lost = space, matches, False
+        self.end = ready(lambda: int(space.Count))
+        self.first = 0 if count is None else self.end - min(max(count, 0), self.end)
+        self.at = self.checked = self.first
+        try:
+            self.lasts, self.before = self._known(self.end, ready), self._known(self.first, ready)
+        except Exception as e:
+            if is_busy(e) or ready(lambda: int(space.Count)) >= self.end:
+                raise
+            raise Exception(CHANGED)  # the last one went after it counted them
+        if not ready(self.check):
+            raise Exception(CHANGED)
+
+    def _handle(self, i, ready=lambda call: call()):
+        """None for the place before the first one"""
+        if i < 0:
+            return None
+        entity = ready(lambda: self.space.Item(i))
+        return str(ready(lambda: entity.Handle))
+
+    def _down(self, place, steps):
+        return range(place - 1, max(place - 1 - steps, -2), -1)
+
+    def _known(self, place, ready):
+        """The handles right before a place, the nearest first, up to one that cannot be read"""
+        known = []
+        for i in self._down(place, self.NEAR):
+            try:
+                known.append(self._handle(i, ready))
+            except Exception as e:
+                if is_busy(e) or not known:
+                    raise
+                break
+        return known
+
+    def _find(self, known, place, steps=NEAR):
+        """Down from a place, the first of `known` still there: the place after it, and those known from it on; else None"""
+        for i in self._down(place, steps):
+            try:
+                handle = self._handle(i)
+            except Exception as e:
+                if is_busy(e):
+                    raise
+                continue
+            if handle in known:
+                return i + 1, known[known.index(handle):]
+        return None
+
+    def check(self) -> bool:
+        """Whether nobody else erased any since the last check. If somebody did, it looks for where they are now and goes back
+        to the first that may not have been looked at: what was read before is worth nothing. `lost`: it cannot tell"""
+        if self._find(self.lasts[:1], self.end, 1):
+            self.checked = self.at
+            return True
+        lasts = self._find(self.lasts, min(int(self.space.Count), self.end + 1))
+        before = self._find(self.before, self.first)
+        self.lost = not lasts or not before or lasts[0] > self.end  # higher up: some came back
+        if self.lost:
+            self.back()
+            return False
+        gone = self.end - lasts[0]
+        (self.end, self.lasts), (self.first, self.before) = lasts, before
+        self.at = self.checked = max(self.first, self.checked - gone)
+        return False
+
+    @property
+    def left(self) -> int:
+        return max(0, self.end - self.at)
+
+    @property
+    def state(self):
+        """What tells a later call that the drawing is as this one left it"""
+        return self.end, self.lasts[0]
+
+    def back(self):
+        """It stops without a check: what it looked at since the last one counts as not looked at"""
+        self.at = self.checked
+
+    def over(self) -> bool:
+        """With none left to look at: whether none was jumped over"""
+        if self.at != self.checked:
+            self.check()
+        return not (self.left or self.lost)
+
+    def look(self):
+        """The next entity; None when it is not one to delete"""
+        entity = self.space.Item(self.at)
+        return entity if self.matches(entity) else None
+
+    def pass_by(self, found: bool):
+        self.at += 1
+        if found:  # it was checked
+            self.checked = self.at
+
+    def deleted(self):
+        self.end -= 1
+
+
+class HandleWalk:
+    """Cemengal: what delete_entities_by_handles looks at: each handle, by `find` (CEMENGAL/CEM_Workspace#72)"""
+
+    lost = False
+
+    def __init__(self, find, handles):
+        self.find, self.handles, self.not_found = find, list(handles), []
+
+    @property
+    def left(self) -> int:
+        return len(self.handles)
+
+    def look(self):
+        return self.find(self.handles[0])
+
+    def pass_by(self, found: bool):
+        handle = self.handles.pop(0)
+        if not found:
+            self.not_found.append(handle)
+
+    def deleted(self):
+        self.handles.pop(0)
+
+    def check(self) -> bool:
+        return True
+
+    back = over = check
 
 
 class AutoCADCOMServer:
-    def __init__(self):
-        self.server = Server(SERVER_NAME)  # Cemengal: CEMENGAL/CEM_Workspace#12
+    def __init__(self, find=None):
+        self._find = find  # Cemengal: gives one AutoCAD and never another (program.py); None: the first running (#72)
         self.acad_app = None
         self.doc = None
         self.connected = False
         self.last_error = ""
         self.exports = ExportJobs(is_busy=is_busy)  # Cemengal: docs/decisions/0006
+        self._unfinished = {}  # Cemengal: where a bulk delete stopped, for the same call again (#72)
+        self._cut = {}  # Cemengal: by drawing, what delete_last_entities left when it stopped (#72)
 
         # AutoCAD Color Index (ACI) mappings
         self.color_map = {
@@ -123,13 +223,7 @@ class AutoCADCOMServer:
 
     def call_when_ready(self, func):
         """Cemengal: run one COM call, retrying while AutoCAD is busy (is_busy); raise anything else (0002)."""
-        for attempt in range(BUSY_RETRIES):
-            try:
-                return func()
-            except Exception as e:
-                if attempt == BUSY_RETRIES - 1 or not is_busy(e):
-                    raise
-                time.sleep(BUSY_WAIT)
+        return ComCall.when_ready(func)
 
     def safe_operation(self, operation_func, delay: float = None):
         """Run a COM operation, retrying while AutoCAD reports it is busy."""
@@ -298,31 +392,39 @@ class AutoCADCOMServer:
                 return (0,)
         return ["AutoCAD.Application"] + sorted(found, key=ver, reverse=True)
 
-    def connect_to_autocad(self) -> bool:
-        """Connect to a running AutoCAD / Civil 3D via COM"""
-        self.acad_app = None
-        errors = []
-        progids = self.candidate_progids()
-        for progid in progids:
+    def find_application(self):
+        """Cemengal: the running AutoCAD, or None with last_error: the connector's own (`find`, program.py), else the
+        first. Nothing ever starts an AutoCAD (CEMENGAL/CEM_Workspace#72)."""
+        if self._find is not None:
             try:
-                self.acad_app = win32com.client.GetActiveObject(progid)
+                app = self._find()
+                self.progid = self._find.progid
+                return app
+            except Exception as e:
+                self.last_error = str(e)
+                return None
+        errors = []
+        for progid in self.candidate_progids():
+            try:
+                app = win32com.client.GetActiveObject(progid)
                 self.progid = progid
-                break
+                return app
             except Exception as e:
                 errors.append(f"{progid}: {e}")
+        self.last_error = "No running AutoCAD found (" + "; ".join(errors) + ")"
+        return None
+
+    def release(self):
+        """Cemengal: let go of AutoCAD, on the thread that holds it (a COM object belongs to its apartment)."""
+        self.acad_app = self.doc = None
+        self.connected = False
+
+    def connect_to_autocad(self) -> bool:
+        """Connect to a running AutoCAD / Civil 3D via COM"""
+        self.acad_app = self.find_application()
         if self.acad_app is None:
-            self.last_error = "No running AutoCAD found (" + "; ".join(errors) + ")"
-            if not ACAD_AUTOSTART:
-                self.connected = False
-                return False
-            try:
-                self.acad_app = win32com.client.Dispatch(progids[1] if len(progids) > 1 else progids[0])
-                self.acad_app.Visible = True
-                time.sleep(5)
-            except Exception as e2:
-                self.last_error = f"Could not start AutoCAD: {e2}"
-                self.connected = False
-                return False
+            self.connected = False
+            return False
         try:
             # Cemengal: retry the startup/open race (0002); with no drawing open (the Start tab) say so,
             # never Documents.Add() a drawing the user did not ask for (docs/decisions/0004).
@@ -770,44 +872,45 @@ class AutoCADCOMServer:
         if not self.ensure_connection():
             return self.not_connected()
 
+        # Cemengal: only an entity of model space or of a layout, and the truth about it: a layer's handle was deleted
+        # too, and a delete AutoCAD refused was answered as done (CEMENGAL/CEM_Workspace#72)
         try:
-            model_space = self.doc.ModelSpace
+            entity = self.call_when_ready(lambda: self._entity(
+                handle, lambda owner: bool(self.doc.ObjectIDToObject(owner).IsLayout)))
+        except Exception:
+            return {"error": f"Failed to delete entity: {BUSY_MESSAGE}"}
+        if entity is None:
+            return {"error": f"Entity with handle {handle} not found"}
 
-            # Find entity by handle
-            entity = None
-            try:
-                entity = self.doc.HandleToObject(str(handle))
-            except Exception:
-                entity = None
-            for i in (range(model_space.Count) if entity is None else []):
-                try:
-                    obj = model_space.Item(i)
-                    if str(obj.Handle) == handle:
-                        entity = obj
-                        break
-                except:
-                    continue
+        def delete_operation():
+            entity.Delete()
+            return True
 
-            if entity is None:
-                return {"error": f"Entity with handle {handle} not found"}
-
-            def delete_operation():
-                entity.Delete()
-                self.doc.Regen(ACAD_REGEN_ALL)
-                return True
-
-            result = self.safe_operation(delete_operation)
-
-            return {
-                "success": True,
-                "handle": handle,
-                "message": f"Entity with handle {handle} deleted successfully"
-            }
-
-        except Exception as e:
-            return {"error": f"Failed to delete entity: {str(e)}"}
+        if not self.safe_operation(delete_operation):
+            return {"error": f"Failed to delete entity: {self.last_error}"}
+        try:
+            self.doc.Regen(ACAD_REGEN_ALL)
+        except Exception:
+            pass
+        return {
+            "success": True,
+            "handle": handle,
+            "message": f"Entity with handle {handle} deleted successfully"
+        }
 
     # ---- helpers ---------------------------------------------------------
+
+    def _entity(self, handle: str, is_wanted_owner):
+        """Cemengal: the entity with this handle; None when there is none, or it is something else. What owns it does not
+        tell: a space owns its extension dictionary too, which has no layer, as every entity has (#72)"""
+        try:
+            entity = self.doc.HandleToObject(str(handle))
+            str(entity.Layer)
+            return entity if is_wanted_owner(entity.OwnerID) else None
+        except Exception as e:
+            if is_busy(e):
+                raise
+            return None
 
     # Cemengal: export_drawing, get_export_status, cancel_export (docs/decisions/0006)
     def export_drawing(self, document: str = None, max_entities: int = None, max_seconds: float = None,
@@ -848,77 +951,125 @@ class AutoCADCOMServer:
             msg += f" (detail: {self.last_error})"
         return {"error": msg}
 
-    def _snapshot_entities(self) -> List[Any]:
-        """Copy ModelSpace into a list first so deleting doesn't shift indexes."""
-        ms = self.doc.ModelSpace
-        items = []
-        for i in range(ms.Count):
+    def _ready_until(self, deadline: float):
+        """Cemengal: call_when_ready, but past the time it does not wait"""
+        def ready(call):
             try:
-                items.append(ms.Item(i))
-            except Exception:
-                continue
-        return items
+                return call()
+            except Exception as e:
+                if not is_busy(e) or time.monotonic() >= deadline:
+                    raise
+            return self.call_when_ready(call)
+        return ready
+
+    def _delete_each(self, walk, what: str, deadline: float, rest, **found) -> Dict[str, Any]:
+        """Cemengal: the loop of every bulk delete, inside the time budget as the listings are (docs/decisions/0005,
+        CEMENGAL/CEM_Workspace#72). Each entity asked for ends deleted, failed or still in `walk`, and whatever stops it,
+        the answer has the three counts; `rest` gives what it says of the ones left, and how to go on."""
+        deleted, failed, stopped, ready = [], {}, "", self._ready_until(deadline)
+
+        def next_one():
+            handle = None
+            try:
+                entity = ready(walk.look)
+                if entity is None:
+                    walk.pass_by(found=False)
+                    return
+                handle = ready(lambda: str(entity.Handle))
+                if not ready(walk.check):  # after it was read, so that it is one of those there were
+                    return
+                ready(lambda: entity.Delete())
+            except Exception as e:
+                if is_busy(e):
+                    raise
+                if handle or ready(walk.check):  # not read: perhaps only because others went
+                    failed[handle or f"unreadable {len(failed)}"] = str(e)
+                    walk.pass_by(found=True)
+                return
+            deleted.append(handle)
+            failed.pop(handle, None)  # it could not go before, and was looked at again
+            walk.deleted()
+
+        try:
+            while walk.left or not ready(walk.over):
+                late = time.monotonic() >= deadline
+                if late:
+                    ready(walk.check)  # for the count of the ones left
+                if walk.lost:
+                    stopped = f"because {CHANGED}"
+                    break
+                if late and walk.left:
+                    stopped = f"after {TOOL_BUDGET:g} s"
+                    break
+                if walk.left:
+                    next_one()
+        except Exception as e:
+            walk.back()
+            stopped = f"because {BUSY_MESSAGE if is_busy(e) else e}"
+        result = {"success": True, "deleted_count": len(deleted), "deleted_handles": deleted, **found,
+                  "message": f"Deleted {len(deleted)} entities ({what})"}
+        if stopped:
+            left, go_on = rest(walk)
+            result["message"] += f" and stopped {stopped}: {go_on}"
+            result.update(truncated=True, **left)
+        if failed:
+            result["failed_count"] = len(failed)
+            result["first_error"] = next(iter(failed.values()))
+        return result
+
+    def _model_space(self, matches, deadline, count=None):
+        """Cemengal: the drawing, and the walk through its model space"""
+        ready = self._ready_until(deadline)
+        drawing, space = ready(lambda: (str(self.doc.FullName or self.doc.Name), self.doc.ModelSpace))
+        return drawing, SpaceWalk(space, matches, ready, count)
+
+    def _redraw(self):
+        try:
+            self.doc.Regen(ACAD_REGEN_ALL)
+        except Exception:
+            pass
+
+    @staticmethod
+    def _none_deleted(what: str, e: Exception) -> Dict[str, Any]:
+        return {"error": f"Failed to delete entities ({what}): {BUSY_MESSAGE if is_busy(e) else e}"}
 
     def _delete_where(self, predicate, what: str) -> Dict[str, Any]:
+        # Cemengal: the same call again goes on from where it stopped, if the drawing is as it was left (#72)
+        deadline = time.monotonic() + TOOL_BUDGET
         if not self.ensure_connection():
             return self.not_connected()
         try:
-            deleted, failed = [], []
-            for ent in self._snapshot_entities():
-                try:
-                    if not predicate(ent):
-                        continue
-                    handle = str(ent.Handle)
-                    ent.Delete()
-                    deleted.append(handle)
-                except Exception as e:
-                    failed.append(str(e))
-            try:
-                self.doc.Regen(ACAD_REGEN_ALL)
-            except Exception:
-                pass
-            result = {"success": True, "deleted_count": len(deleted), "deleted_handles": deleted,
-                      "message": f"Deleted {len(deleted)} entities ({what})"}
-            if failed:
-                result["failed_count"] = len(failed)
-                result["first_error"] = failed[0]
-            return result
+            drawing, walk = self._model_space(predicate, deadline)
         except Exception as e:
-            return {"error": f"Failed to delete entities ({what}): {e}"}
+            return self._none_deleted(what, e)
+        walk.at = walk.checked = self._unfinished.get((what, drawing, walk.state), 0)
+        self._unfinished.clear()
+        result = self._delete_each(walk, what, deadline, lambda walk: (
+            {"not_checked": walk.left}, f"{walk.left} entities were not checked. Call it again, the same, to go on"))
+        if "truncated" in result:
+            self._unfinished[(what, drawing, walk.state)] = walk.at
+        self._redraw()
+        return result
 
     # ---- previously advertised but missing tools -------------------------
 
     def delete_entities_by_handles(self, handles: List[str]) -> Dict[str, Any]:
         # Cemengal: look each handle up instead of scanning model space (~16 ms per entity over COM),
-        # and delete only what model space owns (docs/decisions/0005)
+        # and delete only the entities of model space (docs/decisions/0005)
+        deadline = time.monotonic() + TOOL_BUDGET
         if not self.ensure_connection():
             return self.not_connected()
         wanted = sorted({str(h).upper() for h in handles})
-        deleted, not_found, failed = [], [], []
+        what = f"{len(wanted)} handles"
         try:
-            space_id = self.doc.ModelSpace.ObjectID
+            space_id = self.call_when_ready(lambda: self.doc.ModelSpace.ObjectID)
         except Exception as e:
-            return {"error": f"Failed to delete entities: {e}"}
-        for handle in wanted:
-            try:
-                ent = self.doc.HandleToObject(handle)
-                if ent.OwnerID != space_id:
-                    not_found.append(handle)
-                    continue
-            except Exception:
-                not_found.append(handle)
-                continue
-            try:
-                ent.Delete()
-                deleted.append(handle)
-            except Exception as e:
-                failed.append(str(e))
-        result = {"success": True, "deleted_count": len(deleted), "deleted_handles": deleted,
-                  "not_found": not_found, "message": f"Deleted {len(deleted)} entities ({len(wanted)} handles)"}
-        if failed:
-            result["failed_count"] = len(failed)
-            result["first_error"] = failed[0]
-        return result
+            return self._none_deleted(what, e)
+        walk = HandleWalk(lambda handle: self._entity(handle, lambda owner: owner == space_id), wanted)
+        return self._delete_each(walk, what, deadline, lambda walk: (
+            {"not_checked": walk.left, "not_checked_handles": walk.handles},
+            f"{walk.left} handles were not checked. Call it again with not_checked_handles to go on"),
+            not_found=walk.not_found)
 
     def delete_entities_by_type(self, entity_type: str) -> Dict[str, Any]:
         t = entity_type.lower()
@@ -939,10 +1090,31 @@ class AutoCADCOMServer:
                                   f"type {entity_type}, color {color}")
 
     def delete_last_entities(self, count: int = 1) -> Dict[str, Any]:
+        # Cemengal: in their order, so that what is left when it stops are still the last ones, without the ones that
+        # could not be deleted. If the drawing changed since then, they may not be: it says so and deletes nothing (#72)
+        deadline = time.monotonic() + TOOL_BUDGET
         if not self.ensure_connection():
             return self.not_connected()
-        last = {str(e.Handle) for e in self._snapshot_entities()[-max(int(count), 0):]} if count > 0 else set()
-        return self._delete_where(lambda e: str(e.Handle) in last, f"last {count}")
+        count, what = int(count), f"last {count}"
+        try:
+            drawing, walk = self._model_space(lambda e: True, deadline, count)
+        except Exception as e:
+            return self._none_deleted(what, e)
+        as_left = (count, walk.state)
+        cut = self._cut.pop(drawing, as_left)
+        if cut[0] == count and cut != as_left:
+            return {"error": f"The drawing has changed since delete_last_entities stopped, so its last {count} entities may "
+                             f"not be the {count} that were left. Nothing was deleted. Look at the drawing and ask again for "
+                             "how many to delete"}
+        result = self._delete_each(walk, what, deadline, lambda walk: (
+            {"remaining": walk.left},
+            f"{walk.left} of them were not checked, and they may not be the last ones any more. Look at the drawing and ask "
+            "again for how many to delete" if walk.lost else
+            f"{walk.left} of them are left. Call delete_last_entities again with count={walk.left}"))
+        if "truncated" in result:
+            self._cut[drawing] = (walk.left, walk.state)
+        self._redraw()
+        return result
 
     def delete_all_entities(self, confirm: bool = False) -> Dict[str, Any]:
         if confirm is not True:
@@ -973,584 +1145,95 @@ class AutoCADCOMServer:
         return {"success": True, "handle": str(handle), "color": color}
 
 
-    def setup_tools(self):
-        """Set up MCP tools for AutoCAD"""
-
-        @self.server.list_tools()
-        async def handle_list_tools() -> List[types.Tool]:
-            """List available AutoCAD tools"""
-            return [
-                types.Tool(
-                    name="get_drawing_info",
-                    description="Get information about the current AutoCAD drawing including layers "
-                                "(the first max_layers; layers_truncated says when there are more)",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "max_layers": {  # Cemengal: docs/decisions/0005
-                                "type": "integer",
-                                "description": "Maximum number of layers to list (default 100)",
-                                "minimum": 1
-                            }
-                        },
-                        "required": []
-                    }
-                ),
-                types.Tool(
-                    name="get_entities",
-                    description="Get list of ALL entities in the current drawing with their properties and layer information "
-                                "(stops after about 40 s on a large drawing; truncated says so)",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "max_entities": {
-                                "type": "integer",
-                                "description": "Maximum number of entities to retrieve (default: all entities)",
-                                "minimum": 1
-                            }
-                        },
-                        "required": []
-                    }
-                ),
-                types.Tool(
-                    name="create_structure",
-                    description="Create a structured building element (wall, door, window, room) with automatic layer assignment and labeling",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "structure_type": {
-                                "type": "string",
-                                "description": "Type of structure (wall, door, window, room, furniture, etc.)",
-                                "enum": ["wall", "door", "window", "room", "furniture", "electrical", "plumbing",
-                                         "hvac"]
-                            },
-                            "geometry_data": {
-                                "type": "object",
-                                "description": "Geometry data - use start/end for lines, center/radius for circles, corner1/corner2 for rectangles"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Color name (uses layer default if not specified)",
-                                "default": "null"
-                            },
-                            "thickness": {
-                                "type": "number",
-                                "description": "Structure thickness (0.1 default for walls)",
-                                "default": 0.0
-                            },
-                            "custom_layer": {
-                                "type": "string",
-                                "description": "Custom layer name (uses automatic layer if not specified)",
-                                "default": "null"
-                            },
-                            "label": {
-                                "type": "string",
-                                "description": "Optional text label for the structure",
-                                "default": "null"
-                            }
-                        },
-                        "required": ["structure_type", "geometry_data"]
-                    }
-                ),
-                types.Tool(
-                    name="create_or_get_layer",
-                    description="Create a new layer or get existing layer with specified properties",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "layer_name": {
-                                "type": "string",
-                                "description": "Name of the layer"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Layer color",
-                                "default": "white"
-                            },
-                            "description": {
-                                "type": "string",
-                                "description": "Layer description",
-                                "default": ""
-                            }
-                        },
-                        "required": ["layer_name"]
-                    }
-                ),
-                types.Tool(
-                    name="set_current_layer",
-                    description="Set the current active layer",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "layer_name": {
-                                "type": "string",
-                                "description": "Name of the layer to make active"
-                            }
-                        },
-                        "required": ["layer_name"]
-                    }
-                ),
-                types.Tool(
-                    name="create_line",
-                    description="Create a line in AutoCAD with optional color and thickness",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "start": {
-                                "type": "array",
-                                "items": {"type": "number"},
-                                "description": "Start point [x, y] or [x, y, z]"
-                            },
-                            "end": {
-                                "type": "array",
-                                "items": {"type": "number"},
-                                "description": "End point [x, y] or [x, y, z]"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Color name (red, blue, green, yellow, cyan, magenta, white, black, gray, light_gray) or ACI number",
-                                "default": "white"
-                            },
-                            "thickness": {
-                                "type": "number",
-                                "description": "Line thickness (creates parallel lines)",
-                                "default": 0.0
-                            }
-                        },
-                        "required": ["start", "end"]
-                    }
-                ),
-                types.Tool(
-                    name="create_circle",
-                    description="Create a circle in AutoCAD with optional color and thickness",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "center": {
-                                "type": "array",
-                                "items": {"type": "number"},
-                                "description": "Center point [x, y] or [x, y, z]"
-                            },
-                            "radius": {
-                                "type": "number",
-                                "description": "Circle radius"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Color name or ACI number",
-                                "default": "white"
-                            },
-                            "thickness": {
-                                "type": "number",
-                                "description": "Circle thickness (creates concentric circles)",
-                                "default": 0.0
-                            }
-                        },
-                        "required": ["center", "radius"]
-                    }
-                ),
-                types.Tool(
-                    name="create_rectangle",
-                    description="Create a rectangle in AutoCAD with optional color and thickness",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "corner1": {
-                                "type": "array",
-                                "items": {"type": "number"},
-                                "description": "First corner [x, y]"
-                            },
-                            "corner2": {
-                                "type": "array",
-                                "items": {"type": "number"},
-                                "description": "Opposite corner [x, y]"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Color name or ACI number",
-                                "default": "white"
-                            },
-                            "thickness": {
-                                "type": "number",
-                                "description": "Rectangle thickness",
-                                "default": 0.0
-                            }
-                        },
-                        "required": ["corner1", "corner2"]
-                    }
-                ),
-                types.Tool(
-                    name="create_text",
-                    description="Create text in AutoCAD with optional color",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "position": {
-                                "type": "array",
-                                "items": {"type": "number"},
-                                "description": "Text position [x, y] or [x, y, z]"
-                            },
-                            "text": {
-                                "type": "string",
-                                "description": "Text content"
-                            },
-                            "height": {
-                                "type": "number",
-                                "description": "Text height",
-                                "default": 1.0
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Text color name or ACI number",
-                                "default": "white"
-                            }
-                        },
-                        "required": ["position", "text"]
-                    }
-                ),
-                types.Tool(
-                    name="create_arc",
-                    description="Create an arc in AutoCAD with optional color and thickness",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "center": {
-                                "type": "array",
-                                "items": {"type": "number"},
-                                "description": "Center point [x, y] or [x, y, z]"
-                            },
-                            "radius": {
-                                "type": "number",
-                                "description": "Arc radius"
-                            },
-                            "start_angle": {
-                                "type": "number",
-                                "description": "Start angle in degrees (0° = positive X axis)"
-                            },
-                            "end_angle": {
-                                "type": "number",
-                                "description": "End angle in degrees"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Color name or ACI number",
-                                "default": "white"
-                            },
-                            "thickness": {
-                                "type": "number",
-                                "description": "Arc thickness (creates parallel arcs with connecting lines)",
-                                "default": 0.0
-                            }
-                        },
-                        "required": ["center", "radius", "start_angle", "end_angle"]
-                    }
-                ),
-                types.Tool(
-                    name="delete_entities_by_color",
-                    description="Delete all entities with a specific color",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "color": {
-                                "type": "string",
-                                "description": "Color name (red, blue, green, etc.) or ACI number"
-                            }
-                        },
-                        "required": ["color"]
-                    }
-                ),
-                types.Tool(
-                    name="delete_entity_by_handle",
-                    description="Delete a specific entity by its handle (get handle from get_entities)",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "handle": {
-                                "type": "string",
-                                "description": "Entity handle to delete"
-                            }
-                        },
-                        "required": ["handle"]
-                    }
-                ),
-                types.Tool(
-                    name="delete_entities_by_handles",
-                    description="Delete multiple entities by their handles",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "handles": {
-                                "type": "array",
-                                "items": {"type": "string"},
-                                "description": "List of entity handles to delete"
-                            }
-                        },
-                        "required": ["handles"]
-                    }
-                ),
-                types.Tool(
-                    name="delete_entities_by_type",
-                    description="Delete all entities of a specific type (e.g., 'AcDbLine', 'AcDbCircle', 'AcDbText', 'AcDbArc')",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "entity_type": {
-                                "type": "string",
-                                "description": "AutoCAD entity type (e.g., AcDbLine, AcDbCircle, AcDbText, AcDbArc)"
-                            }
-                        },
-                        "required": ["entity_type"]
-                    }
-                ),
-                types.Tool(
-                    name="delete_entities_by_layer",
-                    description="Delete all entities on a specific layer",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "layer_name": {
-                                "type": "string",
-                                "description": "Layer name (e.g., '0' for default layer, 'WALLS', 'DOORS', etc.)"
-                            }
-                        },
-                        "required": ["layer_name"]
-                    }
-                ),
-                types.Tool(
-                    name="delete_entities_by_type_and_color",
-                    description="Delete entities of a specific type AND color (e.g., only green text, only red lines)",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "entity_type": {
-                                "type": "string",
-                                "description": "AutoCAD entity type (e.g., AcDbText, AcDbLine, AcDbCircle, AcDbArc)"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "Color name (red, blue, green, etc.) or ACI number"
-                            }
-                        },
-                        "required": ["entity_type", "color"]
-                    }
-                ),
-                types.Tool(
-                    name="delete_last_entities",
-                    description="Delete the last N entities created (most recent entities)",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "count": {
-                                "type": "integer",
-                                "description": "Number of recent entities to delete",
-                                "default": 1,
-                                "minimum": 1
-                            }
-                        },
-                        "required": []
-                    }
-                ),
-                types.Tool(
-                    name="delete_all_entities",
-                    description="Delete ALL entities in the drawing (requires confirmation)",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "confirm": {
-                                "type": "boolean",
-                                "description": "Must be set to true to confirm deletion of all entities",
-                                "default": False
-                            }
-                        },
-                        "required": ["confirm"]
-                    }
-                ),
-                types.Tool(
-                    name="undo_last_operation",
-                    description="Undo the last operation in AutoCAD (equivalent to Ctrl+Z)",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {},
-                        "required": []
-                    }
-                ),
-                types.Tool(
-                    name="change_entity_color",
-                    description="Change the color of an existing entity by its handle",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "handle": {
-                                "type": "string",
-                                "description": "Entity handle (get from get_entities)"
-                            },
-                            "color": {
-                                "type": "string",
-                                "description": "New color name or ACI number"
-                            }
-                        },
-                        "required": ["handle", "color"]
-                    }
-                ),
-                types.Tool(
-                    name="zoom_extents",
-                    description="Zoom to show all objects in the drawing",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {},
-                        "required": []
-                    }
-                ),
-                # Cemengal: the complete read-only export, in the background (docs/decisions/0006)
-                types.Tool(
-                    name="export_drawing",
-                    description="Start a complete, read-only export of an open drawing to one JSON file: model "
-                                "space and every layout with its viewports, all entities with their geometry, "
-                                "TEXT/MTEXT, leaders, dimensions (measurement, override and displayed text), "
-                                "block inserts with attributes and the referenced block definitions, and a count "
-                                "by type of what was read or skipped and why. Returns at once with job_id and the "
-                                "output path; follow it with get_export_status. A limit ends the job as failed, "
-                                "never as a shorter file. Exports are temporary files under "
-                                "%TEMP%\\Cemengal\\AutocadMCP\\exports, which keeps the last 3 exports for 7 days "
-                                "at most, whatever their size; the newest export (and the newest complete one) "
-                                "is never pruned.",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {
-                            "document": {
-                                "type": "string",
-                                "description": "Name or full path of one of the open drawings (default: the active one)"
-                            },
-                            "max_entities": {"type": "integer", "minimum": 1,
-                                             "description": "Fail beyond this many entities (default 200000)"},
-                            "max_seconds": {"type": "number", "minimum": 1,
-                                            "description": "Fail after this many seconds (default 3600)"},
-                            "max_bytes": {"type": "integer", "minimum": 1,
-                                          "description": "Fail when the file would exceed this size (default 100 MB)"},
-                            "block_depth": {"type": "integer", "minimum": 0,
-                                            "description": "How deep to follow nested block definitions (default 4)"}
-                        },
-                        "required": []
-                    }
-                ),
-                types.Tool(
-                    name="get_export_status",
-                    description="State of an export_drawing job (running, done, failed or cancelled), entities "
-                                "read and total per layout, elapsed time, speed, the output path and, on failure, "
-                                "the reason",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {"job_id": {"type": "string", "description": "From export_drawing"}},
-                        "required": ["job_id"]
-                    }
-                ),
-                types.Tool(
-                    name="cancel_export",
-                    description="Ask a running export_drawing job to stop; it ends as cancelled and keeps a "
-                                ".failed.json with the reason",
-                    inputSchema={
-                        "type": "object",
-                        "properties": {"job_id": {"type": "string", "description": "From export_drawing"}},
-                        "required": ["job_id"]
-                    }
-                )
-            ]
-
-        @self.server.call_tool()
-        async def handle_call_tool(name: str, arguments: Dict[str, Any]) -> List[types.TextContent]:
-            """Handle tool calls"""
-            try:
-                if name == "get_drawing_info":
-                    result = self.get_drawing_info(arguments.get("max_layers", 100))
-                elif name == "get_entities":
-                    max_entities = arguments.get("max_entities", None)
-                    result = self.get_entities(max_entities)
-                elif name == "create_structure":
-                    result = self.create_structure(
-                        arguments["structure_type"],
-                        arguments["geometry_data"],
-                        arguments.get("color"),
-                        arguments.get("thickness", 0.0),
-                        arguments.get("custom_layer"),
-                        arguments.get("label")
-                    )
-                elif name == "create_or_get_layer":
-                    success = self.create_or_get_layer(
-                        arguments["layer_name"],
-                        arguments.get("color", "white"),
-                        arguments.get("description", "")
-                    )
-                    result = {"success": success, "layer_name": arguments["layer_name"]}
-                    if not success:  # Cemengal: say why, instead of a bare false
-                        result.update(self.not_connected() if not self.connected
-                                      else {"error": f"Could not create layer {arguments['layer_name']}"})
-                elif name == "set_current_layer":
-                    success = self.set_current_layer(arguments["layer_name"])
-                    result = {"success": success, "layer_name": arguments["layer_name"]}
-                    if not success:  # Cemengal: say why, instead of a bare false
-                        result.update(self.not_connected() if not self.connected
-                                      else {"error": f"Layer {arguments['layer_name']} not found"})
-                elif name == "create_line":
-                    color = arguments.get("color", "white")
-                    thickness = arguments.get("thickness", 0.0)
-                    result = self.create_line(arguments["start"], arguments["end"], color, thickness)
-                elif name == "create_circle":
-                    color = arguments.get("color", "white")
-                    thickness = arguments.get("thickness", 0.0)
-                    result = self.create_circle(arguments["center"], arguments["radius"], color, thickness)
-                elif name == "create_rectangle":
-                    color = arguments.get("color", "white")
-                    thickness = arguments.get("thickness", 0.0)
-                    result = self.create_rectangle(arguments["corner1"], arguments["corner2"], color, thickness)
-                elif name == "create_text":
-                    height = arguments.get("height", 1.0)
-                    color = arguments.get("color", "white")
-                    result = self.create_text(arguments["position"], arguments["text"], height, color)
-                elif name == "create_arc":
-                    color = arguments.get("color", "white")
-                    thickness = arguments.get("thickness", 0.0)
-                    result = self.create_arc(arguments["center"], arguments["radius"],
-                                             arguments["start_angle"], arguments["end_angle"], color, thickness)
-                elif name == "delete_entity_by_handle":
-                    result = self.delete_entity_by_handle(arguments["handle"])
-                elif name == "delete_entities_by_handles":
-                    result = self.delete_entities_by_handles(arguments["handles"])
-                elif name == "delete_entities_by_type":
-                    result = self.delete_entities_by_type(arguments["entity_type"])
-                elif name == "delete_entities_by_layer":
-                    result = self.delete_entities_by_layer(arguments["layer_name"])
-                elif name == "delete_entities_by_color":
-                    result = self.delete_entities_by_color(arguments["color"])
-                elif name == "delete_entities_by_type_and_color":
-                    result = self.delete_entities_by_type_and_color(arguments["entity_type"], arguments["color"])
-                elif name == "delete_last_entities":
-                    count = arguments.get("count", 1)
-                    result = self.delete_last_entities(count)
-                elif name == "delete_all_entities":
-                    confirm = arguments.get("confirm", False)
-                    result = self.delete_all_entities(confirm)
-                elif name == "undo_last_operation":
-                    result = self.undo_last_operation()
-                elif name == "change_entity_color":
-                    result = self.change_entity_color(arguments["handle"], arguments["color"])
-                elif name == "zoom_extents":
-                    result = self.zoom_extents()
-                elif name == "export_drawing":  # Cemengal: docs/decisions/0006
-                    result = self.export_drawing(arguments.get("document"), arguments.get("max_entities"),
-                                                 arguments.get("max_seconds"), arguments.get("max_bytes"),
-                                                 arguments.get("block_depth"))
-                elif name == "get_export_status":
-                    result = self.get_export_status(arguments["job_id"])
-                elif name == "cancel_export":
-                    result = self.cancel_export(arguments["job_id"])
-                else:
-                    result = {"error": f"Unknown tool: {name}"}
-
-                return [types.TextContent(type="text", text=json.dumps(result, indent=2))]
-
-            except Exception as e:
-                return [
-                    types.TextContent(type="text", text=json.dumps({"error": f"Error calling tool {name}: {str(e)}"}))]
+    # Cemengal: what the MCP handler did with each call; the tools are in tools.py (CEMENGAL/CEM_Workspace#72)
+    def run_tool(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
+        """Run one tool with its arguments, already checked against its schema, and return its result"""
+        if name == "get_drawing_info":
+            result = self.get_drawing_info(arguments.get("max_layers", 100))
+        elif name == "get_entities":
+            max_entities = arguments.get("max_entities", None)
+            result = self.get_entities(max_entities)
+        elif name == "create_structure":
+            result = self.create_structure(
+                arguments["structure_type"],
+                arguments["geometry_data"],
+                arguments.get("color"),
+                arguments.get("thickness", 0.0),
+                arguments.get("custom_layer"),
+                arguments.get("label")
+            )
+        elif name == "create_or_get_layer":
+            success = self.create_or_get_layer(
+                arguments["layer_name"],
+                arguments.get("color", "white"),
+                arguments.get("description", "")
+            )
+            result = {"success": success, "layer_name": arguments["layer_name"]}
+            if not success:  # Cemengal: say why, instead of a bare false
+                result.update(self.not_connected() if not self.connected
+                              else {"error": f"Could not create layer {arguments['layer_name']}"})
+        elif name == "set_current_layer":
+            success = self.set_current_layer(arguments["layer_name"])
+            result = {"success": success, "layer_name": arguments["layer_name"]}
+            if not success:  # Cemengal: say why, instead of a bare false
+                result.update(self.not_connected() if not self.connected
+                              else {"error": f"Layer {arguments['layer_name']} not found"})
+        elif name == "create_line":
+            color = arguments.get("color", "white")
+            thickness = arguments.get("thickness", 0.0)
+            result = self.create_line(arguments["start"], arguments["end"], color, thickness)
+        elif name == "create_circle":
+            color = arguments.get("color", "white")
+            thickness = arguments.get("thickness", 0.0)
+            result = self.create_circle(arguments["center"], arguments["radius"], color, thickness)
+        elif name == "create_rectangle":
+            color = arguments.get("color", "white")
+            thickness = arguments.get("thickness", 0.0)
+            result = self.create_rectangle(arguments["corner1"], arguments["corner2"], color, thickness)
+        elif name == "create_text":
+            height = arguments.get("height", 1.0)
+            color = arguments.get("color", "white")
+            result = self.create_text(arguments["position"], arguments["text"], height, color)
+        elif name == "create_arc":
+            color = arguments.get("color", "white")
+            thickness = arguments.get("thickness", 0.0)
+            result = self.create_arc(arguments["center"], arguments["radius"],
+                                     arguments["start_angle"], arguments["end_angle"], color, thickness)
+        elif name == "delete_entity_by_handle":
+            result = self.delete_entity_by_handle(arguments["handle"])
+        elif name == "delete_entities_by_handles":
+            result = self.delete_entities_by_handles(arguments["handles"])
+        elif name == "delete_entities_by_type":
+            result = self.delete_entities_by_type(arguments["entity_type"])
+        elif name == "delete_entities_by_layer":
+            result = self.delete_entities_by_layer(arguments["layer_name"])
+        elif name == "delete_entities_by_color":
+            result = self.delete_entities_by_color(arguments["color"])
+        elif name == "delete_entities_by_type_and_color":
+            result = self.delete_entities_by_type_and_color(arguments["entity_type"], arguments["color"])
+        elif name == "delete_last_entities":
+            count = arguments.get("count", 1)
+            result = self.delete_last_entities(count)
+        elif name == "delete_all_entities":
+            confirm = arguments.get("confirm", False)
+            result = self.delete_all_entities(confirm)
+        elif name == "undo_last_operation":
+            result = self.undo_last_operation()
+        elif name == "change_entity_color":
+            result = self.change_entity_color(arguments["handle"], arguments["color"])
+        elif name == "zoom_extents":
+            result = self.zoom_extents()
+        elif name == "export_drawing":  # Cemengal: docs/decisions/0006
+            result = self.export_drawing(arguments.get("document"), arguments.get("max_entities"),
+                                         arguments.get("max_seconds"), arguments.get("max_bytes"),
+                                         arguments.get("block_depth"))
+        elif name == "get_export_status":
+            result = self.get_export_status(arguments["job_id"])
+        elif name == "cancel_export":
+            result = self.cancel_export(arguments["job_id"])
+        else:
+            result = {"error": f"Unknown tool: {name}"}
+        return result
 
     def create_line(self, start: List[float], end: List[float], color: str = "white", thickness: float = 0.0) -> Dict[
         str, Any]:
@@ -1927,35 +1610,3 @@ class AutoCADCOMServer:
             return {"success": True, "message": "Zoom extents executed"}
         except Exception as e:
             return {"error": f"Failed to zoom extents: {str(e)}"}
-
-
-async def main():
-    """Main entry point"""
-    autocad_server = AutoCADCOMServer()
-
-    # Connect lazily on the first tool call so the MCP handshake never waits on AutoCAD
-
-    autocad_server.setup_tools()
-
-    # Run the server
-    async with mcp.server.stdio.stdio_server() as (read_stream, write_stream):
-        await autocad_server.server.run(
-            read_stream,
-            write_stream,
-            InitializationOptions(
-                server_name=SERVER_NAME,  # Cemengal: CEMENGAL/CEM_Workspace#12
-                server_version="1.0.0",
-                capabilities=autocad_server.server.get_capabilities(
-                    notification_options=NotificationOptions(),
-                    experimental_capabilities={}
-                )
-            )
-        )
-
-
-def run():
-    asyncio.run(main())
-
-
-if __name__ == "__main__":
-    run()

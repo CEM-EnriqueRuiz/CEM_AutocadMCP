@@ -1,0 +1,1086 @@
+{
+ "drawing info": [
+  {
+   "tool": "get_drawing_info",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"filename\": \"X-C3D.dwg\",\n  \"path\": \"D:\\\\drawings\",\n  \"entity_count\": 0,\n  \"saved\": true,\n  \"current_layer\": \"0\",\n  \"total_layers\": 5,\n  \"available_layers\": [\n    {\n      \"name\": \"0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L1\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L2\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L3\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    }\n  ],\n  \"application\": \"Autodesk Civil 3D 2027\",\n  \"version\": \"26.0s (LMS Tech)\",\n  \"com_progid\": \"AutoCAD.Application.26\",\n  \"open_documents\": [\n    \"X-C3D.dwg\"\n  ],\n  \"layers_truncated\": false\n}"
+  },
+  {
+   "tool": "get_drawing_info",
+   "arguments": {
+    "max_layers": 2
+   },
+   "isError": false,
+   "text": "{\n  \"filename\": \"X-C3D.dwg\",\n  \"path\": \"D:\\\\drawings\",\n  \"entity_count\": 0,\n  \"saved\": true,\n  \"current_layer\": \"0\",\n  \"total_layers\": 5,\n  \"available_layers\": [\n    {\n      \"name\": \"0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    }\n  ],\n  \"application\": \"Autodesk Civil 3D 2027\",\n  \"version\": \"26.0s (LMS Tech)\",\n  \"com_progid\": \"AutoCAD.Application.26\",\n  \"open_documents\": [\n    \"X-C3D.dwg\"\n  ],\n  \"layers_truncated\": true\n}"
+  },
+  {
+   "tool": "get_drawing_info",
+   "arguments": {
+    "max_layers": 0
+   },
+   "isError": true,
+   "text": "Input validation error: 0 is less than the minimum of 1"
+  },
+  {
+   "tool": "get_drawing_info",
+   "arguments": {
+    "max_layers": "2"
+   },
+   "isError": true,
+   "text": "Input validation error: '2' is not of type 'integer'"
+  },
+  {
+   "tool": "get_drawing_info",
+   "arguments": {
+    "unknown": 1
+   },
+   "isError": false,
+   "text": "{\n  \"filename\": \"X-C3D.dwg\",\n  \"path\": \"D:\\\\drawings\",\n  \"entity_count\": 0,\n  \"saved\": true,\n  \"current_layer\": \"0\",\n  \"total_layers\": 5,\n  \"available_layers\": [\n    {\n      \"name\": \"0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L1\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L2\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"L3\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    }\n  ],\n  \"application\": \"Autodesk Civil 3D 2027\",\n  \"version\": \"26.0s (LMS Tech)\",\n  \"com_progid\": \"AutoCAD.Application.26\",\n  \"open_documents\": [\n    \"X-C3D.dwg\"\n  ],\n  \"layers_truncated\": false\n}"
+  }
+ ],
+ "a drawing never saved": [
+  {
+   "tool": "get_drawing_info",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"filename\": \"Drawing1.dwg\",\n  \"path\": \"Not saved\",\n  \"entity_count\": 0,\n  \"saved\": false,\n  \"current_layer\": \"0\",\n  \"total_layers\": 2,\n  \"available_layers\": [\n    {\n      \"name\": \"0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"C-ROAD\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    }\n  ],\n  \"application\": \"Autodesk Civil 3D 2027\",\n  \"version\": \"26.0s (LMS Tech)\",\n  \"com_progid\": \"AutoCAD.Application.26\",\n  \"open_documents\": [\n    \"Drawing1.dwg\"\n  ],\n  \"layers_truncated\": false\n}"
+  }
+ ],
+ "accents": [
+  {
+   "tool": "get_drawing_info",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"filename\": \"Plano \\u00f1 \\u00ab1\\u00bb.dwg\",\n  \"path\": \"D:\\\\drawings\",\n  \"entity_count\": 0,\n  \"saved\": true,\n  \"current_layer\": \"0\",\n  \"total_layers\": 2,\n  \"available_layers\": [\n    {\n      \"name\": \"0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"TUBER\\u00cdA\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    }\n  ],\n  \"application\": \"Autodesk Civil 3D 2027\",\n  \"version\": \"26.0s (LMS Tech)\",\n  \"com_progid\": \"AutoCAD.Application.26\",\n  \"open_documents\": [\n    \"Plano \\u00f1 \\u00ab1\\u00bb.dwg\"\n  ],\n  \"layers_truncated\": false\n}"
+  },
+  {
+   "tool": "create_text",
+   "arguments": {
+    "position": [
+     0,
+     0
+    ],
+    "text": "Cañería «Ø50» – 20 °C"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handle\": \"7200\",\n  \"type\": \"AcDbText\",\n  \"color\": \"white\",\n  \"message\": \"Text 'Ca\\u00f1er\\u00eda \\u00ab\\u00d850\\u00bb \\u2013 20 \\u00b0C' created at [0, 0] with height 1.0 and color white\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7200\",\n      \"color\": 7,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"text_string\": \"Ca\\u00f1er\\u00eda \\u00ab\\u00d850\\u00bb \\u2013 20 \\u00b0C\",\n      \"height\": 1.0\n    }\n  ],\n  \"entities_by_layer\": {\n    \"0\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7200\",\n        \"color\": 7,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"text_string\": \"Ca\\u00f1er\\u00eda \\u00ab\\u00d850\\u00bb \\u2013 20 \\u00b0C\",\n        \"height\": 1.0\n      }\n    ]\n  },\n  \"total_count\": 1,\n  \"returned_count\": 1,\n  \"layer_summary\": {\n    \"0\": 1\n  },\n  \"truncated\": false\n}"
+  },
+  {
+   "tool": "create_or_get_layer",
+   "arguments": {
+    "layer_name": "VÁLVULAS",
+    "description": "Válvulas"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"layer_name\": \"V\\u00c1LVULAS\"\n}"
+  },
+  {
+   "tool": "set_current_layer",
+   "arguments": {
+    "layer_name": "tubería"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"layer_name\": \"tuber\\u00eda\"\n}"
+  }
+ ],
+ "entities": [
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7200\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        1.0,\n        0.5,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7201\",\n      \"color\": 3,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 2.5\n    },\n    {\n      \"index\": 2,\n      \"type\": \"AcDbText\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7202\",\n      \"color\": 3,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"text_string\": \"Eje \\u00f1\",\n      \"height\": 2.5\n    },\n    {\n      \"index\": 3,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7203\",\n      \"color\": 256,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        2.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 4,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7204\",\n      \"color\": 1,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        2.0,\n        0.0\n      ],\n      \"text_string\": \"B\",\n      \"height\": 1.0\n    }\n  ],\n  \"entities_by_layer\": {\n    \"0\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7200\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          1.0,\n          0.5,\n          0.0\n        ]\n      },\n      {\n        \"index\": 4,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7204\",\n        \"color\": 1,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          2.0,\n          0.0\n        ],\n        \"text_string\": \"B\",\n        \"height\": 1.0\n      }\n    ],\n    \"C-ROAD\": [\n      {\n        \"index\": 1,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7201\",\n        \"color\": 3,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 2.5\n      },\n      {\n        \"index\": 2,\n        \"type\": \"AcDbText\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7202\",\n        \"color\": 3,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"text_string\": \"Eje \\u00f1\",\n        \"height\": 2.5\n      },\n      {\n        \"index\": 3,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7203\",\n        \"color\": 256,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          2.0,\n          0.0,\n          0.0\n        ]\n      }\n    ]\n  },\n  \"total_count\": 5,\n  \"returned_count\": 5,\n  \"layer_summary\": {\n    \"0\": 2,\n    \"C-ROAD\": 3\n  },\n  \"truncated\": false\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {
+    "max_entities": 2
+   },
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7200\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        1.0,\n        0.5,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7201\",\n      \"color\": 3,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 2.5\n    }\n  ],\n  \"entities_by_layer\": {\n    \"0\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7200\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          1.0,\n          0.5,\n          0.0\n        ]\n      }\n    ],\n    \"C-ROAD\": [\n      {\n        \"index\": 1,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7201\",\n        \"color\": 3,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 2.5\n      }\n    ]\n  },\n  \"total_count\": 5,\n  \"returned_count\": 2,\n  \"layer_summary\": {\n    \"0\": 1,\n    \"C-ROAD\": 1\n  },\n  \"truncated\": false\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {
+    "max_entities": 0
+   },
+   "isError": true,
+   "text": "Input validation error: 0 is less than the minimum of 1"
+  }
+ ],
+ "no entities": [
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [],\n  \"entities_by_layer\": {},\n  \"total_count\": 0,\n  \"returned_count\": 0,\n  \"layer_summary\": {},\n  \"truncated\": false\n}"
+  }
+ ],
+ "every kind of entity": [
+  {
+   "tool": "get_drawing_info",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"filename\": \"Supplier-Pump.dwg\",\n  \"path\": \"D:\\\\drawings\",\n  \"entity_count\": 22,\n  \"saved\": true,\n  \"current_layer\": \"0\",\n  \"total_layers\": 4,\n  \"available_layers\": [\n    {\n      \"name\": \"0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"GEOM\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"DIM\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"TEXT\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    }\n  ],\n  \"application\": \"Autodesk Civil 3D 2027\",\n  \"version\": \"26.0s (LMS Tech)\",\n  \"com_progid\": \"AutoCAD.Application.26\",\n  \"open_documents\": [\n    \"Supplier-Pump.dwg\"\n  ],\n  \"layers_truncated\": false\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7200\",\n      \"color\": 256,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        100.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbPolyline\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7201\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 2,\n      \"type\": \"AcDb2dPolyline\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7202\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 3,\n      \"type\": \"AcDb3dPolyline\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7203\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 4,\n      \"type\": \"AcDbArc\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7204\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 5,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7205\",\n      \"color\": 256,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 0.5\n    },\n    {\n      \"index\": 6,\n      \"type\": \"AcDbEllipse\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7206\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 7,\n      \"type\": \"AcDbSpline\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"7207\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 8,\n      \"type\": \"AcDbText\",\n      \"layer\": \"TEXT\",\n      \"handle\": \"7208\",\n      \"color\": 256,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        50.0,\n        0.0\n      ],\n      \"text_string\": \"%%c50 VISTA A\",\n      \"height\": 3.5\n    },\n    {\n      \"index\": 9,\n      \"type\": \"AcDbMText\",\n      \"layer\": \"TEXT\",\n      \"handle\": \"7209\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 10,\n      \"type\": \"AcDbMText\",\n      \"layer\": \"TEXT\",\n      \"handle\": \"720A\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 11,\n      \"type\": \"AcDbLeader\",\n      \"layer\": \"TEXT\",\n      \"handle\": \"720B\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 12,\n      \"type\": \"AcDbMLeader\",\n      \"layer\": \"TEXT\",\n      \"handle\": \"720C\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 13,\n      \"type\": \"AcDbRotatedDimension\",\n      \"layer\": \"DIM\",\n      \"handle\": \"720D\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 14,\n      \"type\": \"AcDbAlignedDimension\",\n      \"layer\": \"DIM\",\n      \"handle\": \"720E\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 15,\n      \"type\": \"AcDbRadialDimension\",\n      \"layer\": \"DIM\",\n      \"handle\": \"720F\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 16,\n      \"type\": \"AcDb2LineAngularDimension\",\n      \"layer\": \"DIM\",\n      \"handle\": \"7210\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 17,\n      \"type\": \"AcDbBlockReference\",\n      \"layer\": \"0\",\n      \"handle\": \"7218\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 18,\n      \"type\": \"AcDbBlockReference\",\n      \"layer\": \"0\",\n      \"handle\": \"7219\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 19,\n      \"type\": \"AeccDbPipe\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"721A\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 20,\n      \"type\": \"AcDbHatch\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"721B\",\n      \"color\": 256,\n      \"visible\": true\n    },\n    {\n      \"index\": 21,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"GEOM\",\n      \"handle\": \"721C\",\n      \"color\": 256,\n      \"visible\": true\n    }\n  ],\n  \"entities_by_layer\": {\n    \"GEOM\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7200\",\n        \"color\": 256,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          100.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 1,\n        \"type\": \"AcDbPolyline\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7201\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 2,\n        \"type\": \"AcDb2dPolyline\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7202\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 3,\n        \"type\": \"AcDb3dPolyline\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7203\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 4,\n        \"type\": \"AcDbArc\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7204\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 5,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7205\",\n        \"color\": 256,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 0.5\n      },\n      {\n        \"index\": 6,\n        \"type\": \"AcDbEllipse\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7206\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 7,\n        \"type\": \"AcDbSpline\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"7207\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 20,\n        \"type\": \"AcDbHatch\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"721B\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 21,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"GEOM\",\n        \"handle\": \"721C\",\n        \"color\": 256,\n        \"visible\": true\n      }\n    ],\n    \"TEXT\": [\n      {\n        \"index\": 8,\n        \"type\": \"AcDbText\",\n        \"layer\": \"TEXT\",\n        \"handle\": \"7208\",\n        \"color\": 256,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          50.0,\n          0.0\n        ],\n        \"text_string\": \"%%c50 VISTA A\",\n        \"height\": 3.5\n      },\n      {\n        \"index\": 9,\n        \"type\": \"AcDbMText\",\n        \"layer\": \"TEXT\",\n        \"handle\": \"7209\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 10,\n        \"type\": \"AcDbMText\",\n        \"layer\": \"TEXT\",\n        \"handle\": \"720A\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 11,\n        \"type\": \"AcDbLeader\",\n        \"layer\": \"TEXT\",\n        \"handle\": \"720B\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 12,\n        \"type\": \"AcDbMLeader\",\n        \"layer\": \"TEXT\",\n        \"handle\": \"720C\",\n        \"color\": 256,\n        \"visible\": true\n      }\n    ],\n    \"DIM\": [\n      {\n        \"index\": 13,\n        \"type\": \"AcDbRotatedDimension\",\n        \"layer\": \"DIM\",\n        \"handle\": \"720D\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 14,\n        \"type\": \"AcDbAlignedDimension\",\n        \"layer\": \"DIM\",\n        \"handle\": \"720E\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 15,\n        \"type\": \"AcDbRadialDimension\",\n        \"layer\": \"DIM\",\n        \"handle\": \"720F\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 16,\n        \"type\": \"AcDb2LineAngularDimension\",\n        \"layer\": \"DIM\",\n        \"handle\": \"7210\",\n        \"color\": 256,\n        \"visible\": true\n      }\n    ],\n    \"0\": [\n      {\n        \"index\": 17,\n        \"type\": \"AcDbBlockReference\",\n        \"layer\": \"0\",\n        \"handle\": \"7218\",\n        \"color\": 256,\n        \"visible\": true\n      },\n      {\n        \"index\": 18,\n        \"type\": \"AcDbBlockReference\",\n        \"layer\": \"0\",\n        \"handle\": \"7219\",\n        \"color\": 256,\n        \"visible\": true\n      }\n    ],\n    \"C-ROAD\": [\n      {\n        \"index\": 19,\n        \"type\": \"AeccDbPipe\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"721A\",\n        \"color\": 256,\n        \"visible\": true\n      }\n    ]\n  },\n  \"total_count\": 22,\n  \"returned_count\": 22,\n  \"layer_summary\": {\n    \"GEOM\": 10,\n    \"TEXT\": 5,\n    \"DIM\": 4,\n    \"0\": 2,\n    \"C-ROAD\": 1\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "create": [
+  {
+   "tool": "create_line",
+   "arguments": {
+    "start": [
+     0,
+     0
+    ],
+    "end": [
+     10,
+     5
+    ]
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"7200\"\n  ],\n  \"type\": \"AcDbLine\",\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"message\": \"Line created from [0, 0] to [10, 5] with color white\"\n}"
+  },
+  {
+   "tool": "create_line",
+   "arguments": {
+    "start": [
+     0,
+     0,
+     1
+    ],
+    "end": [
+     10,
+     5,
+     2
+    ],
+    "color": "red",
+    "thickness": 0.5
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"7201\",\n    \"7202\",\n    \"7203\",\n    \"7204\"\n  ],\n  \"type\": \"AcDbLine with thickness\",\n  \"color\": \"red\",\n  \"thickness\": 0.5,\n  \"message\": \"Line created from [0, 0, 1] to [10, 5, 2] with color red and thickness 0.5\"\n}"
+  },
+  {
+   "tool": "create_line",
+   "arguments": {
+    "start": [
+     0
+    ],
+    "end": [
+     10,
+     5
+    ]
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"line_created\"\n  ],\n  \"type\": \"AcDbLine\",\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"message\": \"Line created from [0] to [10, 5] with color white\"\n}"
+  },
+  {
+   "tool": "create_line",
+   "arguments": {
+    "start": [
+     0,
+     0
+    ]
+   },
+   "isError": true,
+   "text": "Input validation error: 'end' is a required property"
+  },
+  {
+   "tool": "create_line",
+   "arguments": {
+    "start": [
+     "a",
+     0
+    ],
+    "end": [
+     10,
+     5
+    ]
+   },
+   "isError": true,
+   "text": "Input validation error: 'a' is not of type 'number'"
+  },
+  {
+   "tool": "create_circle",
+   "arguments": {
+    "center": [
+     5,
+     5
+    ],
+    "radius": 2
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"7205\"\n  ],\n  \"type\": \"AcDbCircle\",\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"message\": \"Circle created at [5, 5] with radius 2, color white\"\n}"
+  },
+  {
+   "tool": "create_circle",
+   "arguments": {
+    "center": [
+     5,
+     5
+    ],
+    "radius": 2,
+    "color": "blue",
+    "thickness": 0.2
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"7206\",\n    \"7207\",\n    \"7208\"\n  ],\n  \"type\": \"AcDbCircle with thickness\",\n  \"color\": \"blue\",\n  \"thickness\": 0.2,\n  \"message\": \"Circle created at [5, 5] with radius 2, color blue and thickness 0.2\"\n}"
+  },
+  {
+   "tool": "create_rectangle",
+   "arguments": {
+    "corner1": [
+     0,
+     0
+    ],
+    "corner2": [
+     4,
+     3
+    ]
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"7209\",\n    \"720A\",\n    \"720B\",\n    \"720C\"\n  ],\n  \"type\": \"Rectangle\",\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"message\": \"Rectangle created from (0.0,0.0) to (4.0,3.0) with color white\"\n}"
+  },
+  {
+   "tool": "create_rectangle",
+   "arguments": {
+    "corner1": [
+     0,
+     0
+    ],
+    "corner2": [
+     4,
+     3
+    ],
+    "color": "5",
+    "thickness": 0.1
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"720D\",\n    \"720E\",\n    \"720F\",\n    \"7210\",\n    \"7211\",\n    \"7212\",\n    \"7213\",\n    \"7214\",\n    \"7215\",\n    \"7216\",\n    \"7217\",\n    \"7218\",\n    \"7219\",\n    \"721A\",\n    \"721B\",\n    \"721C\"\n  ],\n  \"type\": \"Rectangle with thickness\",\n  \"color\": \"5\",\n  \"thickness\": 0.1,\n  \"message\": \"Rectangle created from (0.0,0.0) to (4.0,3.0) with color 5 and thickness 0.1\"\n}"
+  },
+  {
+   "tool": "create_rectangle",
+   "arguments": {
+    "corner1": [
+     0
+    ],
+    "corner2": [
+     4,
+     3
+    ]
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"Failed to create rectangle: list index out of range\"\n}"
+  },
+  {
+   "tool": "create_arc",
+   "arguments": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 3,
+    "start_angle": 0,
+    "end_angle": 90
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"721D\"\n  ],\n  \"type\": \"AcDbArc\",\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"start_angle\": 0,\n  \"end_angle\": 90,\n  \"message\": \"Arc created at [0, 0] with radius 3, from 0\\u00b0 to 90\\u00b0, color white\"\n}"
+  },
+  {
+   "tool": "create_arc",
+   "arguments": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 3,
+    "start_angle": 0,
+    "end_angle": 90,
+    "color": "green",
+    "thickness": 0.2
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handles\": [\n    \"721E\",\n    \"721F\",\n    \"7220\"\n  ],\n  \"type\": \"AcDbArc with thickness\",\n  \"color\": \"green\",\n  \"thickness\": 0.2,\n  \"start_angle\": 0,\n  \"end_angle\": 90,\n  \"message\": \"Arc created at [0, 0] with radius 3, from 0\\u00b0 to 90\\u00b0, color green and thickness 0.2\"\n}"
+  },
+  {
+   "tool": "create_text",
+   "arguments": {
+    "position": [
+     0,
+     -2
+    ],
+    "text": "CEM"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handle\": \"7221\",\n  \"type\": \"AcDbText\",\n  \"color\": \"white\",\n  \"message\": \"Text 'CEM' created at [0, -2] with height 1.0 and color white\"\n}"
+  },
+  {
+   "tool": "create_text",
+   "arguments": {
+    "position": [
+     0,
+     -2,
+     3
+    ],
+    "text": "CEM",
+    "height": 0.5,
+    "color": "yellow"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handle\": \"7222\",\n  \"type\": \"AcDbText\",\n  \"color\": \"yellow\",\n  \"message\": \"Text 'CEM' created at [0, -2, 3] with height 0.5 and color yellow\"\n}"
+  },
+  {
+   "tool": "create_text",
+   "arguments": {
+    "position": [
+     0,
+     -2
+    ],
+    "text": 7
+   },
+   "isError": true,
+   "text": "Input validation error: 7 is not of type 'string'"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7200\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        5.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7201\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"end_point\": [\n        10.0,\n        5.0,\n        2.0\n      ]\n    },\n    {\n      \"index\": 2,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7202\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        -0.11180339887498948,\n        0.22360679774997896,\n        0.0\n      ],\n      \"end_point\": [\n        9.88819660112501,\n        5.223606797749979,\n        0.0\n      ]\n    },\n    {\n      \"index\": 3,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7203\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        -0.11180339887498948,\n        0.22360679774997896,\n        0.0\n      ]\n    },\n    {\n      \"index\": 4,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7204\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        10.0,\n        5.0,\n        0.0\n      ],\n      \"end_point\": [\n        9.88819660112501,\n        5.223606797749979,\n        0.0\n      ]\n    },\n    {\n      \"index\": 5,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"0\",\n      \"handle\": \"7205\",\n      \"color\": 7,\n      \"visible\": true,\n      \"center\": [\n        5.0,\n        5.0,\n        0.0\n      ],\n      \"radius\": 2.0\n    },\n    {\n      \"index\": 6,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"0\",\n      \"handle\": \"7206\",\n      \"color\": 5,\n      \"visible\": true,\n      \"center\": [\n        5.0,\n        5.0,\n        0.0\n      ],\n      \"radius\": 2.0\n    },\n    {\n      \"index\": 7,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"0\",\n      \"handle\": \"7207\",\n      \"color\": 5,\n      \"visible\": true,\n      \"center\": [\n        5.0,\n        5.0,\n        0.0\n      ],\n      \"radius\": 2.1\n    },\n    {\n      \"index\": 8,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"0\",\n      \"handle\": \"7208\",\n      \"color\": 5,\n      \"visible\": true,\n      \"center\": [\n        5.0,\n        5.0,\n        0.0\n      ],\n      \"radius\": 1.9\n    },\n    {\n      \"index\": 9,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7209\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 10,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"720A\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 11,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"720B\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 12,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"720C\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 13,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"720D\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 14,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"720E\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.05,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        0.05,\n        0.0\n      ]\n    },\n    {\n      \"index\": 15,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"720F\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        0.05,\n        0.0\n      ]\n    },\n    {\n      \"index\": 16,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7210\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        0.05,\n        0.0\n      ]\n    },\n    {\n      \"index\": 17,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7211\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 18,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7212\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        3.95,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        3.95,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 19,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7213\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        3.95,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 20,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7214\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        3.95,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 21,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7215\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 22,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7216\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        2.95,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        2.95,\n        0.0\n      ]\n    },\n    {\n      \"index\": 23,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7217\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        2.95,\n        0.0\n      ]\n    },\n    {\n      \"index\": 24,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7218\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        2.95,\n        0.0\n      ]\n    },\n    {\n      \"index\": 25,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7219\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 26,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"721A\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.05,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.05,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 27,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"721B\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.05,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 28,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"721C\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.05,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 29,\n      \"type\": \"AcDbArc\",\n      \"layer\": \"0\",\n      \"handle\": \"721D\",\n      \"color\": 7,\n      \"visible\": true\n    },\n    {\n      \"index\": 30,\n      \"type\": \"AcDbArc\",\n      \"layer\": \"0\",\n      \"handle\": \"721E\",\n      \"color\": 3,\n      \"visible\": true\n    },\n    {\n      \"index\": 31,\n      \"type\": \"AcDbArc\",\n      \"layer\": \"0\",\n      \"handle\": \"721F\",\n      \"color\": 3,\n      \"visible\": true\n    },\n    {\n      \"index\": 32,\n      \"type\": \"AcDbArc\",\n      \"layer\": \"0\",\n      \"handle\": \"7220\",\n      \"color\": 3,\n      \"visible\": true\n    },\n    {\n      \"index\": 33,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7221\",\n      \"color\": 7,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        -2.0,\n        0.0\n      ],\n      \"text_string\": \"CEM\",\n      \"height\": 1.0\n    },\n    {\n      \"index\": 34,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7222\",\n      \"color\": 2,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        -2.0,\n        3.0\n      ],\n      \"text_string\": \"CEM\",\n      \"height\": 0.5\n    }\n  ],\n  \"entities_by_layer\": {\n    \"0\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7200\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          5.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 1,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7201\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"end_point\": [\n          10.0,\n          5.0,\n          2.0\n        ]\n      },\n      {\n        \"index\": 2,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7202\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          -0.11180339887498948,\n          0.22360679774997896,\n          0.0\n        ],\n        \"end_point\": [\n          9.88819660112501,\n          5.223606797749979,\n          0.0\n        ]\n      },\n      {\n        \"index\": 3,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7203\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          -0.11180339887498948,\n          0.22360679774997896,\n          0.0\n        ]\n      },\n      {\n        \"index\": 4,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7204\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          10.0,\n          5.0,\n          0.0\n        ],\n        \"end_point\": [\n          9.88819660112501,\n          5.223606797749979,\n          0.0\n        ]\n      },\n      {\n        \"index\": 5,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"0\",\n        \"handle\": \"7205\",\n        \"color\": 7,\n        \"visible\": true,\n        \"center\": [\n          5.0,\n          5.0,\n          0.0\n        ],\n        \"radius\": 2.0\n      },\n      {\n        \"index\": 6,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"0\",\n        \"handle\": \"7206\",\n        \"color\": 5,\n        \"visible\": true,\n        \"center\": [\n          5.0,\n          5.0,\n          0.0\n        ],\n        \"radius\": 2.0\n      },\n      {\n        \"index\": 7,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"0\",\n        \"handle\": \"7207\",\n        \"color\": 5,\n        \"visible\": true,\n        \"center\": [\n          5.0,\n          5.0,\n          0.0\n        ],\n        \"radius\": 2.1\n      },\n      {\n        \"index\": 8,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"0\",\n        \"handle\": \"7208\",\n        \"color\": 5,\n        \"visible\": true,\n        \"center\": [\n          5.0,\n          5.0,\n          0.0\n        ],\n        \"radius\": 1.9\n      },\n      {\n        \"index\": 9,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7209\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 10,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"720A\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 11,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"720B\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 12,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"720C\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 13,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"720D\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 14,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"720E\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.05,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          0.05,\n          0.0\n        ]\n      },\n      {\n        \"index\": 15,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"720F\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          0.05,\n          0.0\n        ]\n      },\n      {\n        \"index\": 16,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7210\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          0.05,\n          0.0\n        ]\n      },\n      {\n        \"index\": 17,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7211\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 18,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7212\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          3.95,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          3.95,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 19,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7213\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          3.95,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 20,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7214\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          3.95,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 21,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7215\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 22,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7216\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          2.95,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          2.95,\n          0.0\n        ]\n      },\n      {\n        \"index\": 23,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7217\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          2.95,\n          0.0\n        ]\n      },\n      {\n        \"index\": 24,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7218\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          2.95,\n          0.0\n        ]\n      },\n      {\n        \"index\": 25,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7219\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 26,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"721A\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.05,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.05,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 27,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"721B\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.05,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 28,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"721C\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.05,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 29,\n        \"type\": \"AcDbArc\",\n        \"layer\": \"0\",\n        \"handle\": \"721D\",\n        \"color\": 7,\n        \"visible\": true\n      },\n      {\n        \"index\": 30,\n        \"type\": \"AcDbArc\",\n        \"layer\": \"0\",\n        \"handle\": \"721E\",\n        \"color\": 3,\n        \"visible\": true\n      },\n      {\n        \"index\": 31,\n        \"type\": \"AcDbArc\",\n        \"layer\": \"0\",\n        \"handle\": \"721F\",\n        \"color\": 3,\n        \"visible\": true\n      },\n      {\n        \"index\": 32,\n        \"type\": \"AcDbArc\",\n        \"layer\": \"0\",\n        \"handle\": \"7220\",\n        \"color\": 3,\n        \"visible\": true\n      },\n      {\n        \"index\": 33,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7221\",\n        \"color\": 7,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          -2.0,\n          0.0\n        ],\n        \"text_string\": \"CEM\",\n        \"height\": 1.0\n      },\n      {\n        \"index\": 34,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7222\",\n        \"color\": 2,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          -2.0,\n          3.0\n        ],\n        \"text_string\": \"CEM\",\n        \"height\": 0.5\n      }\n    ]\n  },\n  \"total_count\": 35,\n  \"returned_count\": 35,\n  \"layer_summary\": {\n    \"0\": 35\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "structures": [
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "wall",
+    "geometry_data": {
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      10,
+      0
+     ]
+    }
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"wall\",\n  \"layer\": \"WALLS\",\n  \"handles\": [\n    \"7200\",\n    \"7201\",\n    \"7202\",\n    \"7203\"\n  ],\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"label\": null,\n  \"message\": \"wall created on layer WALLS\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "wall",
+    "geometry_data": {
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      10,
+      0
+     ]
+    },
+    "thickness": 0.3,
+    "label": "Muro 1"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"wall\",\n  \"layer\": \"WALLS\",\n  \"handles\": [\n    \"7204\",\n    \"7205\",\n    \"7206\",\n    \"7207\"\n  ],\n  \"color\": \"white\",\n  \"thickness\": 0.3,\n  \"label\": \"Muro 1\",\n  \"message\": \"wall created on layer WALLS with label 'Muro 1'\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "door",
+    "geometry_data": {
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      10,
+      0
+     ],
+     "width": 0.9
+    }
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"door\",\n  \"layer\": \"DOORS\",\n  \"handles\": [\n    \"7209\",\n    \"720A\"\n  ],\n  \"color\": \"green\",\n  \"thickness\": 0.0,\n  \"label\": null,\n  \"message\": \"door created on layer DOORS\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "window",
+    "geometry_data": {
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      10,
+      0
+     ]
+    },
+    "color": "red"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"window\",\n  \"layer\": \"WINDOWS\",\n  \"handles\": [\n    \"720B\",\n    \"720C\"\n  ],\n  \"color\": \"red\",\n  \"thickness\": 0.0,\n  \"label\": null,\n  \"message\": \"window created on layer WINDOWS\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "room",
+    "geometry_data": {
+     "corner1": [
+      0,
+      0
+     ],
+     "corner2": [
+      4,
+      3
+     ]
+    },
+    "label": "Sala"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"room\",\n  \"layer\": \"WALLS\",\n  \"handles\": [\n    \"720D\",\n    \"720E\",\n    \"720F\",\n    \"7210\"\n  ],\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"label\": \"Sala\",\n  \"message\": \"room created on layer WALLS with label 'Sala'\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "furniture",
+    "geometry_data": {
+     "center": [
+      1,
+      1
+     ],
+     "radius": 2
+    },
+    "label": "Mesa"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"furniture\",\n  \"layer\": \"FURNITURE\",\n  \"handles\": [\n    \"7212\"\n  ],\n  \"color\": \"yellow\",\n  \"thickness\": 0.0,\n  \"label\": \"Mesa\",\n  \"message\": \"furniture created on layer FURNITURE with label 'Mesa'\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "hvac",
+    "geometry_data": {
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      10,
+      0
+     ]
+    },
+    "custom_layer": "M-DUCT"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"hvac\",\n  \"layer\": \"M-DUCT\",\n  \"handles\": [\n    \"7214\"\n  ],\n  \"color\": \"bylayer\",\n  \"thickness\": 0.0,\n  \"label\": null,\n  \"message\": \"hvac created on layer M-DUCT\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "plumbing",
+    "geometry_data": {
+     "x": 1
+    }
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"Unsupported geometry data for structure type: plumbing\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "wall",
+    "geometry_data": {
+     "corner1": [
+      0,
+      0
+     ],
+     "corner2": [
+      4,
+      3
+     ]
+    }
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"structure_type\": \"wall\",\n  \"layer\": \"WALLS\",\n  \"handles\": [],\n  \"color\": \"white\",\n  \"thickness\": 0.0,\n  \"label\": null,\n  \"message\": \"wall created on layer WALLS\"\n}"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "bridge",
+    "geometry_data": {
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      10,
+      0
+     ]
+    }
+   },
+   "isError": true,
+   "text": "Input validation error: 'bridge' is not one of ['wall', 'door', 'window', 'room', 'furniture', 'electrical', 'plumbing', 'hvac']"
+  },
+  {
+   "tool": "create_structure",
+   "arguments": {
+    "structure_type": "wall"
+   },
+   "isError": true,
+   "text": "Input validation error: 'geometry_data' is a required property"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7200\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7201\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.05,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.05,\n        0.0\n      ]\n    },\n    {\n      \"index\": 2,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7202\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        0.05,\n        0.0\n      ]\n    },\n    {\n      \"index\": 3,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7203\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        10.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.05,\n        0.0\n      ]\n    },\n    {\n      \"index\": 4,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7204\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 5,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7205\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.15,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.15,\n        0.0\n      ]\n    },\n    {\n      \"index\": 6,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7206\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        0.15,\n        0.0\n      ]\n    },\n    {\n      \"index\": 7,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7207\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        10.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.15,\n        0.0\n      ]\n    },\n    {\n      \"index\": 8,\n      \"type\": \"AcDbText\",\n      \"layer\": \"ANNOTATION\",\n      \"handle\": \"7208\",\n      \"color\": 7,\n      \"visible\": true,\n      \"position\": [\n        5.0,\n        0.0,\n        0.0\n      ],\n      \"text_string\": \"Muro 1\",\n      \"height\": 0.2\n    },\n    {\n      \"index\": 9,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"DOORS\",\n      \"handle\": \"7209\",\n      \"color\": 3,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 10,\n      \"type\": \"AcDbArc\",\n      \"layer\": \"DOORS\",\n      \"handle\": \"720A\",\n      \"color\": 3,\n      \"visible\": true\n    },\n    {\n      \"index\": 11,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WINDOWS\",\n      \"handle\": \"720B\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 12,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WINDOWS\",\n      \"handle\": \"720C\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.05,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.05,\n        0.0\n      ]\n    },\n    {\n      \"index\": 13,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"720D\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 14,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"720E\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        4.0,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 15,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"720F\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        4.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        3.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 16,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"WALLS\",\n      \"handle\": \"7210\",\n      \"color\": 7,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        3.0,\n        0.0\n      ],\n      \"end_point\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 17,\n      \"type\": \"AcDbText\",\n      \"layer\": \"ANNOTATION\",\n      \"handle\": \"7211\",\n      \"color\": 7,\n      \"visible\": true,\n      \"position\": [\n        2.0,\n        1.5,\n        0.0\n      ],\n      \"text_string\": \"Sala\",\n      \"height\": 0.2\n    },\n    {\n      \"index\": 18,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"FURNITURE\",\n      \"handle\": \"7212\",\n      \"color\": 2,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 2.0\n    },\n    {\n      \"index\": 19,\n      \"type\": \"AcDbText\",\n      \"layer\": \"ANNOTATION\",\n      \"handle\": \"7213\",\n      \"color\": 7,\n      \"visible\": true,\n      \"position\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"text_string\": \"Mesa\",\n      \"height\": 0.2\n    },\n    {\n      \"index\": 20,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"M-DUCT\",\n      \"handle\": \"7214\",\n      \"color\": 256,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        10.0,\n        0.0,\n        0.0\n      ]\n    }\n  ],\n  \"entities_by_layer\": {\n    \"WALLS\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7200\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 1,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7201\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.05,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.05,\n          0.0\n        ]\n      },\n      {\n        \"index\": 2,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7202\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          0.05,\n          0.0\n        ]\n      },\n      {\n        \"index\": 3,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7203\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          10.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.05,\n          0.0\n        ]\n      },\n      {\n        \"index\": 4,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7204\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 5,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7205\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.15,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.15,\n          0.0\n        ]\n      },\n      {\n        \"index\": 6,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7206\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          0.15,\n          0.0\n        ]\n      },\n      {\n        \"index\": 7,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7207\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          10.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.15,\n          0.0\n        ]\n      },\n      {\n        \"index\": 13,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"720D\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 14,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"720E\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          4.0,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 15,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"720F\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          4.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          3.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 16,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WALLS\",\n        \"handle\": \"7210\",\n        \"color\": 7,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          3.0,\n          0.0\n        ],\n        \"end_point\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      }\n    ],\n    \"ANNOTATION\": [\n      {\n        \"index\": 8,\n        \"type\": \"AcDbText\",\n        \"layer\": \"ANNOTATION\",\n        \"handle\": \"7208\",\n        \"color\": 7,\n        \"visible\": true,\n        \"position\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"text_string\": \"Muro 1\",\n        \"height\": 0.2\n      },\n      {\n        \"index\": 17,\n        \"type\": \"AcDbText\",\n        \"layer\": \"ANNOTATION\",\n        \"handle\": \"7211\",\n        \"color\": 7,\n        \"visible\": true,\n        \"position\": [\n          2.0,\n          1.5,\n          0.0\n        ],\n        \"text_string\": \"Sala\",\n        \"height\": 0.2\n      },\n      {\n        \"index\": 19,\n        \"type\": \"AcDbText\",\n        \"layer\": \"ANNOTATION\",\n        \"handle\": \"7213\",\n        \"color\": 7,\n        \"visible\": true,\n        \"position\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"text_string\": \"Mesa\",\n        \"height\": 0.2\n      }\n    ],\n    \"DOORS\": [\n      {\n        \"index\": 9,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"DOORS\",\n        \"handle\": \"7209\",\n        \"color\": 3,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 10,\n        \"type\": \"AcDbArc\",\n        \"layer\": \"DOORS\",\n        \"handle\": \"720A\",\n        \"color\": 3,\n        \"visible\": true\n      }\n    ],\n    \"WINDOWS\": [\n      {\n        \"index\": 11,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WINDOWS\",\n        \"handle\": \"720B\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.0,\n          0.0\n        ]\n      },\n      {\n        \"index\": 12,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"WINDOWS\",\n        \"handle\": \"720C\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.05,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.05,\n          0.0\n        ]\n      }\n    ],\n    \"FURNITURE\": [\n      {\n        \"index\": 18,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"FURNITURE\",\n        \"handle\": \"7212\",\n        \"color\": 2,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 2.0\n      }\n    ],\n    \"M-DUCT\": [\n      {\n        \"index\": 20,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"M-DUCT\",\n        \"handle\": \"7214\",\n        \"color\": 256,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          10.0,\n          0.0,\n          0.0\n        ]\n      }\n    ]\n  },\n  \"total_count\": 21,\n  \"returned_count\": 21,\n  \"layer_summary\": {\n    \"WALLS\": 12,\n    \"ANNOTATION\": 3,\n    \"DOORS\": 2,\n    \"WINDOWS\": 2,\n    \"FURNITURE\": 1,\n    \"M-DUCT\": 1\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "layers": [
+  {
+   "tool": "create_or_get_layer",
+   "arguments": {
+    "layer_name": "PIPES"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"layer_name\": \"PIPES\"\n}"
+  },
+  {
+   "tool": "create_or_get_layer",
+   "arguments": {
+    "layer_name": "PIPES",
+    "color": "red",
+    "description": "Pipes"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"layer_name\": \"PIPES\"\n}"
+  },
+  {
+   "tool": "set_current_layer",
+   "arguments": {
+    "layer_name": "PIPES"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"layer_name\": \"PIPES\"\n}"
+  },
+  {
+   "tool": "set_current_layer",
+   "arguments": {
+    "layer_name": "NONE"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": false,\n  \"layer_name\": \"NONE\",\n  \"error\": \"Layer NONE not found\"\n}"
+  },
+  {
+   "tool": "set_current_layer",
+   "arguments": {},
+   "isError": true,
+   "text": "Input validation error: 'layer_name' is a required property"
+  },
+  {
+   "tool": "get_drawing_info",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"filename\": \"X-C3D.dwg\",\n  \"path\": \"D:\\\\drawings\",\n  \"entity_count\": 0,\n  \"saved\": true,\n  \"current_layer\": \"PIPES\",\n  \"total_layers\": 3,\n  \"available_layers\": [\n    {\n      \"name\": \"0\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"C-ROAD\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    },\n    {\n      \"name\": \"PIPES\",\n      \"color\": 7,\n      \"frozen\": false,\n      \"locked\": false\n    }\n  ],\n  \"application\": \"Autodesk Civil 3D 2027\",\n  \"version\": \"26.0s (LMS Tech)\",\n  \"com_progid\": \"AutoCAD.Application.26\",\n  \"open_documents\": [\n    \"X-C3D.dwg\"\n  ],\n  \"layers_truncated\": false\n}"
+  }
+ ],
+ "colour and view": [
+  {
+   "tool": "change_entity_color",
+   "arguments": {
+    "handle": "7200",
+    "color": "green"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handle\": \"7200\",\n  \"color\": \"green\"\n}"
+  },
+  {
+   "tool": "change_entity_color",
+   "arguments": {
+    "handle": "7200",
+    "color": "12"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handle\": \"7200\",\n  \"color\": \"12\"\n}"
+  },
+  {
+   "tool": "change_entity_color",
+   "arguments": {
+    "handle": "FFFF",
+    "color": "green"
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"Entity with handle FFFF not found\"\n}"
+  },
+  {
+   "tool": "change_entity_color",
+   "arguments": {
+    "handle": "7200"
+   },
+   "isError": true,
+   "text": "Input validation error: 'color' is a required property"
+  },
+  {
+   "tool": "zoom_extents",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"message\": \"Zoom extents executed\"\n}"
+  },
+  {
+   "tool": "undo_last_operation",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"message\": \"Sent U (undo) to AutoCAD\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7200\",\n      \"color\": 12,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        1.0,\n        0.5,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7201\",\n      \"color\": 3,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 2.5\n    },\n    {\n      \"index\": 2,\n      \"type\": \"AcDbText\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7202\",\n      \"color\": 3,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"text_string\": \"Eje \\u00f1\",\n      \"height\": 2.5\n    },\n    {\n      \"index\": 3,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7203\",\n      \"color\": 256,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        2.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 4,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7204\",\n      \"color\": 1,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        2.0,\n        0.0\n      ],\n      \"text_string\": \"B\",\n      \"height\": 1.0\n    }\n  ],\n  \"entities_by_layer\": {\n    \"0\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7200\",\n        \"color\": 12,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          1.0,\n          0.5,\n          0.0\n        ]\n      },\n      {\n        \"index\": 4,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7204\",\n        \"color\": 1,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          2.0,\n          0.0\n        ],\n        \"text_string\": \"B\",\n        \"height\": 1.0\n      }\n    ],\n    \"C-ROAD\": [\n      {\n        \"index\": 1,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7201\",\n        \"color\": 3,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 2.5\n      },\n      {\n        \"index\": 2,\n        \"type\": \"AcDbText\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7202\",\n        \"color\": 3,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"text_string\": \"Eje \\u00f1\",\n        \"height\": 2.5\n      },\n      {\n        \"index\": 3,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7203\",\n        \"color\": 256,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          2.0,\n          0.0,\n          0.0\n        ]\n      }\n    ]\n  },\n  \"total_count\": 5,\n  \"returned_count\": 5,\n  \"layer_summary\": {\n    \"0\": 2,\n    \"C-ROAD\": 3\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "delete one": [
+  {
+   "tool": "delete_entity_by_handle",
+   "arguments": {
+    "handle": "7201"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"handle\": \"7201\",\n  \"message\": \"Entity with handle 7201 deleted successfully\"\n}"
+  },
+  {
+   "tool": "delete_entity_by_handle",
+   "arguments": {
+    "handle": "7201"
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"Entity with handle 7201 not found\"\n}"
+  },
+  {
+   "tool": "delete_entity_by_handle",
+   "arguments": {
+    "handle": 7202
+   },
+   "isError": true,
+   "text": "Input validation error: 7202 is not of type 'string'"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7200\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        1.0,\n        0.5,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbText\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7202\",\n      \"color\": 3,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"text_string\": \"Eje \\u00f1\",\n      \"height\": 2.5\n    },\n    {\n      \"index\": 2,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7203\",\n      \"color\": 256,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        2.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 3,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7204\",\n      \"color\": 1,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        2.0,\n        0.0\n      ],\n      \"text_string\": \"B\",\n      \"height\": 1.0\n    }\n  ],\n  \"entities_by_layer\": {\n    \"0\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7200\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          1.0,\n          0.5,\n          0.0\n        ]\n      },\n      {\n        \"index\": 3,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7204\",\n        \"color\": 1,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          2.0,\n          0.0\n        ],\n        \"text_string\": \"B\",\n        \"height\": 1.0\n      }\n    ],\n    \"C-ROAD\": [\n      {\n        \"index\": 1,\n        \"type\": \"AcDbText\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7202\",\n        \"color\": 3,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"text_string\": \"Eje \\u00f1\",\n        \"height\": 2.5\n      },\n      {\n        \"index\": 2,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7203\",\n        \"color\": 256,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          2.0,\n          0.0,\n          0.0\n        ]\n      }\n    ]\n  },\n  \"total_count\": 4,\n  \"returned_count\": 4,\n  \"layer_summary\": {\n    \"0\": 2,\n    \"C-ROAD\": 2\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "delete by handles": [
+  {
+   "tool": "delete_entities_by_handles",
+   "arguments": {
+    "handles": [
+     "7200",
+     "7202",
+     "7202",
+     "FFFF"
+    ]
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 2,\n  \"deleted_handles\": [\n    \"7200\",\n    \"7202\"\n  ],\n  \"not_found\": [\n    \"FFFF\"\n  ],\n  \"message\": \"Deleted 2 entities (3 handles)\"\n}"
+  },
+  {
+   "tool": "delete_entities_by_handles",
+   "arguments": {
+    "handles": []
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 0,\n  \"deleted_handles\": [],\n  \"not_found\": [],\n  \"message\": \"Deleted 0 entities (0 handles)\"\n}"
+  },
+  {
+   "tool": "delete_entities_by_handles",
+   "arguments": {
+    "handles": "7200"
+   },
+   "isError": true,
+   "text": "Input validation error: '7200' is not of type 'array'"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7201\",\n      \"color\": 3,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 2.5\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7203\",\n      \"color\": 256,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        2.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"index\": 2,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7204\",\n      \"color\": 1,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        2.0,\n        0.0\n      ],\n      \"text_string\": \"B\",\n      \"height\": 1.0\n    }\n  ],\n  \"entities_by_layer\": {\n    \"C-ROAD\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7201\",\n        \"color\": 3,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 2.5\n      },\n      {\n        \"index\": 1,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7203\",\n        \"color\": 256,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          2.0,\n          0.0,\n          0.0\n        ]\n      }\n    ],\n    \"0\": [\n      {\n        \"index\": 2,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7204\",\n        \"color\": 1,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          2.0,\n          0.0\n        ],\n        \"text_string\": \"B\",\n        \"height\": 1.0\n      }\n    ]\n  },\n  \"total_count\": 3,\n  \"returned_count\": 3,\n  \"layer_summary\": {\n    \"C-ROAD\": 2,\n    \"0\": 1\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "delete by type": [
+  {
+   "tool": "delete_entities_by_type",
+   "arguments": {
+    "entity_type": "acdbline"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 2,\n  \"deleted_handles\": [\n    \"7200\",\n    \"7203\"\n  ],\n  \"message\": \"Deleted 2 entities (type acdbline)\"\n}"
+  },
+  {
+   "tool": "delete_entities_by_type",
+   "arguments": {
+    "entity_type": "AcDbArc"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 0,\n  \"deleted_handles\": [],\n  \"message\": \"Deleted 0 entities (type AcDbArc)\"\n}"
+  },
+  {
+   "tool": "delete_entities_by_type_and_color",
+   "arguments": {
+    "entity_type": "AcDbText",
+    "color": "3"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 1,\n  \"deleted_handles\": [\n    \"7202\"\n  ],\n  \"message\": \"Deleted 1 entities (type AcDbText, color 3)\"\n}"
+  },
+  {
+   "tool": "delete_entities_by_type_and_color",
+   "arguments": {
+    "entity_type": "AcDbText",
+    "color": "green"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 0,\n  \"deleted_handles\": [],\n  \"message\": \"Deleted 0 entities (type AcDbText, color green)\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7201\",\n      \"color\": 3,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 2.5\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7204\",\n      \"color\": 1,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        2.0,\n        0.0\n      ],\n      \"text_string\": \"B\",\n      \"height\": 1.0\n    }\n  ],\n  \"entities_by_layer\": {\n    \"C-ROAD\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7201\",\n        \"color\": 3,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 2.5\n      }\n    ],\n    \"0\": [\n      {\n        \"index\": 1,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7204\",\n        \"color\": 1,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          2.0,\n          0.0\n        ],\n        \"text_string\": \"B\",\n        \"height\": 1.0\n      }\n    ]\n  },\n  \"total_count\": 2,\n  \"returned_count\": 2,\n  \"layer_summary\": {\n    \"C-ROAD\": 1,\n    \"0\": 1\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "delete by layer": [
+  {
+   "tool": "delete_entities_by_layer",
+   "arguments": {
+    "layer_name": "c-road"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 3,\n  \"deleted_handles\": [\n    \"7201\",\n    \"7202\",\n    \"7203\"\n  ],\n  \"message\": \"Deleted 3 entities (layer c-road)\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbLine\",\n      \"layer\": \"0\",\n      \"handle\": \"7200\",\n      \"color\": 1,\n      \"visible\": true,\n      \"start_point\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"end_point\": [\n        1.0,\n        0.5,\n        0.0\n      ]\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbText\",\n      \"layer\": \"0\",\n      \"handle\": \"7204\",\n      \"color\": 1,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        2.0,\n        0.0\n      ],\n      \"text_string\": \"B\",\n      \"height\": 1.0\n    }\n  ],\n  \"entities_by_layer\": {\n    \"0\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbLine\",\n        \"layer\": \"0\",\n        \"handle\": \"7200\",\n        \"color\": 1,\n        \"visible\": true,\n        \"start_point\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"end_point\": [\n          1.0,\n          0.5,\n          0.0\n        ]\n      },\n      {\n        \"index\": 1,\n        \"type\": \"AcDbText\",\n        \"layer\": \"0\",\n        \"handle\": \"7204\",\n        \"color\": 1,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          2.0,\n          0.0\n        ],\n        \"text_string\": \"B\",\n        \"height\": 1.0\n      }\n    ]\n  },\n  \"total_count\": 2,\n  \"returned_count\": 2,\n  \"layer_summary\": {\n    \"0\": 2\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "delete by colour": [
+  {
+   "tool": "delete_entities_by_color",
+   "arguments": {
+    "color": "red"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 2,\n  \"deleted_handles\": [\n    \"7200\",\n    \"7204\"\n  ],\n  \"message\": \"Deleted 2 entities (color red)\"\n}"
+  },
+  {
+   "tool": "delete_entities_by_color",
+   "arguments": {
+    "color": "256"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 1,\n  \"deleted_handles\": [\n    \"7203\"\n  ],\n  \"message\": \"Deleted 1 entities (color 256)\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [\n    {\n      \"index\": 0,\n      \"type\": \"AcDbCircle\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7201\",\n      \"color\": 3,\n      \"visible\": true,\n      \"center\": [\n        1.0,\n        1.0,\n        0.0\n      ],\n      \"radius\": 2.5\n    },\n    {\n      \"index\": 1,\n      \"type\": \"AcDbText\",\n      \"layer\": \"C-ROAD\",\n      \"handle\": \"7202\",\n      \"color\": 3,\n      \"visible\": true,\n      \"position\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"text_string\": \"Eje \\u00f1\",\n      \"height\": 2.5\n    }\n  ],\n  \"entities_by_layer\": {\n    \"C-ROAD\": [\n      {\n        \"index\": 0,\n        \"type\": \"AcDbCircle\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7201\",\n        \"color\": 3,\n        \"visible\": true,\n        \"center\": [\n          1.0,\n          1.0,\n          0.0\n        ],\n        \"radius\": 2.5\n      },\n      {\n        \"index\": 1,\n        \"type\": \"AcDbText\",\n        \"layer\": \"C-ROAD\",\n        \"handle\": \"7202\",\n        \"color\": 3,\n        \"visible\": true,\n        \"position\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"text_string\": \"Eje \\u00f1\",\n        \"height\": 2.5\n      }\n    ]\n  },\n  \"total_count\": 2,\n  \"returned_count\": 2,\n  \"layer_summary\": {\n    \"C-ROAD\": 2\n  },\n  \"truncated\": false\n}"
+  }
+ ],
+ "delete the last": [
+  {
+   "tool": "delete_last_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 1,\n  \"deleted_handles\": [\n    \"7204\"\n  ],\n  \"message\": \"Deleted 1 entities (last 1)\"\n}"
+  },
+  {
+   "tool": "delete_last_entities",
+   "arguments": {
+    "count": 2
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 2,\n  \"deleted_handles\": [\n    \"7202\",\n    \"7203\"\n  ],\n  \"message\": \"Deleted 2 entities (last 2)\"\n}"
+  },
+  {
+   "tool": "delete_last_entities",
+   "arguments": {
+    "count": 0
+   },
+   "isError": true,
+   "text": "Input validation error: 0 is less than the minimum of 1"
+  },
+  {
+   "tool": "delete_last_entities",
+   "arguments": {
+    "count": 50
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 2,\n  \"deleted_handles\": [\n    \"7200\",\n    \"7201\"\n  ],\n  \"message\": \"Deleted 2 entities (last 50)\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [],\n  \"entities_by_layer\": {},\n  \"total_count\": 0,\n  \"returned_count\": 0,\n  \"layer_summary\": {},\n  \"truncated\": false\n}"
+  }
+ ],
+ "delete everything": [
+  {
+   "tool": "delete_all_entities",
+   "arguments": {},
+   "isError": true,
+   "text": "Input validation error: 'confirm' is a required property"
+  },
+  {
+   "tool": "delete_all_entities",
+   "arguments": {
+    "confirm": false
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"Refusing to delete everything: pass confirm=true\"\n}"
+  },
+  {
+   "tool": "delete_all_entities",
+   "arguments": {
+    "confirm": "true"
+   },
+   "isError": true,
+   "text": "Input validation error: 'true' is not of type 'boolean'"
+  },
+  {
+   "tool": "delete_all_entities",
+   "arguments": {
+    "confirm": true
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"deleted_count\": 5,\n  \"deleted_handles\": [\n    \"7200\",\n    \"7201\",\n    \"7202\",\n    \"7203\",\n    \"7204\"\n  ],\n  \"message\": \"Deleted 5 entities (all)\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"entities\": [],\n  \"entities_by_layer\": {},\n  \"total_count\": 0,\n  \"returned_count\": 0,\n  \"layer_summary\": {},\n  \"truncated\": false\n}"
+  }
+ ],
+ "export": [
+  {
+   "tool": "export_drawing",
+   "arguments": {
+    "document": "none.dwg"
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"No open drawing is named none.dwg\",\n  \"open_documents\": [\n    \"Supplier-Pump.dwg\"\n  ]\n}"
+  },
+  {
+   "tool": "export_drawing",
+   "arguments": {
+    "max_entities": 0
+   },
+   "isError": true,
+   "text": "Input validation error: 0 is less than the minimum of 1"
+  },
+  {
+   "tool": "export_drawing",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"job_id\": \"0123456789ab\",\n  \"state\": \"running\",\n  \"document\": \"Supplier-Pump.dwg\",\n  \"output_path\": \"<temp>\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\Supplier-Pump-20261219-120000.json\",\n  \"note\": \"Exports are temporary: %TEMP%\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\ keeps the last 3 exports, for 7 days at most; the newest export, and the newest complete one, are never pruned. Copy what you need.\"\n}"
+  },
+  {
+   "tool": "get_export_status",
+   "arguments": {
+    "job_id": "0123456789ab"
+   },
+   "isError": false,
+   "text": "{\n  \"job_id\": \"0123456789ab\",\n  \"state\": \"done\",\n  \"document\": \"Supplier-Pump.dwg\",\n  \"output_path\": \"<temp>\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\Supplier-Pump-20261219-120000.json\",\n  \"result_path\": \"<temp>\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\Supplier-Pump-20261219-120000.json\",\n  \"elapsed_s\": 0.0,\n  \"progress\": {\n    \"spaces\": [\n      {\n        \"layout\": \"Model\",\n        \"read\": 22,\n        \"total\": 22\n      },\n      {\n        \"layout\": \"Vista A\",\n        \"read\": 3,\n        \"total\": 3\n      },\n      {\n        \"layout\": \"Vista Z\",\n        \"read\": 0,\n        \"total\": 0\n      }\n    ],\n    \"blocks\": {\n      \"read\": 4,\n      \"total\": 4\n    },\n    \"entities_read\": 32\n  },\n  \"entities_per_second\": null,\n  \"waiting_for_autocad\": false,\n  \"cancel_requested\": false,\n  \"limits\": {\n    \"max_entities\": 200000,\n    \"max_seconds\": 3600.0,\n    \"max_bytes\": 104857600,\n    \"block_depth\": 4,\n    \"busy_patience\": 300.0\n  }\n}"
+  },
+  {
+   "tool": "cancel_export",
+   "arguments": {
+    "job_id": "0123456789ab"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"job_id\": \"0123456789ab\",\n  \"state\": \"done\",\n  \"cancel_requested\": false\n}"
+  },
+  {
+   "tool": "get_export_status",
+   "arguments": {
+    "job_id": "x"
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"Unknown export job: x\"\n}"
+  },
+  {
+   "tool": "cancel_export",
+   "arguments": {
+    "job_id": "x"
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"Unknown export job: x\"\n}"
+  },
+  {
+   "tool": "get_export_status",
+   "arguments": {},
+   "isError": true,
+   "text": "Input validation error: 'job_id' is a required property"
+  }
+ ],
+ "a failed export": [
+  {
+   "tool": "export_drawing",
+   "arguments": {
+    "max_entities": 3
+   },
+   "isError": false,
+   "text": "{\n  \"success\": true,\n  \"job_id\": \"0123456789ab\",\n  \"state\": \"running\",\n  \"document\": \"Supplier-Pump.dwg\",\n  \"output_path\": \"<temp>\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\Supplier-Pump-20261219-120000.json\",\n  \"note\": \"Exports are temporary: %TEMP%\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\ keeps the last 3 exports, for 7 days at most; the newest export, and the newest complete one, are never pruned. Copy what you need.\"\n}"
+  },
+  {
+   "tool": "get_export_status",
+   "arguments": {
+    "job_id": "0123456789ab"
+   },
+   "isError": false,
+   "text": "{\n  \"job_id\": \"0123456789ab\",\n  \"state\": \"failed\",\n  \"document\": \"Supplier-Pump.dwg\",\n  \"output_path\": \"<temp>\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\Supplier-Pump-20261219-120000.json\",\n  \"result_path\": \"<temp>\\\\Cemengal\\\\AutocadMCP\\\\exports\\\\Supplier-Pump-20261219-120000.failed.json\",\n  \"elapsed_s\": 0.0,\n  \"progress\": {\n    \"spaces\": [\n      {\n        \"layout\": \"Model\",\n        \"read\": 3,\n        \"total\": 22\n      },\n      {\n        \"layout\": \"Vista A\",\n        \"read\": 0,\n        \"total\": 3\n      },\n      {\n        \"layout\": \"Vista Z\",\n        \"read\": 0,\n        \"total\": 0\n      }\n    ],\n    \"blocks\": {\n      \"read\": 0,\n      \"total\": 0\n    },\n    \"entities_read\": 3\n  },\n  \"entities_per_second\": null,\n  \"waiting_for_autocad\": false,\n  \"cancel_requested\": false,\n  \"limits\": {\n    \"max_entities\": 3,\n    \"max_seconds\": 3600.0,\n    \"max_bytes\": 104857600,\n    \"block_depth\": 4,\n    \"busy_patience\": 300.0\n  },\n  \"reason\": \"max_entities 3 reached; the drawing has more\"\n}"
+  }
+ ],
+ "no drawing open": [
+  {
+   "tool": "get_drawing_info",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "get_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "create_line",
+   "arguments": {
+    "start": [
+     0,
+     0
+    ],
+    "end": [
+     1,
+     1
+    ]
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "create_or_get_layer",
+   "arguments": {
+    "layer_name": "PIPES"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": false,\n  \"layer_name\": \"PIPES\",\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "set_current_layer",
+   "arguments": {
+    "layer_name": "PIPES"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": false,\n  \"layer_name\": \"PIPES\",\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "delete_entity_by_handle",
+   "arguments": {
+    "handle": "7200"
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "delete_last_entities",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "delete_all_entities",
+   "arguments": {
+    "confirm": true
+   },
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "undo_last_operation",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "zoom_extents",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  },
+  {
+   "tool": "export_drawing",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"No drawing is open in AutoCAD. Ask the user to open or create one in AutoCAD, then retry.\"\n}"
+  }
+ ],
+ "no AutoCAD": [
+  {
+   "tool": "get_drawing_info",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"Not connected to AutoCAD. Open AutoCAD or Civil 3D with a drawing, then retry. (detail: No running AutoCAD found (AutoCAD.Application.26: Operation unavailable))\"\n}"
+  },
+  {
+   "tool": "create_or_get_layer",
+   "arguments": {
+    "layer_name": "PIPES"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": false,\n  \"layer_name\": \"PIPES\",\n  \"error\": \"Not connected to AutoCAD. Open AutoCAD or Civil 3D with a drawing, then retry. (detail: No running AutoCAD found (AutoCAD.Application.26: Operation unavailable))\"\n}"
+  },
+  {
+   "tool": "set_current_layer",
+   "arguments": {
+    "layer_name": "PIPES"
+   },
+   "isError": false,
+   "text": "{\n  \"success\": false,\n  \"layer_name\": \"PIPES\",\n  \"error\": \"Not connected to AutoCAD. Open AutoCAD or Civil 3D with a drawing, then retry. (detail: No running AutoCAD found (AutoCAD.Application.26: Operation unavailable))\"\n}"
+  },
+  {
+   "tool": "zoom_extents",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"Not connected to AutoCAD. Open AutoCAD or Civil 3D with a drawing, then retry. (detail: No running AutoCAD found (AutoCAD.Application.26: Operation unavailable))\"\n}"
+  },
+  {
+   "tool": "export_drawing",
+   "arguments": {},
+   "isError": false,
+   "text": "{\n  \"error\": \"Not connected to AutoCAD. Open AutoCAD or Civil 3D with a drawing, then retry. (detail: No running AutoCAD found (AutoCAD.Application.26: Operation unavailable))\"\n}"
+  }
+ ]
+}

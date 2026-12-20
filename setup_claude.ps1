@@ -1,5 +1,7 @@
-# Sets up the AutoCAD MCP server and registers it with the Claude desktop app.
+# Sets up the AutoCAD MCP on this computer (README.md): the Python environment, the sign-in window, the connector's
+# shortcut and the entries of the Claude desktop app. It shows what it changes in Claude and asks first (-Yes: no question).
 # Run from the repo folder:  powershell -ExecutionPolicy Bypass -File setup_claude.ps1
+param([switch]$Yes)
 $ErrorActionPreference = "Stop"
 $repo = $PSScriptRoot
 # Cemengal: never install into an ACC folder: the .venv and Python's bytecode would sync to every colleague
@@ -102,37 +104,76 @@ $log = Join-Path $logDir ("setup-" + (Get-Date -Format yyyyMMdd) + ".log")
 Start-Transcript -Path $log -Append | Out-Null
 Write-Host "== AutoCAD MCP setup in $repo (log: $log)" -ForegroundColor Cyan
 
-# 1. Find a Python >= 3.10
+# 1. Find a Python >= 3.12 (what cem-mcp-service needs)
 $candidates = @(
   @("py", "-3"), @("python"),
   @("$env:USERPROFILE\miniforge3\python.exe"),
   @("$env:USERPROFILE\anaconda3\python.exe"),
   @("$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"),
-  @("$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"),
-  @("$env:LOCALAPPDATA\Programs\Python\Python311\python.exe")
+  @("$env:LOCALAPPDATA\Programs\Python\Python312\python.exe")
 )
 $py = $null
 foreach ($c in $candidates) {
   try {
     $exe = $c[0]; $extra = @($c | Select-Object -Skip 1)
-    $v = & $exe @extra -c "import sys;print('%d.%d'%sys.version_info[:2]) if sys.version_info>=(3,10) else exit(1)" 2>$null
+    $v = & $exe @extra -c "import sys;print('%d.%d'%sys.version_info[:2]) if sys.version_info>=(3,12) else exit(1)" 2>$null
     if ($LASTEXITCODE -eq 0 -and $v) { $py = $c; Write-Host "Using Python $v -> $($c -join ' ')"; break }
   } catch {}
 }
-if (-not $py) { throw "No Python 3.10+ found. Install it from python.org and re-run." }
+if (-not $py) { throw "No Python 3.12+ found. Install it from python.org and re-run." }
 
 # 2. Virtual env + dependencies
+# Cemengal: the shared core comes from its own repo, never from PyPI (pyproject.toml, CEMENGAL/CEM_Workspace#72); the
+# workspace's list of repos says where it is.
+# >>> core
+# The path the list gives a repo; none when it is not there just once.
+function Get-CemListedPath($Repos, [string]$Repo) {
+  $found = @($Repos | Where-Object { $_.name -ceq $Repo })
+  if ($found.Count -eq 1) { return [string]$found[0].path }
+}
+function Test-CemOutside([string]$Path) {
+  return [IO.Path]::IsPathRooted($Path) -or ($Path -split '[\\/]') -contains '..'
+}
+function Find-CemCore([string]$From) {
+  # The nearest list that has this very clone as its CEM_AutocadMCP, the rule of the core's install_sign_in.ps1. Any other is
+  # passed over: whoever can write one in some folder above would otherwise choose the code that is installed (CWE-427).
+  $own = "CEM_AutocadMCP"; $name = "CEM_PythonExtended"
+  $clone = [IO.Path]::GetFullPath($From).TrimEnd('\')
+  $others = @()
+  for ($folder = Get-Item -LiteralPath $From; $folder; $folder = $folder.Parent) {
+    $list = Join-Path $folder.FullName "tools\workspace\repos.json"
+    if (-not (Test-Path -LiteralPath $list -PathType Leaf)) { continue }
+    $repos = ([IO.File]::ReadAllText($list) | ConvertFrom-Json).repos
+    $path = Get-CemListedPath $repos $own
+    if (-not $path -or (Test-CemOutside $path) -or -not [string]::Equals(
+        [IO.Path]::GetFullPath((Join-Path $folder.FullName $path)).TrimEnd('\'), $clone, [StringComparison]::OrdinalIgnoreCase)) {
+      $others += $list
+      continue
+    }
+    $path = Get-CemListedPath $repos $name
+    if (-not $path) { throw "$name is not in the workspace's list of repos: $list" }
+    if (Test-CemOutside $path) { throw "$list puts $name outside the workspace ($path)" }
+    $core = [IO.Path]::GetFullPath((Join-Path $folder.FullName $path))
+    if (-not (Test-Path -LiteralPath (Join-Path $core "software_mcp\pyproject.toml") -PathType Leaf)) { throw "$name is missing: clone it at $core, then re-run." }
+    return Join-Path $core "software_mcp"
+  }
+  $seen = if ($others) { " Not this clone's: $($others -join ', ')." }
+  throw "no tools\workspace\repos.json above $From has $clone as its ${own}: run this from the workspace's own $own.$seen Nothing was installed"
+}
+# <<< core
+$core = Find-CemCore -From $repo
+# -P, here and in every start below: Python never runs the code of the folder it is started in (CWE-427)
 $venvPy = Join-Path $repo ".venv\Scripts\python.exe"
 if (-not (Test-Path $venvPy)) {
-  & $py[0] @(@($py | Select-Object -Skip 1) + @("-m", "venv", (Join-Path $repo ".venv")))
+  & $py[0] @(@($py | Select-Object -Skip 1) + @("-P", "-m", "venv", (Join-Path $repo ".venv")))
 }
-& $venvPy -m pip install --upgrade pip --quiet
-& $venvPy -m pip install -e $repo --quiet | Out-Host
+& $venvPy -P -m pip install --upgrade pip --quiet
+& $venvPy -P -m pip install -e "${core}[desktop]" -e $repo --quiet | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
-Write-Host "Dependencies installed (mcp<2, pywin32)" -ForegroundColor Green
+Write-Host "Dependencies installed (cem-mcp-service, mcp<2, pywin32)" -ForegroundColor Green
 
 # 3. COM check against the running AutoCAD / Civil 3D
-& $venvPy -c @"
+& $venvPy -P -c @"
 import win32com.client as w
 from autocad_mcp.server import AutoCADCOMServer
 for pid in AutoCADCOMServer.candidate_progids():
@@ -146,7 +187,34 @@ else:
     print('AutoCAD not reachable yet (open AutoCAD or Civil 3D with a drawing)')
 "@ | Out-Host
 
-# 4. Register in Claude desktop config (Store and classic installs), with backup
+# 4. CEM's sign-in window, which the connector opens: put in its place by the core's own installer. Without it only the
+# mode without an account works, so a failure is said and the setup goes on (CEMENGAL/CEM_Workspace#72).
+# >>> sign-in
+function Install-CemSignIn([string]$Core) {
+  & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $Core "install_sign_in.ps1") | Out-Host
+  if ($LASTEXITCODE -ne 0) {
+    Write-Host "Without the sign-in window the connector cannot sign in: fix what is said above, then re-run." -ForegroundColor Yellow
+  }
+}
+# <<< sign-in
+Install-CemSignIn -Core $core
+
+# 5. The connector's shortcut, in the Start menu. Nothing starts it by itself: the user does, beside AutoCAD.
+# >>> shortcut
+function New-CemConnectorShortcut([string]$Folder, [string]$Python) {
+  $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Folder "CEM_AutocadMCP.lnk"))
+  $link.TargetPath = $Python
+  $link.Arguments = "-P -m autocad_mcp --transport connector"
+  $link.WorkingDirectory = [Environment]::GetFolderPath("UserProfile")
+  $link.Description = "CEM_AutocadMCP: une los AutoCAD de este equipo al servicio"
+  $link.Save()
+  Write-Host "Shortcut: $($link.FullName)" -ForegroundColor Green
+}
+# <<< shortcut
+New-CemConnectorShortcut -Folder ([Environment]::GetFolderPath("Programs")) -Python $venvPy
+
+# 6. Register in Claude desktop config (Store and classic installs): what changes first, then the change, with a copy of
+# each file beside it (autocad_mcp/client_config.py)
 # Cemengal: since 2026-10-20 the Store (MSIX) app keeps its data in %LOCALAPPDATA%\Claude-Data\claude_<id>\;
 # Packages\Claude_<id>\LocalCache\Roaming\Claude then holds only a .user-data-left marker.
 # >>> configs
@@ -162,24 +230,17 @@ function Get-ClaudeConfigs([string]$LocalAppData, [string]$AppData) {
 }
 # <<< configs
 $existing = @(Get-ClaudeConfigs -LocalAppData $env:LOCALAPPDATA -AppData $env:APPDATA)
+Write-Host "== Claude desktop: what will change" -ForegroundColor Cyan
 foreach ($cfg in $existing) {
-  New-Item -ItemType Directory -Force (Split-Path $cfg) | Out-Null
-  if (Test-Path $cfg) { Copy-Item $cfg "$cfg.bak-autocad" -Force }
-  & $venvPy -c @"
-import json, os, sys
-p = sys.argv[1]
-d = json.load(open(p, encoding='utf-8-sig')) if os.path.exists(p) and os.path.getsize(p) else {}
-servers = d.setdefault('mcpServers', {})
-servers.pop('autocad-mcp', None)  # Cemengal: the entry before CEMENGAL/CEM_Workspace#12
-servers['cem-autocadmcp-local'] = {
-    'command': sys.argv[2],
-    'args': ['-m', 'autocad_mcp.server'],
+  & $venvPy -P -m autocad_mcp.client_config $cfg $venvPy | Out-Host
+  if ($LASTEXITCODE -ne 0) { throw "Could not read $cfg" }
 }
-json.dump(d, open(p, 'w', encoding='utf-8'), indent=2)
-print('Registered cem-autocadmcp-local in', p)
-print('Servers now in config:', list(d['mcpServers']))
-"@ $cfg $venvPy | Out-Host
-}
+if ($Yes -or (Read-Host "Change it? (s/n)") -match '^[sSyY]') {
+  foreach ($cfg in $existing) {
+    & $venvPy -P -m autocad_mcp.client_config $cfg $venvPy --write | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "Could not write ${cfg}: it is as it was" }
+  }
+} else { Write-Host "Claude desktop was left as it is." -ForegroundColor Yellow }
 Write-Host ""
 Write-Host "Done. Fully quit Claude (tray icon -> Quit) and reopen it." -ForegroundColor Green
 Stop-Transcript | Out-Null

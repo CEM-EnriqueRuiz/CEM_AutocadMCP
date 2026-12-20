@@ -1,6 +1,7 @@
 """setup_claude.ps1 writes its transcript to %TEMP%\\Cemengal\\AutocadMCP before the .venv (and so the Python
 helper) exists, so it carries its own prune with the TempFolder contract (root decision 0031 §4). This runs
 that function, cut out of the script, against a scratch folder."""
+import json
 import os
 import re
 import shutil
@@ -112,3 +113,102 @@ def test_setup_prune_agrees_with_tempfolder_on_an_old_second_complete_export(tmp
     keep, drop = qa1_scenario(tmp_path / "exports")
     run_prune(tmp_path, max_bytes=250)
     assert all(p.exists() for p in keep) and not any(p.exists() for p in drop)
+
+
+def run_blocks(code, *names):
+    text = SCRIPT.read_text(encoding="utf-8-sig")
+    blocks = [re.search(rf"# >>> {name}\r?\n(.*?)# <<< {name}", text, re.DOTALL).group(1) for name in names]
+    done = subprocess.run([POWERSHELL, "-NoProfile", "-NonInteractive", "-Command", "\n".join([*blocks, code])],
+                          timeout=60, capture_output=True, text=True)
+    return done
+
+
+class Workspace:
+    """A folder with a list of repos, as the Cemengal workspace's, and what Find-CemCore says from a clone of this repo."""
+
+    def __init__(self, folder, own="CEM_IA/CEM_AutocadMCP", core="shared/python", made=True):
+        self.folder, self.core = folder, folder / "shared" / "python" / "software_mcp"
+        if made:
+            write(self.core / "pyproject.toml", 1, 0)
+        listed = folder / "tools" / "workspace" / "repos.json"
+        listed.parent.mkdir(parents=True)
+        repos = [{"name": name, "path": path} for name, path in (("CEM_AutocadMCP", own), ("CEM_PythonExtended", core)) if path]
+        listed.write_text(json.dumps({"repos": repos}), encoding="utf-8")
+
+
+def found_from(repo):
+    repo.mkdir(parents=True, exist_ok=True)
+    done = run_blocks(f"try {{ Find-CemCore -From '{repo}' }} catch {{ \"REFUSED $_\" }}", "core")
+    return done.stdout.replace("\r\n", "").strip() or done.stderr
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="needs Windows PowerShell")
+def test_setup_finds_the_core_where_the_workspaces_list_of_repos_says(tmp_path):
+    space = Workspace(tmp_path)
+    assert found_from(tmp_path / "CEM_IA" / "CEM_AutocadMCP") == str(space.core)
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="needs Windows PowerShell")
+@pytest.mark.parametrize("core, said", [("", "is not in the workspace's list"), ("../elsewhere", "outside the workspace"),
+                                        ("C:/elsewhere", "outside the workspace"), ("shared/python", "clone it at")])
+def test_setup_refuses_a_core_that_is_not_in_its_place(tmp_path, core, said):
+    Workspace(tmp_path, core=core, made=False)
+    answer = found_from(tmp_path / "CEM_IA" / "CEM_AutocadMCP")
+    assert answer.startswith("REFUSED") and said in answer
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="needs Windows PowerShell")
+@pytest.mark.parametrize("own", ["", "elsewhere", "../CEM_AutocadMCP", "C:/CEM_AutocadMCP"])
+def test_setup_passes_over_a_list_that_is_not_this_clones(tmp_path, own):
+    """CWE-427: whoever writes a list in some folder above would choose what is installed. Nearer or not, it is not taken."""
+    repo = tmp_path / "CEM_IA" / "CEM_AutocadMCP"
+    theirs = Workspace(tmp_path / "CEM_IA", own=own)
+    answer = found_from(repo)
+    assert answer.startswith("REFUSED no tools\\workspace\\repos.json above") and "CEM_AutocadMCP" in answer
+    assert str(theirs.folder / "tools" / "workspace" / "repos.json") in answer and "Nothing was installed" in answer
+    assert found_from(repo) != str(theirs.core)
+    assert found_from(repo) == answer
+    ours = Workspace(tmp_path)  # further up, and the right one
+    assert found_from(repo) == str(ours.core)
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="needs Windows PowerShell")
+def test_setup_with_no_list_at_all_says_so(tmp_path):
+    answer = found_from(tmp_path / "alone")
+    assert answer.startswith("REFUSED no tools\\workspace\\repos.json above") and "Not this clone's" not in answer
+
+
+def test_setup_looks_for_the_core_before_it_makes_or_installs_anything():
+    text = SCRIPT.read_text(encoding="utf-8-sig")
+    looked = text.index("$core = Find-CemCore")
+    assert looked < text.index('"venv"') and looked < text.index("pip install")
+
+
+def test_setup_starts_python_without_the_code_of_the_folder_it_runs_in():
+    """CWE-427: with -m or -c, Python looks for its modules in that folder first, unless it is told -P."""
+    lines = [line.strip() for line in SCRIPT.read_text(encoding="utf-8-sig").splitlines()]
+    starts = [line for line in lines if re.search(r'(& \$venvPy|& \$py\[0\]|\.Arguments =)', line)]
+    assert len(starts) >= 7
+    assert [line for line in starts if "-P" not in line] == []
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="needs Windows PowerShell")
+@pytest.mark.parametrize("code", [0, 1])
+def test_setup_runs_the_cores_sign_in_installer_and_goes_on_without_the_window(tmp_path, code):
+    """CEMENGAL/CEM_Workspace#72: the installer itself is the core's, and is tested there."""
+    core = tmp_path / "a folder"
+    core.mkdir()
+    (core / "install_sign_in.ps1").write_text(f"Write-Output 'the core ran'\nexit {code}\n", encoding="ascii")
+    done = run_blocks(f"$ErrorActionPreference = 'Stop'\nInstall-CemSignIn -Core '{core}'\nWrite-Host 'and goes on'", "sign-in")
+    assert "the core ran" in done.stdout and "and goes on" in done.stdout, done.stderr
+    assert ("cannot sign in" in done.stdout) == bool(code)
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="needs Windows PowerShell")
+def test_setup_leaves_a_shortcut_that_starts_the_connector(tmp_path):
+    python = tmp_path / "a folder" / "python.exe"
+    write(python, 1, 0)
+    read = (f"$l = (New-Object -ComObject WScript.Shell).CreateShortcut('{tmp_path / 'CEM_AutocadMCP.lnk'}'); "
+            "$l.TargetPath; $l.Arguments")
+    done = run_blocks(f"New-CemConnectorShortcut -Folder '{tmp_path}' -Python '{python}'; {read}", "shortcut")
+    assert done.stdout.splitlines()[-2:] == [str(python), "-P -m autocad_mcp --transport connector"], done.stderr

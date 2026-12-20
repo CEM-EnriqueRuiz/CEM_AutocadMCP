@@ -5,6 +5,7 @@ succeeded, then `.Name` raised AttributeError('AutoCAD.Application.26.Name'), be
 swallows the rejected GetIDsOfNames. Only that race is retried, within the same budget as RPC_E_CALL_REJECTED;
 a property that does not exist fails at once."""
 import pytest
+from cem_mcp_service.desktop.windows import ComCall
 
 from autocad_mcp import server as server_module
 from autocad_mcp.server import AutoCADCOMServer
@@ -62,4 +63,4 @@ def test_the_race_retry_is_bounded(no_wait, monkeypatch):
     acad = serve(monkeypatch, app)
     result = acad.get_drawing_info()
     assert "stayed busy" in result["error"]
-    assert app.lookups <= 2 * server_module.BUSY_RETRIES  # connect, then the reconnect of the same call
+    assert app.lookups <= 2 * ComCall.RETRIES  # connect, then the reconnect of the same call

@@ -1,0 +1,553 @@
+[
+ {
+  "name": "get_drawing_info",
+  "description": "Get information about the current AutoCAD drawing including layers (the first max_layers; layers_truncated says when there are more)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "max_layers": {
+     "type": "integer",
+     "description": "Maximum number of layers to list (default 100)",
+     "minimum": 1
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "name": "get_entities",
+  "description": "Get list of ALL entities in the current drawing with their properties and layer information (stops after about 40 s on a large drawing; truncated says so)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "max_entities": {
+     "type": "integer",
+     "description": "Maximum number of entities to retrieve (default: all entities)",
+     "minimum": 1
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "name": "create_structure",
+  "description": "Create a structured building element (wall, door, window, room) with automatic layer assignment and labeling",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "structure_type": {
+     "type": "string",
+     "description": "Type of structure (wall, door, window, room, furniture, etc.)",
+     "enum": [
+      "wall",
+      "door",
+      "window",
+      "room",
+      "furniture",
+      "electrical",
+      "plumbing",
+      "hvac"
+     ]
+    },
+    "geometry_data": {
+     "type": "object",
+     "description": "Geometry data - use start/end for lines, center/radius for circles, corner1/corner2 for rectangles"
+    },
+    "color": {
+     "type": "string",
+     "description": "Color name (uses layer default if not specified)",
+     "default": "null"
+    },
+    "thickness": {
+     "type": "number",
+     "description": "Structure thickness (0.1 default for walls)",
+     "default": 0.0
+    },
+    "custom_layer": {
+     "type": "string",
+     "description": "Custom layer name (uses automatic layer if not specified)",
+     "default": "null"
+    },
+    "label": {
+     "type": "string",
+     "description": "Optional text label for the structure",
+     "default": "null"
+    }
+   },
+   "required": [
+    "structure_type",
+    "geometry_data"
+   ]
+  }
+ },
+ {
+  "name": "create_or_get_layer",
+  "description": "Create a new layer or get existing layer with specified properties",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "layer_name": {
+     "type": "string",
+     "description": "Name of the layer"
+    },
+    "color": {
+     "type": "string",
+     "description": "Layer color",
+     "default": "white"
+    },
+    "description": {
+     "type": "string",
+     "description": "Layer description",
+     "default": ""
+    }
+   },
+   "required": [
+    "layer_name"
+   ]
+  }
+ },
+ {
+  "name": "set_current_layer",
+  "description": "Set the current active layer",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "layer_name": {
+     "type": "string",
+     "description": "Name of the layer to make active"
+    }
+   },
+   "required": [
+    "layer_name"
+   ]
+  }
+ },
+ {
+  "name": "create_line",
+  "description": "Create a line in AutoCAD with optional color and thickness",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "Start point [x, y] or [x, y, z]"
+    },
+    "end": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "End point [x, y] or [x, y, z]"
+    },
+    "color": {
+     "type": "string",
+     "description": "Color name (red, blue, green, yellow, cyan, magenta, white, black, gray, light_gray) or ACI number",
+     "default": "white"
+    },
+    "thickness": {
+     "type": "number",
+     "description": "Line thickness (creates parallel lines)",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "start",
+    "end"
+   ]
+  }
+ },
+ {
+  "name": "create_circle",
+  "description": "Create a circle in AutoCAD with optional color and thickness",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "center": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "Center point [x, y] or [x, y, z]"
+    },
+    "radius": {
+     "type": "number",
+     "description": "Circle radius"
+    },
+    "color": {
+     "type": "string",
+     "description": "Color name or ACI number",
+     "default": "white"
+    },
+    "thickness": {
+     "type": "number",
+     "description": "Circle thickness (creates concentric circles)",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "center",
+    "radius"
+   ]
+  }
+ },
+ {
+  "name": "create_rectangle",
+  "description": "Create a rectangle in AutoCAD with optional color and thickness",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "corner1": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "First corner [x, y]"
+    },
+    "corner2": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "Opposite corner [x, y]"
+    },
+    "color": {
+     "type": "string",
+     "description": "Color name or ACI number",
+     "default": "white"
+    },
+    "thickness": {
+     "type": "number",
+     "description": "Rectangle thickness",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "corner1",
+    "corner2"
+   ]
+  }
+ },
+ {
+  "name": "create_text",
+  "description": "Create text in AutoCAD with optional color",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "position": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "Text position [x, y] or [x, y, z]"
+    },
+    "text": {
+     "type": "string",
+     "description": "Text content"
+    },
+    "height": {
+     "type": "number",
+     "description": "Text height",
+     "default": 1.0
+    },
+    "color": {
+     "type": "string",
+     "description": "Text color name or ACI number",
+     "default": "white"
+    }
+   },
+   "required": [
+    "position",
+    "text"
+   ]
+  }
+ },
+ {
+  "name": "create_arc",
+  "description": "Create an arc in AutoCAD with optional color and thickness",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "center": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "Center point [x, y] or [x, y, z]"
+    },
+    "radius": {
+     "type": "number",
+     "description": "Arc radius"
+    },
+    "start_angle": {
+     "type": "number",
+     "description": "Start angle in degrees (0° = positive X axis)"
+    },
+    "end_angle": {
+     "type": "number",
+     "description": "End angle in degrees"
+    },
+    "color": {
+     "type": "string",
+     "description": "Color name or ACI number",
+     "default": "white"
+    },
+    "thickness": {
+     "type": "number",
+     "description": "Arc thickness (creates parallel arcs with connecting lines)",
+     "default": 0.0
+    }
+   },
+   "required": [
+    "center",
+    "radius",
+    "start_angle",
+    "end_angle"
+   ]
+  }
+ },
+ {
+  "name": "delete_entities_by_color",
+  "description": "Delete all entities with a specific color",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "color": {
+     "type": "string",
+     "description": "Color name (red, blue, green, etc.) or ACI number"
+    }
+   },
+   "required": [
+    "color"
+   ]
+  }
+ },
+ {
+  "name": "delete_entity_by_handle",
+  "description": "Delete a specific entity by its handle (get handle from get_entities)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "handle": {
+     "type": "string",
+     "description": "Entity handle to delete"
+    }
+   },
+   "required": [
+    "handle"
+   ]
+  }
+ },
+ {
+  "name": "delete_entities_by_handles",
+  "description": "Delete multiple entities by their handles",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "handles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "List of entity handles to delete"
+    }
+   },
+   "required": [
+    "handles"
+   ]
+  }
+ },
+ {
+  "name": "delete_entities_by_type",
+  "description": "Delete all entities of a specific type (e.g., 'AcDbLine', 'AcDbCircle', 'AcDbText', 'AcDbArc')",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "entity_type": {
+     "type": "string",
+     "description": "AutoCAD entity type (e.g., AcDbLine, AcDbCircle, AcDbText, AcDbArc)"
+    }
+   },
+   "required": [
+    "entity_type"
+   ]
+  }
+ },
+ {
+  "name": "delete_entities_by_layer",
+  "description": "Delete all entities on a specific layer",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "layer_name": {
+     "type": "string",
+     "description": "Layer name (e.g., '0' for default layer, 'WALLS', 'DOORS', etc.)"
+    }
+   },
+   "required": [
+    "layer_name"
+   ]
+  }
+ },
+ {
+  "name": "delete_entities_by_type_and_color",
+  "description": "Delete entities of a specific type AND color (e.g., only green text, only red lines)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "entity_type": {
+     "type": "string",
+     "description": "AutoCAD entity type (e.g., AcDbText, AcDbLine, AcDbCircle, AcDbArc)"
+    },
+    "color": {
+     "type": "string",
+     "description": "Color name (red, blue, green, etc.) or ACI number"
+    }
+   },
+   "required": [
+    "entity_type",
+    "color"
+   ]
+  }
+ },
+ {
+  "name": "delete_last_entities",
+  "description": "Delete the last N entities created (most recent entities)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "count": {
+     "type": "integer",
+     "description": "Number of recent entities to delete",
+     "default": 1,
+     "minimum": 1
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "name": "delete_all_entities",
+  "description": "Delete ALL entities in the drawing (requires confirmation)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "confirm": {
+     "type": "boolean",
+     "description": "Must be set to true to confirm deletion of all entities",
+     "default": false
+    }
+   },
+   "required": [
+    "confirm"
+   ]
+  }
+ },
+ {
+  "name": "undo_last_operation",
+  "description": "Undo the last operation in AutoCAD (equivalent to Ctrl+Z)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "change_entity_color",
+  "description": "Change the color of an existing entity by its handle",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "handle": {
+     "type": "string",
+     "description": "Entity handle (get from get_entities)"
+    },
+    "color": {
+     "type": "string",
+     "description": "New color name or ACI number"
+    }
+   },
+   "required": [
+    "handle",
+    "color"
+   ]
+  }
+ },
+ {
+  "name": "zoom_extents",
+  "description": "Zoom to show all objects in the drawing",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "export_drawing",
+  "description": "Start a complete, read-only export of an open drawing to one JSON file: model space and every layout with its viewports, all entities with their geometry, TEXT/MTEXT, leaders, dimensions (measurement, override and displayed text), block inserts with attributes and the referenced block definitions, and a count by type of what was read or skipped and why. Returns at once with job_id and the output path; follow it with get_export_status. A limit ends the job as failed, never as a shorter file. Exports are temporary files under %TEMP%\\Cemengal\\AutocadMCP\\exports, which keeps the last 3 exports for 7 days at most, whatever their size; the newest export (and the newest complete one) is never pruned.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "document": {
+     "type": "string",
+     "description": "Name or full path of one of the open drawings (default: the active one)"
+    },
+    "max_entities": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Fail beyond this many entities (default 200000)"
+    },
+    "max_seconds": {
+     "type": "number",
+     "minimum": 1,
+     "description": "Fail after this many seconds (default 3600)"
+    },
+    "max_bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Fail when the file would exceed this size (default 100 MB)"
+    },
+    "block_depth": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How deep to follow nested block definitions (default 4)"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "name": "get_export_status",
+  "description": "State of an export_drawing job (running, done, failed or cancelled), entities read and total per layout, elapsed time, speed, the output path and, on failure, the reason",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "job_id": {
+     "type": "string",
+     "description": "From export_drawing"
+    }
+   },
+   "required": [
+    "job_id"
+   ]
+  }
+ },
+ {
+  "name": "cancel_export",
+  "description": "Ask a running export_drawing job to stop; it ends as cancelled and keeps a .failed.json with the reason",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "job_id": {
+     "type": "string",
+     "description": "From export_drawing"
+    }
+   },
+   "required": [
+    "job_id"
+   ]
+  }
+ }
+]

@@ -7,11 +7,14 @@ name = "autocad-com-mcp"
 version = "1.0.0"
 description = "AutoCAD MCP server using COM interface"
 dependencies = [
-    "mcp>=1.2,<2",
-    "pywin32>=306",
+    "mcp>=1.26,<2",  # Cemengal: what cem-mcp-service needs (CEMENGAL/CEM_Workspace#72)
+    "jsonschema>=4.20",  # Cemengal: tools.py checks the arguments, as the SDK did
+    "pywin32>=310; sys_platform == 'win32'",  # Cemengal: for AutoCAD's side; the service loads none of it
 ]
 
 # Cemengal: the test runner, for development only (docs/workflows/test.md)
+# Cemengal: cem-mcp-service, the shared core, is not on PyPI: it is installed with this project, never declared here
+# (README.md, «Instalar»), and autocad_mcp/__init__.py checks that it is there.
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
@@ -23,4 +26,4 @@ testpaths = ["tests"]
 packages = ["autocad_mcp"]
 
 [project.scripts]
-autocad-com-mcp = "autocad_mcp.server:run"
+autocad-com-mcp = "autocad_mcp.__main__:main"

@@ -97,6 +97,17 @@ class FakeModelSpace:
         return entity
 
 
+class FakeDictionary:
+    """A space's extension dictionary (where AutoCAD keeps its draw order): the space owns it, as it does its entities."""
+    ObjectName = "AcDbDictionary"
+
+    def __init__(self, space):
+        self.Handle, self.OwnerID, self.erased = format(next(space.handles), "X"), space.ObjectID, False
+
+    def Delete(self):
+        self.erased = True
+
+
 class FakeBlock(FakeModelSpace):
     """A block table record: a paper space or a block definition."""
     object_ids = itertools.count(10)
@@ -139,6 +150,7 @@ class FakeDocument:
         self.writes = []  # Save, SaveAs, Close, PurgeAll: a read must never call them (0004)
         self.Layouts = FakeCollection([FakeLayout("Model", self.ModelSpace, 0, model=True)])
         self.Blocks = FakeCollection([self.ModelSpace])
+        self.dictionaries = []
         self.variables = {"INSUNITS": 4, "MEASUREMENT": 1, "ACADVER": "26.0s (LMS Tech)"}
 
     @property
@@ -161,6 +173,10 @@ class FakeDocument:
         self.Blocks.items.append(block)
         return block
 
+    def add_dictionary(self, space):
+        self.dictionaries.append(FakeDictionary(space))
+        return self.dictionaries[-1]
+
     def Save(self):
         self.writes.append("Save")
 
@@ -177,10 +193,16 @@ class FakeDocument:
         self.regens += 1
 
     def HandleToObject(self, handle):
-        for e in self.ModelSpace.items + self.Layers.items:
+        for e in [e for block in self.Blocks.items for e in block.items] + self.Layers.items + self.dictionaries:
             if e.Handle.upper() == str(handle).upper():
                 return e
         raise Exception("Invalid handle")
+
+    def ObjectIDToObject(self, object_id):
+        for block in self.Blocks.items:
+            if block.ObjectID == object_id:
+                return block
+        return self.Layers  # whatever else owns something: no block, so no IsLayout
 
     def SendCommand(self, text):
         self.commands.append(text)

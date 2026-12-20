@@ -23,12 +23,38 @@
         "NODE_EXTRA_CA_CERTS": "${CEM_API_CERT:-..\\..\\CEM_APIProxy\\certs\\localhost-cert.pem}"
       }
     },
+    "cem-autocadmcp-default": {
+      "type": "stdio",
+      "command": ".venv/Scripts/python.exe",
+      "args": [
+        "-P",
+        "-m",
+        "autocad_mcp"
+      ]
+    },
     "cem-autocadmcp-local": {
       "type": "stdio",
       "command": ".venv/Scripts/python.exe",
       "args": [
+        "-P",
         "-m",
-        "autocad_mcp.server"
+        "autocad_mcp",
+        "--transport",
+        "bridge"
+      ],
+      "env": {
+        "CEM_AUTOCADMCP_HUB_URL": "http://localhost:7449/autocad/mcp"
+      }
+    },
+    "cem-autocadmcp": {
+      "type": "stdio",
+      "command": ".venv/Scripts/python.exe",
+      "args": [
+        "-P",
+        "-m",
+        "autocad_mcp",
+        "--transport",
+        "bridge"
       ]
     }
   }

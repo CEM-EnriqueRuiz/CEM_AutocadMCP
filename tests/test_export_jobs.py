@@ -243,13 +243,9 @@ def test_a_finished_job_keeps_the_exports_folder_at_three(jobs, folder):
     assert [p.exists() for p in paths] == [False, True, True, True]
 
 
-def test_the_tool_says_how_long_exports_are_kept(acad):
-    import asyncio
-    import mcp.types as types
-    acad.setup_tools()
-    handler = acad.server.request_handlers[types.ListToolsRequest]
-    tools = {t.name: t for t in asyncio.run(handler(types.ListToolsRequest(method="tools/list"))).root.tools}
-    description = tools["export_drawing"].description
+def test_the_tool_says_how_long_exports_are_kept():
+    from autocad_mcp.tools import ALL_TOOLS
+    description = next(t for t in ALL_TOOLS if t.name == "export_drawing").definition().description
     assert "last 3 exports" in description and "7 days" in description and "newest" in description
 
 
