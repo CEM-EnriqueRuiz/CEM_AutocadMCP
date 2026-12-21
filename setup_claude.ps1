@@ -1,5 +1,6 @@
 # Sets up the AutoCAD MCP on this computer (README.md): the Python environment, the sign-in window, the connector's
-# shortcut and the entries of the Claude desktop app. It shows what it changes in Claude and asks first (-Yes: no question).
+# shortcut, its button in AutoCAD and the entries of the Claude desktop app. It shows what it changes in Claude and asks first
+# (-Yes: no question).
 # Run from the repo folder:  powershell -ExecutionPolicy Bypass -File setup_claude.ps1
 param([switch]$Yes)
 $ErrorActionPreference = "Stop"
@@ -207,13 +208,39 @@ function New-CemConnectorShortcut([string]$Folder, [string]$Python) {
   $link.Arguments = "-P -m autocad_mcp --transport connector"
   $link.WorkingDirectory = [Environment]::GetFolderPath("UserProfile")
   $link.Description = "CEM_AutocadMCP: une los AutoCAD de este equipo al servicio"
+  $link.WindowStyle = 7  # minimized: what the person must see comes up in a dialog
   $link.Save()
   Write-Host "Shortcut: $($link.FullName)" -ForegroundColor Green
 }
 # <<< shortcut
 New-CemConnectorShortcut -Folder ([Environment]::GetFolderPath("Programs")) -Python $venvPy
 
-# 6. Register in Claude desktop config (Store and classic installs): what changes first, then the change, with a copy of
+# 6. The button that opens that shortcut, in AutoCAD's ribbon (plugin/): built here, and put where AutoCAD looks for what it
+# loads as it starts. Without it the shortcut does the same, so a failure is said and the setup goes on.
+# >>> button
+function Install-CemButton([string]$Plugin, [string]$Bundle, [string]$Dotnet) {
+  try {
+    if (-not $Dotnet) { throw "the .NET 10 SDK is missing (winget install Microsoft.DotNet.SDK.10)" }
+    $project = Join-Path $Plugin "CEM_AutocadMCP.Button"
+    & $Dotnet build (Join-Path $project "CEM_AutocadMCP.Button.csproj") -c Release -nodeReuse:false --nologo -v quiet | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "the button could not be built" }
+    foreach ($framework in "net48", "net8.0-windows", "net10.0-windows") {
+      $folder = Join-Path $Bundle "Contents\$framework"
+      New-Item -ItemType Directory -Force $folder | Out-Null
+      Copy-Item -LiteralPath (Join-Path $project "bin\Release\$framework\CEM_AutocadMCP.Button.dll") -Destination $folder -Force
+    }
+    Copy-Item -LiteralPath (Join-Path $Plugin "PackageContents.xml") -Destination $Bundle -Force  # last: it names the others
+    Write-Host "Button: $Bundle (start AutoCAD again to see it)" -ForegroundColor Green
+  } catch {
+    Write-Host "The setup goes on without the button: $_" -ForegroundColor Yellow
+    Write-Host "CEM_AutocadMCP in the Start menu does the same. For the button, close AutoCAD and Civil 3D, then re-run." -ForegroundColor Yellow
+  }
+}
+# <<< button
+Install-CemButton -Plugin (Join-Path $repo "plugin") -Bundle (Join-Path $env:APPDATA "Autodesk\ApplicationPlugins\CEM_AutocadMCP.bundle") `
+  -Dotnet (Get-Command dotnet -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+
+# 7. Register in Claude desktop config (Store and classic installs): what changes first, then the change, with a copy of
 # each file beside it (autocad_mcp/client_config.py)
 # Cemengal: since 2026-10-20 the Store (MSIX) app keeps its data in %LOCALAPPDATA%\Claude-Data\claude_<id>\;
 # Packages\Claude_<id>\LocalCache\Roaming\Claude then holds only a .user-data-left marker.

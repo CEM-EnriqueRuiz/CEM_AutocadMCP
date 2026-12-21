@@ -209,6 +209,7 @@ def test_setup_leaves_a_shortcut_that_starts_the_connector(tmp_path):
     python = tmp_path / "a folder" / "python.exe"
     write(python, 1, 0)
     read = (f"$l = (New-Object -ComObject WScript.Shell).CreateShortcut('{tmp_path / 'CEM_AutocadMCP.lnk'}'); "
-            "$l.TargetPath; $l.Arguments")
+            "$l.TargetPath; $l.Arguments; $l.WindowStyle")
     done = run_blocks(f"New-CemConnectorShortcut -Folder '{tmp_path}' -Python '{python}'; {read}", "shortcut")
-    assert done.stdout.splitlines()[-2:] == [str(python), "-P -m autocad_mcp --transport connector"], done.stderr
+    # 7, minimized: what the person must see comes up in a dialog (CEMENGAL/CEM_Workspace#76)
+    assert done.stdout.splitlines()[-3:] == [str(python), "-P -m autocad_mcp --transport connector", "7"], done.stderr

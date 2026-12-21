@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    CEM_AutocadMCP's button in AutoCAD's ribbon (CEMENGAL/CEM_Workspace#76). One source, three builds, because each AutoCAD
+    loads only what is built for its .NET: 2024 (R24.3) .NET Framework 4.8; 2025 and 2026 (R25.0, R25.1) .NET 8; 2027 (R26.0)
+    .NET 10. ../PackageContents.xml says which one each AutoCAD takes.
+  -->
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows;net10.0-windows</TargetFrameworks>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>1.0.0</Version> <!-- AppVersion in ../PackageContents.xml is the same -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <!--
+    Autodesk's own package, the oldest of each group, to compile only: AutoCAD has its own DLLs, and none is ours to copy.
+    25.0.1 and not 25.0.0, which asks for an AutoCAD.NET.Core that was never published.
+  -->
+  <PropertyGroup>
+    <AutocadApiVersion Condition="'$(TargetFramework)' == 'net48'">24.3.0</AutocadApiVersion>
+    <AutocadApiVersion Condition="'$(TargetFramework)' == 'net8.0-windows'">25.0.1</AutocadApiVersion>
+    <AutocadApiVersion Condition="'$(TargetFramework)' == 'net10.0-windows'">26.0.0</AutocadApiVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoCAD.NET" Version="[$(AutocadApiVersion)]" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- The icon of every CEM_<program>MCP button, inside the DLL -->
+  <ItemGroup>
+    <EmbeddedResource Include="Icons\CEM_AutocadMCP16.png" LogicalName="CEM_AutocadMCP16.png" />
+    <EmbeddedResource Include="Icons\CEM_AutocadMCP32.png" LogicalName="CEM_AutocadMCP32.png" />
+  </ItemGroup>
+</Project>

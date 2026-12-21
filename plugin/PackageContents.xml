@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Which DLL each AutoCAD loads. "AutoCAD*" is AutoCAD and every product built on it, Civil 3D included; "AutoCAD" is AutoCAD alone.
+  Civil 3D 2027 has no button of this one (CEMENGAL/CEM_Workspace#76): it has CEM_Civil3DMCP's, and this connector still joins it.
+-->
+<ApplicationPackage SchemaVersion="1.0" AppVersion="1.0.0" Name="CEM_AutocadMCP" Author="Cemengal"
+  Description="El botón CEM_AutocadMCP, que abre y cierra el conector de AutoCAD para Claude"
+  ProductCode="{E0B4B1F6-5F0C-4C0B-9C55-6E0B7F1B7601}" UpgradeCode="{3C2E5B0A-9E57-4B1E-8A0D-6E0B7F1B7602}">
+  <CompanyDetails Name="Cemengal" />
+  <Components Description="2024">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.3" SeriesMax="R24.3" />
+    <ComponentEntry AppName="CEM_AutocadMCP" ModuleName="./Contents/net48/CEM_AutocadMCP.Button.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="2025 y 2026">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.1" />
+    <ComponentEntry AppName="CEM_AutocadMCP" ModuleName="./Contents/net8.0-windows/CEM_AutocadMCP.Button.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="2027, solo AutoCAD">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD" SeriesMin="R26.0" SeriesMax="R26.0" />
+    <ComponentEntry AppName="CEM_AutocadMCP" ModuleName="./Contents/net10.0-windows/CEM_AutocadMCP.Button.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>

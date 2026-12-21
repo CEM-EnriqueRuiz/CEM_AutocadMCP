@@ -4,6 +4,10 @@ The service, its guard, the identity, the relay, the bridge and the instance sup
 software: every name and number that is AutoCAD's is here. `/autocad/*` is this repo's alone."""
 from cem_mcp_service.profile import SoftwareProfile
 
+# Cemengal: opening the connector is pressing it, and only a press opens the sign-in window (CEMENGAL/CEM_Workspace#76).
+# Civil 3D 2027 has no button of this one: there, the shortcut.
+_PRESS = "press CEM_AutocadMCP (Cemengal tab, CEM_AI panel; or open it from the Start menu) and sign in"
+
 AUTOCAD = SoftwareProfile(
     key="autocad",
     path_prefix="/autocad",  # /autocad/mcp and /autocad/connect
@@ -34,8 +38,8 @@ AUTOCAD = SoftwareProfile(
     an_app="an AutoCAD",
     log_noun="autocad",
     button="CEM_AutocadMCP",
-    sign_in="on the computer with AutoCAD, start CEM_AutocadMCP (the connector's shortcut) and sign in",
-    sign_in_again="on that computer, keep AutoCAD and CEM_AutocadMCP (the connector) open, and sign in if it asks",
+    sign_in=f"on the computer with AutoCAD, {_PRESS}",
+    sign_in_again=f"on that computer, {_PRESS}",
     service_label="AutocadMCP",
     mcp_label="AutoCAD MCP",
     max_sessions=8,

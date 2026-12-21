@@ -15,6 +15,7 @@
     {"actor": "conector", "texto": "Cada llamada termina dentro de los 60 s que espera Claude: los listados y los borrados masivos paran a los 40 s (ACAD_TOOL_BUDGET) y dicen lo que queda."},
     {"actor": "conector", "texto": "Una llamada va a un solo AutoCAD y nunca salta a otro."},
     {"actor": "conector", "texto": "Nunca arranca AutoCAD, y nunca pide, ve ni guarda tu contraseña: la sesión la abre la ventana de CEM, que es otro programa."},
+    {"actor": "conector", "texto": "Si vuelves a pulsar CEM_AutocadMCP con todo unido, te pregunta si lo cierras: espera a la orden en marcha, 60 s como mucho, y borra la sesión guardada."},
     {"actor": "conector", "texto": "Si AutoCAD está ocupado, reintenta la llamada durante unos 5 s antes de dar el error."}
   ],
   "pasos": [
@@ -30,7 +31,7 @@
           "titulo": "Abrir AutoCAD y el conector",
           "que_es": "Lo que abres en tu equipo para trabajar.",
           "pasa": [
-            {"actor": "tu", "texto": "Abres AutoCAD o Civil 3D con el dibujo en el que quieres trabajar, y CEM_AutocadMCP desde el menú Inicio."},
+            {"actor": "tu", "texto": "Abres AutoCAD o Civil 3D con el dibujo en el que quieres trabajar, y pulsas CEM_AutocadMCP en la pestaña Cemengal, panel CEM_AI, o en el menú Inicio."},
             {"actor": "conector", "texto": "Enseña en su ventana los AutoCAD abiertos y cuáles ofrece; de dos de la misma versión, solo el que se abrió primero, y lo dice."}
           ],
           "sale": "Los AutoCAD de tu equipo, localizados."
@@ -50,8 +51,8 @@
               "vuelve_a": "abrir-conector",
               "titulo": "Iniciar sesión",
               "pasa": [
-                {"actor": "conector", "texto": "Abre la ventana de inicio de sesión de CEM."},
-                {"actor": "tu", "texto": "Entras con tu cuenta de CEM, o la cierras y sigues solo con la lectura de cem-autocadmcp-default."},
+                {"actor": "conector", "texto": "Abre la ventana de inicio de sesión de CEM, solo porque has pulsado; si la sesión caduca después, lo dice en su ventana y espera a que pulses."},
+                {"actor": "tu", "texto": "Entras con tu cuenta de CEM, o la cancelas y sigues solo con la lectura de cem-autocadmcp-default."},
                 {"actor": "conector", "texto": "Une tus AutoCAD al servicio en cuanto hay sesión."}
               ]
             }}

@@ -58,7 +58,7 @@ class World:
     @asynccontextmanager
     async def connector(self, role, *autocads):
         _, folder = self.sign_in(role)
-        made = Connector(SEVERAL, Screen(DesktopWords(SEVERAL), io.StringIO()), desktop(*autocads), SimpleNamespace(open=lambda why: None),
+        made = Connector(SEVERAL, Screen(DesktopWords(SEVERAL), io.StringIO()), desktop(*autocads), SimpleNamespace(),
                          service_url=self.url, files=SignInFiles(AUTOCAD, folder / "session-token"))
         made.supervisor.SCAN_SECONDS = made.supervisor.SIGN_IN_SECONDS = 0.05
         async with made.supervisor:

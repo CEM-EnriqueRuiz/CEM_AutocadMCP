@@ -66,4 +66,5 @@ PROGRAM = DesktopProgram(
     family_of_exe=release_of_exe,
     family_of_progid=release_of_progid,
     document_words=("drawing", "dibujo"),
+    lost_on_close="Una exportación en segundo plano (export_drawing) se pierde.",
 )

@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 .claude/settings.local.json
 .codex/
+
+# Cemengal: the button's builds (plugin/)
+plugin/**/bin/
+plugin/**/obj/

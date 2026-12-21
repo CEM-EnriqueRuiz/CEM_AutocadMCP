@@ -19,8 +19,11 @@ powershell -ExecutionPolicy Bypass -File setup_claude.ps1
 ```
 
 Crea el `.venv`, instala las dependencias, copia la ventana de inicio de sesión a `%LOCALAPPDATA%\Cemengal\SignIn\`, deja el
-acceso directo **CEM_AutocadMCP** en el menú Inicio y registra las tres entradas en Claude Desktop. Antes de tocar la
-configuración de Claude enseña lo que va a cambiar y pregunta; guarda una copia al lado (`.bak-autocad`).
+acceso directo **CEM_AutocadMCP** en el menú Inicio, pone su botón en AutoCAD y registra las tres entradas en Claude Desktop.
+Antes de tocar la configuración de Claude enseña lo que va a cambiar y pregunta; guarda una copia al lado (`.bak-autocad`).
+
+El botón se compila aquí, con el SDK de .NET 10, y va a `%APPDATA%\Autodesk\ApplicationPlugins\CEM_AutocadMCP.bundle`. Cierra
+antes AutoCAD y Civil 3D. Sin el SDK, la instalación sigue sin botón: el acceso directo hace lo mismo.
 
 A mano, en el `.venv` de este repo:
 
@@ -35,8 +38,8 @@ distingue un AutoCAD de otro) y `server.py` (lo que hace cada herramienta por CO
 ## Usarlo
 
 1. Abre AutoCAD con tu dibujo.
-2. Abre **CEM_AutocadMCP** desde el menú Inicio y deja su ventana abierta. Si no hay sesión, se abre la ventana de inicio de
-   sesión de CEM. Al cerrar el conector, tus AutoCAD dejan de ofrecerse.
+2. Pulsa **CEM_AutocadMCP** en la pestaña **Cemengal**, panel **CEM_AI**, o ábrelo desde el menú Inicio: es lo mismo. Si no hay
+   sesión, se abre la ventana de inicio de sesión de CEM; después dice qué AutoCAD ha unido.
 3. En Claude, usa la entrada que toque:
 
 | Entrada | Qué es | Cuenta |
@@ -48,6 +51,23 @@ distingue un AutoCAD de otro) y `server.py` (lo que hace cada herramienta por CO
 Con varios AutoCAD abiertos, `autocad_sessions` los lista y `autocad_use_session` elige uno; una llamada nunca salta a otro.
 Con **dos AutoCAD de la misma versión**, COM solo da el que se abrió primero: el segundo no se ofrece hasta que cierras aquel.
 El conector lo dice en su ventana, y cada cambio dice a qué dibujo fue.
+
+### El botón
+
+Está en AutoCAD 2024 a 2027 y en los productos hechos sobre él, menos **Civil 3D 2027**, que tiene el de CEM_Civil3DMCP. Ahí se usa
+el acceso directo.
+
+| El conector | Al pulsar |
+|---|---|
+| Cerrado | Se abre y une tus AutoCAD; sin sesión, sale la ventana de inicio de sesión. Si la cancelas, se cierra |
+| Abierto, sin conectar | Dice por qué, y deja iniciar sesión o cerrarlo |
+| Conectado | Enseña los AutoCAD unidos y pregunta si lo cierras |
+
+- Hay un solo conector para todos tus AutoCAD: pulses en el que pulses, es el mismo, y al cerrarlo se cierra para todos.
+- **Cerrarlo con el botón** espera a la orden en marcha, 60 s como mucho, y borra la sesión guardada. Una exportación en segundo
+  plano se pierde. **Cerrar su ventana**, que está minimizada, conserva la sesión.
+- **Nadie inicia sesión solo:** si la sesión caduca, el conector lo dice en su ventana y espera a que pulses.
+- El botón (`plugin/`) solo abre el acceso directo. Qué hace cada pulsación está en el núcleo, `cem_mcp_service/desktop/press.py`.
 
 ## Roles
 
@@ -89,7 +109,12 @@ Los registros y las exportaciones van a `%TEMP%\Cemengal\AutocadMCP\`, que se li
 .venv\Scripts\python.exe -m pytest
 ```
 
-La batería no necesita AutoCAD ni red. `live_test.py` es el banco con un AutoCAD de verdad, y se corre a mano.
+La batería no necesita AutoCAD ni red. `live_test.py` es el banco con un AutoCAD de verdad, y se corre a mano. El botón tiene las
+suyas, que tampoco lo necesitan:
+
+```powershell
+dotnet test plugin/CEM_AutocadMCP.Button.Tests
+```
 
 ## Origen y licencia
 
