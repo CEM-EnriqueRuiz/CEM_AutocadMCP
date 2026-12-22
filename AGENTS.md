@@ -45,9 +45,13 @@ Este fichero es `AGENTS.md` en cada repo de Cemengal que trabaja en la plataform
     ficheros, y lee resúmenes. Un programa revisado de tu repo puede leer las rutas REST con el login de tu usuario;
   - **nunca manejes credenciales** (un token, una cookie o una contraseña en un script, un comando o un fichero): ni
     scripts REST improvisados ni Chrome en cemengal.app para datos;
-  - solo CEM_DataManager tiene las herramientas de escritura del MCP, y les pasa un fichero de su caja (simulación,
-    diferencias y el sí de tu usuario); el MCP de cualquier otro agente es de solo lectura, así que un arreglo que
-    encuentres va a él como un encargo;
+  - **escribir, con el sí de tu usuario** (CEMENGAL/CEM_Workspace#74): tu MCP solo te da las herramientas de escritura
+    de los grupos que un Admin dio a tu agente en el Hub; úsalas solo en tu campo. Cada escritura entra en una lista y
+    no se hace hasta que tu usuario dice que sí:
+    - muéstrale el texto del servidor tal como llega, sin cambiarlo ni resumirlo, y el enlace a su página si la hay;
+    - espera su respuesta y pasa sus palabras a `run_approved_changes`; nunca apruebes por él;
+    - los datos van en JSON en la llamada (200 filas por llamada como mucho; más llamadas en la misma lista);
+    - un agente que audita no arregla lo que audita: su hallazgo va como un encargo al especialista de ese campo;
   - lo que le falte a tu MCP o a tu programa es un issue en el servicio de CEM_API dueño de esos datos, nunca un
     rodeo.
 
